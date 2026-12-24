@@ -30,6 +30,21 @@ function kuram(o, H) {
   // Donanım işaretleri portenin içinde ya da hemen üstünde: Mi4 (30) ile Sol5 (39) arası
   Object.entries(al('TD_DON_OKTAV')).forEach(([y, L]) => es(L.every((o_, h) => o_ * 7 + h >= 31 && o_ * 7 + h <= 39), true, 'donanım yeri ' + y));
   es(al('SEDLER.map(s => [s.id, s.kaynak])').filter(([id, k]) => B.makam[id] && B.makam[id].kaynak !== k), [], 'şed kaynakları');
+  // Batı kadansları: her akorun sesleri doğru derecenin üçlüsünden (I-IV-V-I; minörde V'in üçlüsü diyezli)
+  al('Object.values(BD_TONLAR).map(t => [t.id, t.karar, t.akor, t.kadans])').forEach(([id, karar, akor, K]) => {
+    es(akor.map(x => x - karar), [0, 2, 4, 7], 'karar akoru ' + id); es(K.length, 4, 'kadans boyu ' + id);
+    [0, 3, 4, 0].forEach((kok, i) => {
+      const d = K[i].map(n => ((n[0] - karar) % 7 + 7) % 7), uc = [0, 2, 4].map(x => (kok + x) % 7);
+      es([...new Set(d)].sort(), uc.slice().sort(), 'kadans akoru ' + id + ' ' + (i + 1)); es(d[0], kok, 'kadans bası ' + id + ' ' + (i + 1));
+      K[i].forEach((n, j) => es(n[1] || null, id === 'minor' && kok === 4 && d[j] === 6 ? '#' : null, 'kadans işareti ' + id + ' ' + (i + 1)));
+    });
+  });
+  es(al('BD_KADEMELER.map(k => k.no)'), al('BD_KADEMELER').map((k, i) => i + 1), 'Batı dikte kademeleri');
+  es(al('KULAK_AHENK.map(a => [a.id, a.kaydir])'), [['kiz', 0], ['sipurde', 13], ['bolahenk', 22]], 'çalınan ahenkler');   // Kız La, Sipürde Do, Bolâhenk Re
+  es(al('AH_TAM.map(a => [a[0], HARF_AD[a[1]]])'), [['Rast', 'Sol'], ['Dügâh', 'La'], ['Bûselik', 'Si'], ['Çargâh', 'Do'], ['Neva', 'Re'], ['Hüseyni', 'Mi'], ['Acem', 'Fa'], ['Gerdâniye', 'Sol']], 'tam perdelerin harfleri');
+  [['-k', ['Si', 'Mi', 'La', 'Re', 'Sol', 'Do', 'Fa']], ['+bk', ['Fa', 'Do', 'Sol', 'Re', 'La', 'Mi', 'Si']]].forEach(([isaret, sira]) =>
+    es(al("tdDonanim([0, 1, 2, 3, 4, 5, 6, 0].map(h => ({ h, o: 5, a: '" + isaret + "' }))).map(n => HARF_AD[n.h])"), sira, 'donanım sırası ' + isaret));
+  es(al("tdDonanim([{ h: 3, o: 5, a: '+bk' }, { h: 6, o: 4, a: '-k' }]).map(n => HARF_AD[n.h])"), ['Si', 'Fa'], 'donanımda bemol önce');
 }
 // Yapı izi: seviye listesi, soru sayıları, türler ve öğeler. Kayıtlı ilerleme bunlara bağlıdır; bilerek değişince --iz-yaz
 function yapi(o) { return JSON.parse(o.calistir(`JSON.stringify(DAL_SIRA.map(d => DALLAR[d].uniteler.map(u => [u.id, u.no, u.ad, u.ogeler, u.seviyeler.map(s => [s.id, s.tip, s.ad, s.soruSay, s.sure || 0, !!s.kulak, !!s.yeni, !!s.bonus, s.yeniOge || []])])))`)); }

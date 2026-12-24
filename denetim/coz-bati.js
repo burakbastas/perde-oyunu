@@ -22,6 +22,8 @@ const N = s => (s.porte && s.porte.notalar) || [];
 kural('alt', /^Kaçlı aralık/, (q, s) => aralikAdi(...N(q.soru)).sayi === T(s));
 kural('alt', /^Bu aralığın adı nedir/, (q, s) => aralikAdi(...N(q.soru)).ad === T(s));
 kural('alt', /^Çevrimi nedir/, (q, s) => cevrim(M(q)) === T(s));
+kural('alt', /^Bu (.+) çevrilince kaçlı olur/, (q, s, m) => { const ad = aralikAdi(...N(q.soru)).ad.split(' ')[1]; return ad.toLocaleLowerCase('tr') === m[1] && cevrim(aralikAdi(...N(q.soru)).ad).split(' ')[1] === T(s); });
+kural('alt', /^Bu (.+)\. Çevrimi (.+) olur; niteliği/, (q, s, m) => { const ad = aralikAdi(...N(q.soru)).ad, c = cevrim(ad).split(' '); if (ad !== m[1] || c[1].toLocaleLowerCase('tr') !== m[2]) throw new Error('soru metni yanlış aralığı söylüyor'); return c[0] === T(s); });
 kural('alt', /^Bu aralığın çevrimi nedir/, (q, s) => cevrim(aralikAdi(...N(q.soru)).ad) === T(s));
 kural('alt', /^Bu aralığın çevrimi hangisi/, (q, s) => {
   const [a, b] = N(q.soru), [c, d] = N(s); return esit([c.h, c.o, c.a || null], [b.h, b.o, b.a || null]) && d.h === a.h && d.o === a.o + 1 && (d.a || null) === (a.a || null);
@@ -111,7 +113,12 @@ function calinanEs(p, E, yalnizSure) {
 const DK_OLCU = { '2/4': 4, '4/4': 8, '3/4': 6, '5/8': 5, '7/8': 7, '9/8': 9 };
 kural('soru', /^👂 İkinci ses nereye/, (q, s) => { const [a, b] = duy(q.dinle.parcalar[0]); return s.key === (b.p > a.p ? 'c' : b.p < a.p ? 'i' : 'a'); });
 kural('alt', /^İlk ses /, (q, s, m, sp) => calinanEs(q.dinle.parcalar[0], sp(s).ezgi));
-kural('alt', /^👂 .*çalınan bir notada farklı|^👂 Çalınan, yazılandan bir notada/, (q, s, m, sp) => { const E = sp(q.soru).ezgi; if (!E) return cesniHata(q, s); const L = duy(q.dinle.parcalar[0]), i = +T(s).split('.')[0] - 1; return L[i].p !== ses(E, E.notalar[i]); });
+kural('alt', /^👂 .*çalınan bir notada farklı|^👂 Çalınan, yazılandan bir notada/, (q, s, m, sp) => { const E = sp(q.soru).ezgi; if (!E) return cesniHata(q, s); const L = duy(q.dinle.parcalar[0]), i = +T(s).split('.')[0] - 1;
+  if (L[i].p === ses(E, E.notalar[i])) return false;
+  // Doğru şıkta açıklama da aynı notayı, yazılan ve çalınan adıyla söylemeli
+  const ac = q.aciklama.match(/^(\d+)\. nota yazıda <b>(.+?)<\/b>, çalınan <b>(.+?)<\/b>/); if (!ac || +ac[1] !== i + 1) return false;
+  const uyar = (ad, p) => B.perde[ad] ? B.perde[ad].k === p : mod(YARIM[HARF.indexOf(ad.replace(/[^A-Za-z]/g, ''))] + (/♯|diyez/.test(ad) ? 1 : /♭|bemol/.test(ad) ? -1 : 0) - p, 12) === 0;
+  return uyar(ac[2], ses(E, E.notalar[i])) && uyar(ac[3], L[i].p); });
 kural('alt', /^👂 Duyduğun usul kaç zamanlı/, (q, s) => Object.values(B.usul).some(u => oranEs(q.dinle.olaylar, u) && u.zaman + ' zamanlı' === T(s)));
 kural('alt', /^👂 Duyduğun hangi usul/, (q, s) => oranEs(q.dinle.olaylar, uM(T(s))));
 const GRUP = { 'Nim Sofyan': [2, [2, 2]], Semai: [3, [2, 2, 2]], Sofyan: [4, [2, 2, 2, 2]], 'Türk Aksağı': [5, [2, 3]], 'Devr-i Hindî': [7, [3, 2, 2]], 'Devr-i Turan': [7, [2, 2, 3]], Aksak: [9, [2, 2, 2, 3]] };
