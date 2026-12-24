@@ -194,7 +194,7 @@ const AHENK_UNITELER = [
   { id: 'a2', dal: 'ahenk', no: 2, ad: 'Neyler ve ahenk bilgisi', kisa: 'Bolâhenk, Kız ve Mansur neyleri; mâbeyin', ogeler: [],
     seviyeler: [
       { id: 'a2-1', tip: 'seviye', ad: 'Ney ahenkleri', soruSay: 8, uret: ahenkUretici(AH_NEY.concat(AH_NISFIYE), ['adYeni', 'boyAd', 'yeniAd', 'adBoy', 'halk', 'boyAd', 'adYeni', 'adBoy']) },
-      { id: 'a2-2', tip: 'seviye', ad: 'Ahenk bilgisi', soruSay: 7, uret: ahenkUretici(AHENKLER, ['bilgi']) },
+      { id: 'a2-2', tip: 'seviye', ad: 'Ahenk bilgisi', soruSay: 10, uret: ahenkUretici(AHENKLER, ['bilgi', 'adKlavye', 'bilgi', 'boyAd', 'bilgi', 'bilgi', 'klavyeAd', 'bilgi', 'adBoy', 'bilgi']) },
       { id: 'a2-boss', tip: 'boss', ad: 'Ahenk büyük finali', soruSay: 12, uret: ahenkUretici(AHENKLER, ['adYeni', 'boyAd', 'klavyeAd', 'bilgi', 'adKlavye', 'halk', 'adBoy', 'yeniAd', 'rastAd', 'adRast', 'boyAd', 'bilgi']) }
     ] }
 ];

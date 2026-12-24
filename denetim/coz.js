@@ -214,6 +214,7 @@ kural('alt', /^Mavi nokta başlangıç/, (q, s, m, sp) => sp(q.soru).seyir === T
 kural('alt', /^Bu anlatıma uyan çizgi/, (q, s, m, sp) => ({ 'Karar civarından başlar, güçlüye ve tize doğru yükselir, sonunda karara iner.': 'çıkıcı', 'Tiz bölgeden başlar, aşağı doğru inerek karara varır.': 'inici', 'Güçlü civarından başlar, iki yana gezinir, sonunda karara iner.': 'inici-çıkıcı' }[M(q)] === sp(s).seyir));
 kural('alt', /^Bu makamın seyrini hangi çizgi/, (q, s, m, sp) => mk(M(q)).seyir === sp(s).seyir);
 kural('alt', /^Ezgi hangi perdede (yarım|tam) karar/, (q, s, m) => m[1] === 'tam' ? mk(M(q)).karar === T(s) : mk(M(q)).gucluler.includes(T(s)));
+kural('alt', /^Çizgide “(karar|güçlü)” yazan yer/, (q, s, m) => m[1] === 'karar' ? mk(M(q)).karar === T(s) : mk(M(q)).gucluler.includes(T(s)));
 kural('alt', /^Ezgi nereden başlar/, (q, s) => { const m = mk(M(q).split(' · ')[0]); return B.SEYIR[m.seyir].test(T(s)) && (m.seyir === 'inici' || T(s).includes('(' + (m.seyir === 'çıkıcı' ? m.karar : m.guclu) + ')')); });
 kural('alt', /^Seyri nasıldır/, (q, s) => mk(M(q)).seyir === T(s));
 kural('soru', /^👂 Bu ezgi hangi makamda/, () => null);   // SymbTr ezgileri: kulak-seyir.js denetiminde bakılır
@@ -326,6 +327,11 @@ function digerCoz(q, sp) {
     return h;
   }
   if (q.tip === 'vur') { const u = uM(m); return oranEs(q.vur.olaylar, u) && q.vur.olaylar.every((e, i) => e.sap === u.vurus[i].sap) ? h : ['vuruşlar']; }
+  if (q.tip === 'ozel' && q.klavye && /^Sarı tuş bu ahenkte Rast/.test(alt)) {
+    const r = m.match(/^(.+): (.+) hangi tuştan/), a = ah(r[1]), f = TAM_YARIM[r[2]], K = q.klavye;
+    if (K.verilen[0].y !== 2 - a.yarim) h.push('Rast tuşu'); if (K.hedefY !== 2 - a.yarim + f || K.hedefPc !== yarimMod(YARIM[HARF.indexOf(a.rast)] + f)) h.push('tuş');
+    if (sesPc(K.hedefEtiket) !== K.hedefPc || !q.aciklama.includes(' ' + f + ' yarım ses')) h.push('açıklama'); if (!(K.bas <= K.verilen[0].y && K.hedefY <= K.son)) h.push('klavye dışında'); return h;
+  }
   if (q.tip === 'ozel' && q.klavye) { const a = ah(m); if (q.klavye.hedefPc !== yarimMod(YARIM[HARF.indexOf(a.rast)])) h.push('tuş'); if (q.klavye.hedefY !== 2 - a.yarim) h.push('tuş yeri'); if (q.klavye.verilen[0].y !== 7) h.push('yazılan tuş'); return h; }
   if (q.tip === 'ozel' && q.dokun) {
     const x = mk(m), k = q.dokun.notalar.map(koma), D = q.dokun.hedef;

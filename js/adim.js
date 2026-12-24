@@ -272,6 +272,15 @@ function skDurak(ids) {
   return ykSecim({ oge: m.oge, soru: m.ad, kucuk: false, alt: tam ? 'Ezgi hangi perdede tam karar verir?' : 'Ezgi hangi perdede yarım karar yapar?', dogru: dogru, yanlislar: [tam ? m.guclu : m.karar].concat(yanlis),
     aciklama: '<b>' + m.ad + '</b>: yarım karar güçlüde (<b>' + m.guclu + '</b>), tam karar kararda (<b>' + m.karar + '</b>) yapılır.' });
 }
+// Çizgideki yeri makamın kendi perdesine bağlar: "güçlü" Uşşak'ta Neva, Hüseyni'de Hüseyni
+function skCizgiPerde(ids) {
+  const m = rastgele(makamlar(ids)), tam = Math.random() < 0.35, dogru = tam ? m.karar : m.guclu, e = seyirSapma();
+  const yanlis = karistir(MAKAM_PERDE_SECENEK.filter(function (x) { return x !== dogru && !gucluMu(m, x) && x !== m.karar; })).slice(0, 2);
+  const q = ykSecim({ oge: m.oge, soru: m.ad, kucuk: true, alt: 'Çizgide “' + (tam ? 'karar' : 'güçlü') + '” yazan yer bu makamda hangi perde?', dogru: dogru, yanlislar: [tam ? m.guclu : m.karar].concat(yanlis),
+    aciklama: '<b>' + m.ad + '</b>: yarım karar güçlüde (<b>' + m.guclu + '</b>), tam karar kararda (<b>' + m.karar + '</b>) yapılır.' });
+  q.soru.svg = function () { return seyirCizgisiSVG(m.seyir, e); };
+  return q;
+}
 function skBolge(ids) {
   const m = rastgele(makamlar(ids));
   const S = { 'çıkıcı': 'Karar (' + m.karar + ') civarından', 'inici': 'Tiz bölgeden', 'inici-çıkıcı': 'Güçlü (' + m.guclu + ') civarından' };
@@ -285,7 +294,7 @@ function skBolge(ids) {
     seviyeler: [
       adimSeviye('mks-1', 'Üç seyir türü', ykKarma([ykUretici(skCizgidenTur), ykUretici(skTarifCizgi)]), {}),
       adimSeviye('mks-2', 'Hangi makam nasıl yürür?', ykKarma([tek(skMakamSinif), tek(skMakamCizgi)]), {}),
-      adimSeviye('mks-3', 'Başlangıç, yarım karar, tam karar', ykKarma([tek(skDurak), tek(skBolge), tek(skDurak)]), { soruSay: 9 }),
+      adimSeviye('mks-3', 'Başlangıç, yarım karar, tam karar', ykKarma([tek(skCizgiPerde), tek(skBolge), tek(skDurak)]), { soruSay: 9 }),
       { id: 'mks-yer', tip: 'yer', yeni: true, ad: 'Seyri sırala', soruSay: 6, uret: ykUretici(function () { return mkSeyirSiralaSorusu(makamlar(M)); }) },
       { id: 'mks-boss', tip: 'boss', yeni: true, ad: 'Seyir finali', soruSay: 10, uret: ykKarma([tek(skMakamSinif), tek(skDurak), tek(skMakamCizgi), ykUretici(function () { return mkSeyirSiralaSorusu(makamlar(M)); }), tek(skBolge)]) }
     ]
@@ -313,8 +322,8 @@ function skBolge(ids) {
   const kart = function (baslik, X, ek) { return function () { return [{ baslik: baslik, metin: ahenkTablosu(X) + (ek || '') }]; }; };
   const k2 = kart('Kalan üç ahenk', B);
   ykEkle(AHENK_UNITELER, 'a1', [
-    adimSeviye('a1-a', 'En çok kullanılan dört ahenk', ahenkUretici(A, ['adYeni', 'rastAd', 'yeniAd', 'boyAd', 'adRast', 'klavyeAd']), { kartlar: kart('Bolâhenk, Sipürde, Kız, Mansur', A, '<p class="soluk">Halk arasında Kız’a “4 sesten”, Mansur’a “5 sesten”, Sipürde’ye “1 sesten” de denir.</p>') }),
-    adimSeviye('a1-b', 'Müstahsen, Şah, Davud', ahenkUretici(A.concat(B), ['adYeni', 'adRast', 'yeniAd', 'boyAd', 'rastAd', 'klavyeAd'], B), { kartlar: function () { return k2().concat([d1()[3]]); } })
+    adimSeviye('a1-a', 'En çok kullanılan dört ahenk', ahenkUretici(A, ['adYeni', 'adKlavye', 'yeniAd', 'boyAd', 'adRast', 'klavyeAd', 'adBoy', 'adKlavye']), { kartlar: kart('Bolâhenk, Sipürde, Kız, Mansur', A, '<p class="soluk">Halk arasında Kız’a “4 sesten”, Mansur’a “5 sesten”, Sipürde’ye “1 sesten” de denir.</p>') }),
+    adimSeviye('a1-b', 'Müstahsen, Şah, Davud', ahenkUretici(A.concat(B), ['adYeni', 'adKlavye', 'yeniAd', 'boyAd', 'rastAd', 'klavyeAd', 'adBoy', 'adKlavye'], B), { kartlar: function () { return k2().concat([d1()[3]]); } })
   ], 'a1-1');
 })();
 

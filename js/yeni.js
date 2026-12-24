@@ -387,6 +387,16 @@ function ahDuyulan(a, harf) {
   if (fark > 6) fark -= 12;
   return AH_HARF[yeniH] + (fark === 1 ? ' diyez' : fark === -1 ? ' bemol' : fark === 2 ? ' çift diyez' : fark === -2 ? ' çift bemol' : '');
 }
+// Aynı hesabın klavyede yapılanı: Rast'ın duyulduğu tuş verilir, sorulan perde o aralıkla sayılır
+function ahHesapTus() {
+  const a = rastgele(AH_NISFIYE), t = rastgele(AH_TAM.slice(1, 7)), y = ahenkTus(a);
+  const fark = ((AH_PC[t[1]] - AH_PC[4]) % 12 + 12) % 12, ad = ahDuyulan(a, t[1]);
+  const beyaz = function (x, yon) { while (AH_PC.indexOf(((x % 12) + 12) % 12) < 0) x += yon; return x; };
+  return { oge: null, tip: 'ozel', soru: { metin: a.ad + ': ' + t[0] + ' hangi tuştan duyulur?', kucuk: true }, alt: 'Sarı tuş bu ahenkte Rast’ın duyulduğu ses. Aralığı say, tuşa dokun',
+    klavye: { bas: beyaz(y - 1, -1), son: beyaz(y + 12, 1), verilen: [{ y: y, etiket: 'Rast' }], hedefPc: (((y + fark) % 12) + 12) % 12, hedefY: y + fark, hedefEtiket: ad }, ozel: { karar: 1, ciz: klavyeSoruCiz }, dogruMetin: ad,
+    ipucu: 'Notada Rast (Sol) ile ' + t[0] + ' (' + AH_HARF[t[1]] + ') arasında kaç yarım ses varsa klavyede de o kadar say',
+    aciklama: 'Rast ile ' + t[0] + ' arası notada ' + fark + ' yarım ses (Sol–' + AH_HARF[t[1]] + '). Her ahenkte aynı kalır: ' + a.rast + ' + ' + fark + ' yarım ses = <b>' + ad + '</b>.' };
+}
 function ahHesapSorusu() {
   const a = rastgele(AH_NISFIYE.concat(AH_NEY)), t = rastgele(AH_TAM.slice(1));
   const dogru = ahDuyulan(a, t[1]);
@@ -489,5 +499,5 @@ function ykKopru(birimler, hedefId, mod, ad) {
   MAKAM_UNITELER.push(mk6);
 
   // ---- Ahenk ----
-  ykEkle(AHENK_UNITELER, 'a2', [ykSeviye('a2-hesap', 'Hesapla: perde hangi sesten duyulur?', ykUretici(ahHesapSorusu), { yeni: true, soruSay: 8 })]);
+  ykEkle(AHENK_UNITELER, 'a2', [ykSeviye('a2-hesap', 'Hesapla: perde hangi sesten duyulur?', ykKarma([ykUretici(ahHesapTus), ykUretici(ahHesapSorusu)]), { yeni: true, soruSay: 8 })]);
 })();
