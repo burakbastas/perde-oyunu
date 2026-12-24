@@ -125,7 +125,7 @@ else if (require.main === module) {
   const say = +A('say', 600), isci = +A('isci', 3), sec = A('dosya', ''), cikti = A('cikti', '');
   let t = +A('tohum', 1) | 0; const rast = () => { t = (t + 0x6D2B79F5) | 0; let x = Math.imul(t ^ (t >>> 15), 1 | t); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
   let M = DOSYALAR.filter(d => !sec || sec.split(',').includes(d.slice(3, -3))).flatMap(d => mutantlar(d, fs.readFileSync(yol.join(KOK, d), 'utf8')));
-  if (A('liste', '')) { const L = JSON.parse(fs.readFileSync(A('liste', ''), 'utf8')); M = M.filter(m => L.some(x => x.dosya === m.dosya && x.satir === m.satir && x.eski === m.eski && x.yeni === m.yeni)); }
+  if (A('liste', '')) { const L = JSON.parse(fs.readFileSync(A('liste', ''), 'utf8')); M = M.filter(m => L.some(x => x.dosya === m.dosya && x.b === m.b && x.eski === m.eski && x.yeni === m.yeni)); }
   const toplam = M.length; for (let i = M.length - 1; i > 0; i--) { const j = Math.floor(rast() * (i + 1)); [M[i], M[j]] = [M[j], M[i]]; }
   const bas = +A('bas', 0); M = M.slice(bas, bas + say);
   const S = [], harita = izHaritasi(), yeniIsci = () => new Worker(__filename, { workerData: { harita } }); let sira = 0, bitti = 0;
