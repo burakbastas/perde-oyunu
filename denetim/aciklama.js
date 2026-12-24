@@ -80,6 +80,9 @@ iddia(`((?:${YN} ){7}${YN})\\nMajör dizinin sırası: tam, tam, yarım, tam, ta
 iddia('dahil (\\d) adım: (.+)\\.', m => m[2] === ({ 1: 'yarım ses', 2: 'tam ses (2 yarım ses)' }[m[1]] || m[1] + ' yarım ses'));
 iddia('Alt parça bir (dörtlü|beşli): .+ ilk ses, (\\d)\\. sesi bul', m => +m[2] === (m[1] === 'beşli' ? 5 : 4));
 iddia('Sıra: tam, tam, (\\S+), tam, tam, tam, (\\S+)', m => m[1] === 'yarım' && m[2] === 'yarım');
+iddia('ama (Do|Re|Mi|Fa|Sol|La|Si) (\\d) koma (yükseltilmiş|alçaltılmış) → arada (\\d) ([−+]) (\\d) = (\\d+)', m => (m[3] === 'yükseltilmiş') === (m[5] === '−') && m[2] === m[6] && +m[4] + (m[5] === '−' ? -1 : 1) * +m[6] === +m[7]);
+iddia(`nota yazıda (${P}), çalınan (${P}) \\((\\d+) koma (tiz|pest)\\)`, m => perde[m[2]].k - perde[m[1]].k === (m[4] === 'tiz' ? 1 : -1) * +m[3]);
+iddia('(Do|Re|Mi|Fa|Sol|La|Si)(?:[♯♭]| diyez| bemol)?[’\']? \\((Do|Re|Mi|Fa|Sol|La|Si)(?:[♯♭]| diyez| bemol)? (majör|minör), (?:(yükseltilmiş|alçaltılmış) )?(\\d)\\. derece\\)', m => (HARF.indexOf(m[1]) - HARF.indexOf(m[2]) + 7) % 7 + 1 === +m[5]);
 iddia('Çalınan: [^\\n]*?, (pestten tize|tizden peste) \\((çıkıcı|inici)\\)', m => (m[1] === 'pestten tize') === (m[2] === 'çıkıcı'));
 
 const duz = t => String(t || '').replace(/<br\s*\/?>|<\/(div|li|p|h\d|summary)>|<(details|ol|ul)[^>]*>/g, '\n').replace(/<span class="ad[^>]*>/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/ /g, ' ').replace(/\n\s*\n+/g, '\n').replace(/ {2,}/g, ' ');

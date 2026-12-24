@@ -560,6 +560,27 @@ sina('soruda verilen perde ya da usul şıklarda yer almaz', (o) => {
     ['birlesim', 'birlesimAd'].forEach(t => USULLER.filter(u => u.birlesim).forEach(u => { for (let i = 0; i < 12; i++) { const q = usulSoru(t, u, USULLER); if (q.soru.metin.split(' + ').length > 1 && q.siklar.some(x => x.key !== q.dogru && q.soru.metin.split(' + ').indexOf(x.metin) >= 0)) K.push(q.soru.metin); } })); return K.slice(0, 5); })()`), []);
 });
 
+sina('portede nota adının gösterdiği yerde durur: Mi alt çizgide, Si ortada, Fa üst çizgide', (o) => {
+  const y = o.calistir(`['4,2', '4,4', '4,6', '5,3', '4,0'].map(k => { const [ok, h] = k.split(',').map(Number), g = porteSVG({ notalar: [{ o: ok, h: h, a: null }] });
+    const T = [...g.querySelectorAll('text')], C = [...g.querySelectorAll('line')].map(c => +c.getAttribute('y1')); return [+T[T.length - 1].getAttribute('y'), +T[0].getAttribute('y'), C.slice(0, 5), C.slice(5)]; })`);
+  esit(y.map(a => a[0]), [90, 80, 70, 50, 100]); y.forEach(a => { esit(a[1], 80, 'sol anahtarı'); esit(a[2], [50, 60, 70, 80, 90]); }); esit(y.map(a => a[3]), [[], [], [], [], [100]], 'ek çizgi');
+});
+sina('sayım vuruşları ölçüyü tam doldurur', (o) => {
+  esit(o.calistir('Object.keys(OLCULER).filter(k => { const O = OLCULER[k], t = O.g.reduce((a, b) => a + b, 0), [p, b] = k.split("/").map(Number); return O.sayim.vurus * O.sayim.u !== t || t !== p * 48 / b; })'), []);
+});
+sina('usulde eksik vuruş ipucu doğru eli söyler', (o) => {
+  const K = o.calistir('USULLER.flatMap(u => { const L = []; for (let i = 0; i < 40; i++) { const q = usulSoru("eksik", u, USULLER); L.push(u.ad + "|" + q.dogru + "|" + q.ipucu); } return L; })'), G = {};
+  K.forEach(x => { const [u, d, ip] = x.split('|'); (G[u] = G[u] || new Set()).add(d); if (d === 'D') esit(ip, 'Sap yukarı: sağ el.', u); if (d === 'K') esit(ip, 'Sap aşağı: sol el.', u); });
+  dogru(Object.values(G).some(s => s.size === 3), 'eksik vuruş hep aynı');
+});
+sina('iki sesli yazımda başlık, açıklama ve yazıcı aynı sesi söyler', (o) => {
+  const L = o.calistir('["ust", "alt", "iki"].map(y => { const q = bqIkiYaz(bdL({ alan: Object.keys(BD_ALAN).find(k => BD_ALAN[k].grup === "doku"), uzunluk: "orta" }), y); return [q.soru.metin, q.alt, dkAd(q.ikiI.ust[0]), dkAd(q.ikiI.alt[0])]; })');
+  dogru(/Üst sesi yaz/.test(L[0][0]) && L[0][1] === 'Alt ses yazılı; üst sesin ilk notası ' + L[0][2], L[0].join()); dogru(/Alt sesi yaz/.test(L[1][0]) && L[1][1] === 'Üst ses yazılı; alt sesin ilk notası ' + L[1][3], L[1].join()); dogru(/İki sesi de yaz/.test(L[2][0]) && L[2][1].includes(L[2][2] + ' / ' + L[2][3]), L[2].join());
+});
+sina('aralık kartındaki perde adları notalarla aynı sırada', (o) => {
+  esit(o.calistir(`(function () { const K = []; PERDELER.filter(Boolean).forEach(p => Object.values(ARALIK).forEach(a => ['c', 'i'].forEach(y => { const r = arPorte(p, a, y); if (r) r.notalar.forEach((n, i) => { if (komaOf(n) !== PERDELER.find(x => x && x.ad === r.etiketler[i]).koma) K.push(r.etiketler.join()); }); if (r && (komaOf(r.notalar[1]) > komaOf(r.notalar[0])) !== (y === 'c')) K.push(y + r.etiketler.join()); }))); return K; })()`), []);
+});
+
 // Sonuç: [[sınama, hata]]; erken: ilk hatada dur
 function motorDenetle(degisen, erken, secenek) {
   const K = []; DEGISEN = degisen || {}; secenek = secenek || {};   // secenek.sec: yalnız bu sınamalar; secenek.sonra: her sınamadan sonra
