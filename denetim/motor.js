@@ -581,6 +581,10 @@ sina('yedek yüklenirken taşıma çökerse eski kayıt kalır', (o) => {
 sina('dikte usullerinin grupları ölçüyü doldurur ve usulün dizilişine uyar', (o) => {
   esit(o.calistir('Object.values(TD_USUL).filter(u => u.grup).map(u => [u.ad, u.grup.join("+"), u.grup.reduce((a, b) => a + b, 0) + "/8" === u.olcu])'), [['Türk Aksağı', '2+3', true], ['Devr-i Hindî', '3+2+2', true], ['Devr-i Turan', '2+2+3', true], ['Aksak', '2+2+2+3', true]]);
 });
+sina('otomatik geçiş: yalnız doğru cevapta ve ayar açıkken', () => {
+  const o = yukle({}, { tohum: 5 }); o.calistir(OYNA + 'var oto = (ayar, d, ek) => { DURUM.ayar.otoGec = ayar; seviyeBaslat(__s); TUR.sorular = __secim(__s).map(q => Object.assign(q, ek || {})); soruGoster(); otoIptal(); let n = 0; const e = otoBaslat; otoBaslat = () => { n++; }; __bas(d); otoBaslat = e; return n; };');
+  esit(o.calistir('[oto(true, true), oto(undefined, true), oto(false, true), oto(true, false), oto(true, true, { otoYok: true })]'), [1, 1, 0, 0, 0]);
+});
 sina('sayım vuruşları ölçüyü tam doldurur', (o) => {
   esit(o.calistir('Object.keys(OLCULER).filter(k => { const O = OLCULER[k], t = O.g.reduce((a, b) => a + b, 0), [p, b] = k.split("/").map(Number); return O.sayim.vurus * O.sayim.u !== t || t !== p * 48 / b; })'), []);
 });
