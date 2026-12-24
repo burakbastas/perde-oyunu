@@ -245,12 +245,13 @@ function makamSoru(tip, m, havuz) {
     const dogru = [parcaKey(m.alt[0], m.alt[1]), parcaKey(m.ust[0], m.ust[1])];
     const kabul = [dogru];
     if (m.ust2) kabul.push([dogru[0], parcaKey(m.ust2[0], m.ust2[1])]);
-    let parcalar = [];
-    MAKAMLAR.forEach(function (x) {
-      parcalar.push(parcaKey(x.alt[0], x.alt[1]));
-      parcalar.push(parcaKey(x.ust[0], x.ust[1]));
-    });
-    parcalar = karistir(benzersiz(parcalar).filter(function (k) { return dogru.indexOf(k) < 0 && !(m.ust2 && k === parcaKey(m.ust2[0], m.ust2[1])); })).slice(0, 4);
+    // Çeldirici parçalar önce öğrenilen makamlardan gelir; Saba gibi henüz işlenmemiş çeşniler yalnızca havuz yetmezse
+    const parcaTopla = function (L) {
+      const P = [];
+      L.forEach(function (x) { P.push(parcaKey(x.alt[0], x.alt[1]), parcaKey(x.ust[0], x.ust[1])); });
+      return karistir(benzersiz(P).filter(function (k) { return dogru.indexOf(k) < 0 && !(m.ust2 && k === parcaKey(m.ust2[0], m.ust2[1])); }));
+    };
+    const parcalar = benzersiz(parcaTopla(havuz || []).concat(parcaTopla(MAKAMLAR))).slice(0, 4);
     if (m.ust2) parcalar[0] = parcaKey(m.ust2[0], m.ust2[1]);   // Bûselik’in ikinci dizisi de seçilebilir ve doğru sayılır
     q.dizi = { havuz: karistir(dogru.concat(parcalar)).map(function (k) { return { key: k, metin: parcaMetin(k) }; }), uzunluk: 2, beklenen: dogru, kabul: kabul, tekrarli: false, genis: true };
     q.dogruMetin = m.altAd + ' + ' + m.ustAd;

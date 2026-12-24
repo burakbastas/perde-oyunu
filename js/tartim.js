@@ -357,7 +357,7 @@ function t2HataBul(cfg) {
     oge: null, tip: 'secim', soru: { svg: function () { return ritimCiz(R, { numara: true, olcek: 2 }); } },
     alt: 'Yazılan ritimle çalınan bir ölçüde farklı. Hangi ölçü?',
     dinle: ritimDinle(v.R, t2Hiz(cfg)),
-    siklar: R.olcular.map(function (o, i) { return { key: 'o' + i, metin: (i + 1) + '. ölçü' }; }),
+    siklar: R.olcular.map(function (o, i) { return { key: 'o' + i, metin: (i + 1) + '. ölçü' }; }), sirali: true,
     dogru: 'o' + v.o, dogruMetin: (v.o + 1) + '. ölçü',
     aciklama: '<b>Çalınan ritim:</b><div class="ritimKutu">' + ritimCiz(v.R, { numara: true, olcek: 2 }).outerHTML + '</div>',
     ipucu: 'Notayı takip ederek dinle; ' + n + ' ölçüden birinde bir vuruş farklı.'
