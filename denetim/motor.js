@@ -112,6 +112,14 @@ sina('0.39 kaydı: 20 ünite bitiren ünvanını korur', () => {
   const o0 = yukle(), y = {}; o0.calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mks").slice(0, 21).map(u => u.boss.id)').forEach(id => y[id] = 1);
   const o = yukle({}, { depo: kayit({ yildiz: y }) }); o.calistir('durumYukle()'); esit(o.calistir('unvan().ad'), 'Üstad-ı Kâmil');
 });
+sina('eski sürümdeki her ünvan eşiği taşımada korunur', () => {
+  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).map(u => u.boss.id)');
+  [0, 2, 5, 9, 13, 17, 20, 35].forEach((e, i) => [e, e - 1].filter(n => n >= 0).forEach(n => {
+    const y = {}; U.slice(0, n).forEach(id => { y[id] = 1; });
+    const o = yukle({}, { depo: kayit({ tv: 0, unvanEn: 0, yildiz: y }) }); o.calistir('durumYukle()');
+    esit(o.calistir('DURUM.unvanEn'), n === e ? i : i - 1, n + ' ünite');
+  }));
+});
 sina('taşımalar bir kez çalışır ve eski rekorlar saklanır', () => {
   const o = yukle({}, { depo: kayit({ tv: 1, rekor: { usul: 12, karisik: 4 }, yildiz: { km1: 2, km2: 3, km3: 1, km4: 1 } }) }); o.calistir('durumYukle()');
   esit(o.calistir('[DURUM.rekorEski.usul, DURUM.rekorEski.karisik, DURUM.rekor.usul === undefined, DURUM.yildiz.km1, DURUM.yildiz.km3, "km2" in DURUM.yildiz, "km4" in DURUM.yildiz, DURUM.bonus]'), [12, 4, true, 3, 1, false, false, 3]);
@@ -140,8 +148,26 @@ sina('Leitner: doğru günü uzatır, yanlış bugüne döndürür, aynı gün �
   o.calistir('ogeCevap(id, false)'); esit(o.calistir('[DURUM.tekrar[id].k, DURUM.tekrar[id].t, DURUM.tekrar[id].y]'), [0, g(0), 1]);
   esit(o.calistir('ogeCevap("", true); ogeCevap(null, false); Object.keys(DURUM.tekrar).length'), 1);
 });
+sina('göçürme hesabının her adımı doğru toplanır ve doğru işarete varır', (o) => {
+  const H = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'], AD = { 4: 'bakiye', 5: 'küçük mücenneb', 8: 'büyük mücenneb', 9: 'tanini', 12: 'artık ikili', 13: 'artık ikili' }, HF = { 4: 'B', 5: 'S', 8: 'K', 9: 'T', 12: 'A', 13: 'A' };
+  const EK = { k: 1, bk: 4, km: 5, bm: 8 }, is = a => a ? (a[0] === '+' ? 1 : -1) * EK[a.slice(1)] : 0;
+  let say = 0;
+  o.calistir('CESNILER.map(c => c.notalar).concat(MAKAMLAR.map(m => m.dizi), SEDLER.map(m => m.dizi))').forEach(N => [false, true].forEach(sade => {
+    const A = o.calistir('gocurmeAdimlari')(N, sade).split('<li>').slice(2).map(x => x.replace(/<[^>]+>/g, '').replace(/−/g, '-'));
+    esit(A.length, N.length - 1);
+    A.forEach((x, j) => {
+      const a = N[j], b = N[j + 1], d = a.h === 2 || a.h === 6 ? 4 : 9, m = d - is(a.a), g = m + is(b.a); say++;
+      dogru(x.startsWith(H[a.h] + ' → ' + H[b.h] + ': doğal aralık ' + AD[d] + ' (' + d + ')'), x);
+      esit(/ama/.test(x), is(a.a) !== 0, x); if (is(a.a)) dogru(x.includes(Math.abs(is(a.a)) + ' koma ' + (is(a.a) > 0 ? 'yükseltilmiş' : 'alçaltılmış')) && x.includes('= ' + m + '.'), x);
+      dogru(x.includes('Gereken ' + HF[g] + ' (' + AD[g] + ', ' + g + ')') && x.includes(g + ' - ' + m + ' = ' + (is(b.a) > 0 ? '+' : '') + is(b.a) + ' → '), x);
+      esit(/işaretsiz/.test(x), !b.a, x); if (!b.a) dogru(x.includes(H[b.h] + ' işaretsiz'), x); else dogru(x.includes(H[b.h] + '’') && x.includes(b.a[0] === '+' ? 'diyez' : 'bemol'), x);
+    });
+  }));
+  dogru(say > 150);
+});
 sina('vadesi gelenler ve zayıflar doğru sıralanır, geçersiz kart elenir', (o) => {
   o.calistir(`var [a, b, c, d] = KM_VERI.map(v => v.oge); DURUM.tekrar = { [a]: { k: 2, t: gunEkle(-1), d: 3, y: 1 }, [b]: { k: 0, t: bugun(), d: 0, y: 3 }, [c]: { k: 1, t: gunEkle(1), d: 1, y: 2 }, [d]: { k: 2, t: gunEkle(-3), d: 1, y: 0 }, 'k:yok': { k: 0, t: bugun(), d: 0, y: 5 }, 'x:1': { k: 0, t: bugun(), d: 0, y: 5 } }`);
+  esit(o.calistir('(DURUM.tekrar[c].t = gunEkle(1), [1, 2].map(i => vadesiGelenler().length))'), [3, 3]);
   esit(o.calistir('[vadesiGelenler().map(x => [a, b, c, d].indexOf(x)), zayiflar().map(x => [a, b, c, d].indexOf(x))]'), [[1, 3, 0], [1, 2]]);
 });
 sina('her öğenin adı, dalı ve geçerli tekrar sorusu var', (o) => {

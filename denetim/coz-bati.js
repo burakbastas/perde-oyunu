@@ -110,14 +110,16 @@ function calinanEs(p, E, yalnizSure) {
   if (yalnizSure && new Set(L.map(x => x.p)).size !== 1) return false;
   const or = L.slice(1).map((x, i) => (x.t - L[i].t) / E.notalar[i].d); return or.every(x => Math.abs(x - or[0]) < 1e-6);
 }
+// Yazılan ad bu yüksekliğin adı mı: perde adında koma, Batı nota adında yarım ses (oktavsız)
+const uyar = (ad, p) => B.perde[ad] ? B.perde[ad].k === p : mod(YARIM[HARF.indexOf(ad.replace(/[^A-Za-z]/g, ''))] + (/♯|diyez/.test(ad) ? 1 : /♭|bemol/.test(ad) ? -1 : 0) - p, 12) === 0;
+const ilkSes = (a, E) => { const m = a.match(/^İlk ses (.+?)(?: verildi)?(?:\.|$)/); return !m || uyar(m[1].trim(), ses(E, E.notalar[0])); };
 const DK_OLCU = { '2/4': 4, '4/4': 8, '3/4': 6, '5/8': 5, '7/8': 7, '9/8': 9 };
 kural('soru', /^👂 İkinci ses nereye/, (q, s) => { const [a, b] = duy(q.dinle.parcalar[0]); return s.key === (b.p > a.p ? 'c' : b.p < a.p ? 'i' : 'a'); });
-kural('alt', /^İlk ses /, (q, s, m, sp) => calinanEs(q.dinle.parcalar[0], sp(s).ezgi));
+kural('alt', /^İlk ses /, (q, s, m, sp) => { const E = sp(s).ezgi; if (E && calinanEs(q.dinle.parcalar[0], E)) { if (!ilkSes(q.alt, E)) throw new Error('ilk sesin adı yanlış'); return true; } return false; });
 kural('alt', /^👂 .*çalınan bir notada farklı|^👂 Çalınan, yazılandan bir notada/, (q, s, m, sp) => { const E = sp(q.soru).ezgi; if (!E) return cesniHata(q, s); const L = duy(q.dinle.parcalar[0]), i = +T(s).split('.')[0] - 1;
   if (L[i].p === ses(E, E.notalar[i])) return false;
   // Doğru şıkta açıklama da aynı notayı, yazılan ve çalınan adıyla söylemeli
   const ac = q.aciklama.match(/^(\d+)\. nota yazıda <b>(.+?)<\/b>, çalınan <b>(.+?)<\/b>/); if (!ac || +ac[1] !== i + 1) return false;
-  const uyar = (ad, p) => B.perde[ad] ? B.perde[ad].k === p : mod(YARIM[HARF.indexOf(ad.replace(/[^A-Za-z]/g, ''))] + (/♯|diyez/.test(ad) ? 1 : /♭|bemol/.test(ad) ? -1 : 0) - p, 12) === 0;
   return uyar(ac[2], ses(E, E.notalar[i])) && uyar(ac[3], L[i].p); });
 kural('alt', /^👂 Duyduğun usul kaç zamanlı/, (q, s) => Object.values(B.usul).some(u => oranEs(q.dinle.olaylar, u) && u.zaman + ' zamanlı' === T(s)));
 kural('alt', /^👂 Duyduğun hangi usul/, (q, s) => oranEs(q.dinle.olaylar, uM(T(s))));
@@ -134,6 +136,7 @@ ekTip.push((q, sp) => {
   if (q.tip === 'melodi') {
     const E = q.melodi.M;
     if (!calinanEs(q.dinle.parcalar[0], E, q.melodi.mod === 'tartim')) h.push('çalınan ezgi beklenenle aynı değil');
+    if (!ilkSes(a, E)) h.push('ilk sesin adı yanlış: ' + a);
     if (E.olcu && E.notalar.reduce((t, n) => t + n.d, 0) % DK_OLCU[E.olcu]) h.push('ölçü dolmuyor');
     if (E.sureler && q.melodi.mod !== 'eksik' && E.notalar.some(n => !q.melodi.sureler.includes(n.d))) h.push('süre düğmesi yok');
     if (q.melodi.sureler && E.notalar.some(n => !q.melodi.sureler.includes(n.d))) h.push('süre düğmesi yok');

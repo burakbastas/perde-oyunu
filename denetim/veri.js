@@ -22,8 +22,10 @@ function kuram(o, H) {
     es((don || []).map(x => x.replace(/^(\D+)\d/, '$1')).sort(), m.donanim, 'donanım ' + id);
   });
   es(al('USULLER.map(u => [u.id, u.ad, u.zaman, u.olaylar.map(v => [v.s, v.u / u.birim, v.sap]), u.olaylar.map(v => v.hece).join(" "), (u.birlesim || []).map(b => USUL[b].ad).join(" + ")])').sort(), Object.values(B.usul).map(u => [u.id, u.ad, u.zaman, u.vurus.map(v => [v.s, v.z, v.sap]), u.hece, u.birlesim]).sort(), 'usuller');
+  es(al('Object.values(MAKAM).filter(m => m.ust2).map(m => [m.id, m.ust2, !!m.donanimYazilmaz])'), [['buselik', ['d-kurdi', 'Hüseyni'], true]], 'ikinci diziler');
   es(al('Object.values(AHENK).map(a => [a.id, AH_YARIM[a.id]])').sort(), Object.values(B.ahenk).map(a => [a.id, a.yarim]).sort(), 'ahenkler');
   es(al('HARF_ARALIK_TABLOSU').replace(/<[^>]+>/g, ' ').match(/\d+/g).map(Number), [9, 9, 4, 9, 9, 9, 4], 'harfler arası koma tablosu');
+  es(al('HARF_ARALIK_TABLOSU').match(/<b>[^<]+/g).map(x => x.slice(3)), ['Do–Re', 'Re–Mi', 'Mi–Fa', 'Fa–Sol', 'Sol–La', 'La–Si', 'Si–Do'], 'harfler arası koma tablosu adları');
   es(Object.values(B.cesni).every(c => al('CESNI_KARARLAR').includes(c.yer)), true, 'çeşni yerleri şıklarda');
   es(al('SERIT_KOMA'), { T: 9, K: 8, S: 5, B: 4, A: 12, F: 1 }, 'şerit genişlikleri');
   es(al('Object.entries(KULAK_SAPMA)').every(([m, c]) => +m >= 48 && +m <= 74 && Math.abs(c) <= 10) && al('Object.keys(KULAK_SAPMA)').length, 27, 'gitar örnekleri');

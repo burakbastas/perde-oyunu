@@ -47,11 +47,15 @@ const ESLER = [
   ['+k', '+bk', '+km', '+bm', '-k', '-bk', '-km', '-bm'], ['çıkıcı', 'inici', 'inici-çıkıcı'], ['nimsofyan', 'semai', 'sofyan', 'turkaksagi', 'aksak', 'duyek', 'curcuna'],
   ['d-cargah', 'd-buselik', 'd-kurdi', 'd-rast', 'd-ussak', 'd-hicaz'], ['b-cargah', 'b-buselik', 'b-kurdi', 'b-rast', 'b-huseyni', 'b-hicaz'], ['do', 're', 'mi', 'fa', 'sol', 'la', 'si'], ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
   ['düm', 'tek', 'te', 'ke', 'düüm', 'teek'], ['van', 'izmir', 'gelibolu', 'ankara', 'karaman', 'terazi', 'bursa', 'sahur']];
+// Yalnız görünüşü (kutu genişliği, yazı boyu) ya da deneme döngüsünün sınırını ayarlayan değerler: soru ve cevap değişmez
+const GORSEL = /^(enAz|aralik|kucuk|kirp|genis|sirali)$/, DENEME = /^(d|deneme)$/;
+const onemsiz = (L, i) => (L[i - 1] || {}).m === ':' && GORSEL.test((L[i - 2] || {}).m) || /^[<=]$/.test((L[i - 1] || {}).m) && DENEME.test((L[i - 2] || {}).m) && L[i].t === 'sayi' || L[i].m === '<' && DENEME.test((L[i - 1] || {}).m) && (L[i + 1] || {}).t === 'sayi'
+  || (L[i - 2] || {}).m === '?' && GORSEL.test((L[i - 5] || {}).m);
 const ISLEC = { '===': '!==', '!==': '===', '<': '<=', '<=': '<', '>': '>=', '>=': '>', '&&': '||', '||': '&&', '*': '/', '/': '*', '-': '+' };
 function mutantlar(dosya, kaynak) {
   const L = sozcukler(kaynak), Y = yerler(L), M = [];
   L.forEach((x, i) => {
-    if (Y[i].some(a => DISARI.test(a))) return;
+    if (Y[i].some(a => DISARI.test(a)) || onemsiz(L, i)) return;
     const ek = (yeni, tur) => M.push({ dosya, b: x.b, eski: x.m, yeni, tur, yer: Y[i].join('.'), islevde: Y[i].islevde });
     const o = L[i - 1] || {}, s = L[i + 1] || {};
     if (x.t === 'isaret') {

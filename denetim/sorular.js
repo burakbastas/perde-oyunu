@@ -3,7 +3,7 @@
 const { secimCoz, digerCoz } = require('./coz');
 require('./coz-bati');
 const { ezgiKurali } = require('./coz-arac');
-const { aciklamaDenet } = require('./aciklama');
+const { aciklamaDenet } = require('./aciklama'), { zarfDenet } = require('./zarf');
 // Dörtten az şıklı soru yalnız cevabı doğası gereği az olan biçimlerde olabilir (iki el, üç seyir türü, üç kez çalan dizi…)
 const AZ_SIK = [[2, /Doğru mu, yanlış mı|hangi elle|yazılan bu dizi mi|pestten tize mi|Kaç ses duydun|Dinle ve adını seç|İkisi aynı perdeden başlıyor|İkincisi başka bir perdeden|İki kez: önce karar|aynı perdeden çalıyor; yalnız|dizileri aynı perdeden|farklı\. (Hangisi|Kaçıncı|Hangi ölçü)|^İlk ses |Tek çalım/],
   [3, /kaç zamanlı|Soru işaretli vuruş|portesini seç|aynı perdeden sırayla çalıyor|yalnız bir|çalıyor; ikisi aynı|eksik perde hangisi|hangi dizinin göçürülmüşü|makamın dizisi hangisi|Mavi nokta|Bu anlatıma|seyrini hangi çizgi|Seyri nasıldır|başka bir ahenkte|İki ses çalıyor|hangi minör türü|yükseltilen ses|Duyduğun ritim|Aynı adlı/]];
@@ -58,6 +58,7 @@ function sorulariCoz(o, tur, secenek) {
         const yazi = [q.soru && q.soru.metin, q.alt, q.dogruMetin, q.aciklama, q.ipucu, q.formul].concat((q.siklar || []).map(x => x.metin)).join(' ');
         if (/undefined|NaN|\[object|\bnull\b/.test(yazi)) hata(s, q, 'bozuk metin: ' + yazi.slice(0, 80));
         calmaDenet(q).concat(ezgiKurali(q)).forEach(m => hata(s, q, m)); if (ipucuSoyluyor(q)) hata(s, q, 'ipucu cevabı söylüyor: ' + q.ipucu);
+        if (!s.arac && secenek.zarf !== false) zarfDenet(s.id, q).forEach(m => hata(s, q, m));
         try {
           aciklamaDenet(q).forEach(m => hata(s, q, m));
           if (q.tip === 'secim') {
