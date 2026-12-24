@@ -94,9 +94,98 @@
     ]
   }
   };
+  // 0.40: her üniteye ikinci tur sorular. Hepsi ünitenin ders kartlarına dayanır; kavramları karşılaştırır, örneğe uygular
+  const EK = {
+  tmk: {
+    1: [
+      ['Bir araştırmacı yalnız ses kaydını inceliyor, müziği yapanların düşünce ve davranışlarına bakmıyor. Merriam’a göre ne eksiktir?', 'Kavram ve davranış katmanları', ['Frekans ölçümü ve akort bilgisi', 'Eserin notaya alınma tarihi', 'Çoksesli düzenleme çalışması'], 'Model kavram – davranış – ses katmanlarından oluşur; ders sesten önceki iki katmana bakar.'],
+      ['Türk müziğinin gelişim yönüne “yatay” denmesi neyi anlatır?', 'Ezginin seyirle açılıp ilerlemesini', ['Seslerin üst üste akor kurmasını', 'Notaların porteye yan yana yazılmasını', 'Müziğin yalnız oturarak yapılmasını'], 'Batı müziği dikeydir: akor ve çokseslilik. Türk müziğinde merkez makam ve seyirdir.'],
+      ['Simon Frith’in “müzik kimliği inşa eder” sözüne en uygun örnek hangisidir?', 'Bir topluluğun kendini söylediği müzikle kurması', ['Bir çalgının ağacına göre farklı ses vermesi', 'Bir eserin notaya yanlış alınması', 'Bir şarkının plakta kısaltılması'], 'Müzik var olan kimliği yalnız yansıtmaz; onun kurulmasına katılır.'],
+      ['Weber’e göre Batı’nın tampere sistemi ve notası neyin sonucudur?', 'Batı toplumunun rasyonelleşmesinin', ['Batılı kulağın daha hassas olmasının', 'Kilisenin çalgıyı yasaklamasının', 'Halk ezgilerinin tek tek derlenmesinin'], 'Müzik sosyolojisinin kurucusu Weber, müzikteki düzeni toplumun genel gidişine bağlar.'],
+      ['Etnik kimlik ile ulusal kimlik arasındaki fark nedir?', 'Etnik kimlik köken ve gelenekte, ulusal kimlik devlet sınırları içinde kurulur', ['Etnik kimlik bireyseldir, ulusal kimlik yalnızca aileden gelen bir özelliktir ve değişmez', 'Etnik kimlik müzikle ilgilidir, ulusal kimliğin müzikle hiçbir ilgisi yoktur', 'İkisi aynı anlama gelir; ders kitaplarında yalnızca adları değişir'], 'Ulus-devlet etnik kimliklere değer verildiğini duyuramazsa ulusal kimlikte gerilim doğar.'],
+      ['“Uyan ey gözlerim” ile Vivaldi’nin “Yaz”ı derste neyi göstermek için yan yana konur?', 'Zamanın iki kültürde farklı yaşandığını', ['Vivaldi’nin Osmanlı müziğinden etkilendiğini', 'İlahilerin konçertolardan eski olduğunu', 'İki eserin aynı makamda olduğunu'], 'Batı müziği zamanı ölçerek inşa eder; Türk müziği dem ve hâl içinde yaşar.']
+    ],
+    2: [
+      ['Bir törende at koşturularak ağıtlar yakılıyor. Bu hangi törendir ve ağıda ne denir?', 'Yuğ; ağıda sagu denir', ['Sığır; ağıda küğ denir', 'Şölen; ağıda semah denir', 'Toy; ağıda bozlak denir'], 'Yuğ cenaze törenidir; sığır sürek avı, şölen (toy) ziyafettir.'],
+      ['Ögel’in Orhon, Altay, Yenisey-Kırgız ve Tanrı Dağları ayrımı ne söyler?', 'Birbirine bağlı ama çeşitli bir kültür ağı vardır', ['Türk boyları birbirinden habersiz yaşamıştır', 'Bütün boylar tek tip bir kültürü paylaşmıştır', 'Müzik yalnız Altay çevresinde yapılmış, sonra yayılmıştır'], 'Çevreler arasında göç, ticaret, savaş ve akrabalıkla alışveriş vardır.'],
+      ['Dede Korkut’ta “kopuz tutan el kırılmaz” denmesi ozan hakkında ne gösterir?', 'Topluluğun hafızası sayılıp korunduğunu', ['Savaşlarda askerin önünde yürüyüp dövüştüğünü', 'Çalgısını kimseye göstermediğini', 'Hükümdarla akraba sayıldığını'], 'Elinde kopuz olan ozana kılıç çekilmez; o, boyun ortak hafızası ve vicdanıdır.'],
+      ['Kam, baksı ve ozan sözcüklerinin ortak yönü nedir?', 'Kültürü taşıyan kişinin farklı sahalardaki adlarıdır', ['Aynı çalgının boylarına göre aldığı adlardır', 'Bir törenin birbirini izleyen üç bölümünün adlarıdır', 'Üç ayrı dinin görevlilerine verilen adlardır'], 'Altaylarda kam, Kazak-Kırgız sahasında baksı, Oğuzlarda ozan.'],
+      ['Bir ses sanatçısı tek gırtlaktan aynı anda iki ses çıkarıyor. Bu gelenek hangisidir?', 'Tuva ve Hakasların boğaz havası', ['Oğuzların ozanlık geleneği', 'Kazakların baksı töreni', 'Karadeniz’in atma türküsü'], 'Üst ton şarkıcılığı da denir.'],
+      ['Kopuzdan bağlamaya geçişte çalgıda ne değişmiştir?', 'Tekne derinleşmiş, sapa perde bağlanmıştır', ['Tel sayısı azalıp yay eklenmiştir', 'Gövde metalden yapılmaya başlanmıştır', 'Sap kısalmış, gövdeye üfleme deliği açılmıştır'], 'Ozan ve kopuz İslamiyet’ten sonra yok olmaz, biçim değiştirir.']
+    ],
+    3: [
+      ['Yasaklayıcı görüşün “seddi zerâi” mantığı müziğe nasıl uygulanır?', 'Yoldan çıkarabileceği için baştan kapatılır', ['İyiliğe vesile olduğu sürece serbest bırakılır', 'Yalnızca kalbiyle dinleyen ehil kişilere izin verilir', 'Ayette geçmediği için hüküm verilmez'], 'Tehlikeye giden yol baştan kapatılır. Ruhsat verenlere göre ses bir vasıtadır.'],
+      ['Fıkıh kaynaklarında “müzik haram mı?” diye tek bir hüküm aramak neden zordur?', 'Fıkıhta “müzik” diye tek bir terim yoktur', ['Fakihler bu konuda hiç yazmamıştır', 'Kaynakların hepsi Farsça yazılmıştır', 'Müzik o dönemde henüz bilinmiyordu'], 'Gınâ insan sesiyle nağmeyi, melâhî ve meâzif çalgıları anlatır; hükümleri de ayrıdır.'],
+      ['Tasavvufta güzel nağmenin insanı heyecanlandırması nasıl açıklanır?', 'Ruh, Bezm-i Elest’teki ilk ahengi hatırlar', ['Kulak yüksek sese karşı kendini korur', 'Göksel küreler o anda durup insanı dinler', 'Dinleyen kişi çalgının yapısını düşünür'], 'Ruhların “Evet!” dediği an bütün güzel nağmelerin aslı sayılır (A’râf 172).'],
+      ['Hanbelî görüşünde çalgı ile insan sesi nasıl ayrılır?', 'Çalgı caiz değildir, güzel sesle terennüm mübahtır', ['Çalgı mübahtır, güzel sesle okumak caiz değildir', 'İkisi de Kur’an okurken müstehap sayılır', 'İkisi de hiçbir koşulda caiz görülmez'], 'Bu ayrım camide neden insan sesiyle yetinildiğini anlamaya da yardım eder.'],
+      ['Ebussuud ile Halvetî şeyhi Şemseddin Efendi’nin devrân tartışmasında ortak ölçü nedir?', 'Yapılan işin niyeti', ['Kullanılan çalgının türü', 'Okunan şiirin dili', 'Dergâhın bulunduğu şehir'], 'Şeyh fetvayı reddetmez; “bizimki aşk-ı ilahiden” diyerek niyeti kendi lehine okur.'],
+      ['Itrî’nin Segâh Tekbiri derste hangi düşünceye örnek verilir?', 'Müzik ibadetin süsü değil taşıyıcısıdır', ['Müzik ibadetten ayrı bir eğlencedir', 'Çalgısız müzik eksik sayılmalıdır', 'Dini eserler saray için bestelenmiştir'], 'Kulun saygısını kayda geçiren bir ses mimarisidir; camide, ibadetin içinde okunur.']
+    ],
+    4: [
+      ['Usulsüz okunan, yalnız dergâhlarda duyulan ve zikir durduğunda söylenen form hangisidir?', 'Durak', ['Şuğul', 'Tevşih', 'Nefes'], 'Şuğul Arapça, nefes Bektaşî şiirine dayanır; tevşih cumhurun okuduğu besteli parçadır.'],
+      ['Mevlevî âyininde anlamın ve müziğin doruğu neden aynı yerde, 3. selâmdadır?', 'Hayranlığın aşka dönüştüğü yerde geçkiler de en çoktur', ['Âyin orada bittiği için bütün çalgılar bir arada susar', 'Semâzenler o bölümde ilk kez meydana çıkar', 'Itrî’nin na’tı yalnız bu bölümde okunur'], '3. selâm: Devr-i Kebîr’den Semâî’ye geçilir, vuslatı anlatır.'],
+      ['Mevlevîlik, Bektaşîlik ve Alevilik topluluğa katılma bakımından nasıl ayrılır?', 'Çileyle, nasip almakla, soyla', ['Soyla, çileyle, nasip almakla', 'Üçünde de herkes serbestçe katılır', 'Üçüne de yalnız şehirliler alınır'], 'Bin bir günlük çile; isteğe bağlı nasip; soya bağlılık ve musahiplik.'],
+      ['Alevi ceminde bağlamaya “Telli Kur’an” denmesi neyi gösterir?', 'Çalgının inancın hafızasını taşıdığını', ['Üzerine ayetlerin yazıldığını', 'Yalnız camide çalınabildiğini', 'Tellerinin Mekke’den getirildiğini'], 'Baş köşede durur, öpülüp başa götürülür; deyiş, düvaz ve miraçlama onunla okunur.'],
+      ['Semahlarda Timisi’nin “değişmez kural” dediği düzen hangisidir?', 'Ağır bir bölümün ardından daha canlı bölüm gelir', ['Hızlı başlanır, her bölümde biraz daha yavaşlanır', 'Baştan sona tek ve sabit tempo korunur', 'Her bölümde makam ve usul birlikte değişir'], 'Ağırlama – karşılama – yeldirme; karşılama her semahta bulunmaz.'],
+      ['Bir köyde akşam ezanı segâhta, sabah ezanı sabâda okunuyor. Bu, gelenek için ne anlatır?', 'Makam cemaate vakti de haber verir', ['Müezzinin yalnız iki makam bildiğini', 'Ezanın usullü bir form olduğunu', 'Vakit ile makam arasında bağ olmadığını'], 'Erguner ve Tanlak şemaları sabah ve akşam vakitlerinde uyuşur; bu bilgi meşkle aktarılır.']
+    ],
+    5: [
+      ['Mehterin her çalgısından yedi tane bulunması (yedi kat) kime ne anlatırdı?', 'Takım sahibinin rütbesini', ['Nevbette çalınacak eserin makamını', 'O gün kılınacak namazı', 'Çalgıcıların yaşını'], 'Takım büyüdükçe rütbe büyür; kös ise yalnız padişaha aittir.'],
+      ['1826’da mehterin de ortadan kalkmasının nedeni nedir?', 'Bağlı olduğu Yeniçeri ocağının kaldırılması', ['Çalgılarının Avrupa’ya satılması', 'Gazâlî’nin davulu yasaklaması', 'Avrupa bandolarının sarayda daha çok beğenilmesi'], 'İki yıl sonra yeni askerî bandonun başına Giuseppe Donizetti geçer.'],
+      ['Seferli koğuşunun müzik açısından önemi nedir?', 'Musiki eğitimi 1636’dan sonra burada toplanmıştır', ['Mehter takımı savaşa buradan uğurlanmıştır', 'Harem cariyeleri derslerini burada almıştır', 'Padişahın şahsî hizmeti burada görülmüştür'], 'IV. Murad kurdu; “Seferliden tanburi” gibi unvanlar müzisyenin kimliği oldu.'],
+      ['Ingres’in harem resmi ile harem harcama defterleri karşılaştırılınca ne görülür?', 'Resim hayaldir, belgeler düzenli eğitimi gösterir', ['Resim ile belgeler birbirini her ayrıntıda doğrular', 'Belgeler haremde müzik yapılmadığını gösterir', 'Resim, hocaların kimliğini belgelerden iyi verir'], 'Ressam İstanbul’a hiç gelmemiştir. Defterlerde saz, hoca ve bordro tek tek yazılıdır.'],
+      ['III. Selim’in hocası Tanburi İsak’ı ayakta karşılaması neyi değiştirir?', 'Patron ile çalışan, hoca ile talebeye dönüşür', ['Saraydaki maaş sistemini kaldırır', 'Fatih’in kaldırdığı nevbet geleneğini geri getirir', 'Hocaların Enderûn’a girmesini yasaklar'], 'Osman Bey nevbete, yani hükümranlık işaretine ayağa kalkmıştı; burada saygı ustalığadır.'],
+      ['Basmacı Abdi ile Mustafa İzzet’in hikâyelerinde ortak olan yol hangisidir?', 'Padişahın yeteneği bizzat fark etmesi', ['Babalarının Enderûn’da görevli olması', 'Yabancı bir elçinin onları önermesi', 'Harem hocalarının onları yetiştirmesi'], 'Birini III. Selim, ötekini II. Mahmud duyup beğenir. Saraya girmenin dört yolundan biridir.']
+    ]
+  },
+  thm: {
+    1: [
+      ['Bir âşık, eski bir ozanın deyişini kendi yöresinin ezgisiyle söylüyor. Bu durum neye örnektir?', 'Halk sanatçılarının geleneği yaşatma biçimine', ['Eserin sahibinin değişmesine', 'Kuramsal bilgiyle beste yapmaya', 'Uzun havanın kırık havaya dönmesine'], 'Emnalar: eski ozanların deyişlerini, yetiştikleri yörenin müziğiyle söylerler.'],
+      ['THM’nin iki kaynağı hangisidir?', 'Âşıklar ve türkü yakıcılar', ['Saray ve tekke', 'Derleyiciler ve radyo sanatçıları', 'Ozanlar ve mehterler'], 'İkisi de duygu ve düşüncesini irticâlen müziğe aktarır.'],
+      ['“Türkü” sözcüğünün kuruluşu ne anlama gelir?', 'Türke ait, Türke özgü', ['Türkçe söylenen dua', 'Töreye uygun olan', 'Türlü ezgilerin toplamı'], 'Türk + Arapçanın nispet eki “-î”.'],
+      ['Bir türkü askerdeki ölümü, bir başkası düğünü anlatıyor. Bunları konusuna göre ayıran kimdir?', 'Mehmet Özbek', ['Muzaffer Sarısözen', 'Süleyman Şenel', 'Ziya Gökalp'], 'Özbek: lirik, satirik, olay, tören-mevsim, iş-meslek, pastoral, didaktik, oyun. Sarısözen usule, Şenel icra biçimine bakar.'],
+      ['Tanpınar neden Anadolu’nun romanını yazacaklara türküleri gösterir?', 'Türküler halkın yaşadıklarını taşıdığı için', ['Türkülerin sözleri roman gibi uzun olduğu için', 'Türkülerin yazarları bilindiği için', 'Türküler sarayda yazıya geçirildiği için'], 'Halk müziği temelini halkın yaşanmışlığından alır; hikâyesi olmayan türkü yok gibidir.']
+    ],
+    2: [
+      ['Bağlama mızrapsız, şelpeyle çalınıyor; ardından deyiş ve nefes geliyor. Hangi uzun hava türüdür?', 'Arguvan havası', ['Yol havası', 'Barak', 'Müstezad'], 'Malatya-Arguvan ve Kahramanmaraş’taki Alevi Türkmenlerin uzun havasıdır; çoğunlukla hüseynîdir.'],
+      ['Tulum ya da kemençe eşliğinde, yaylaya giderken okunan uzun hava hangisidir?', 'Yol havası', ['Gurbet havası', 'Maya', 'Hoyrat'], 'Rize ve Trabzon’da okunur; ardından atma türkü geleneği gelir.'],
+      ['Barak ile dîvânın seyirleri nasıl ayrılır?', 'Barak tizden peste iner, dîvân pestten tize çıkar', ['Barak pestten tize çıkar, dîvân tizden peste iner', 'İkisi de tek ses çevresinde dolaşır', 'İkisinde de seyir icracının isteğine bırakılır'], 'Seyir yönü türü tanımada iyi bir ipucudur.'],
+      ['“Bozlamak” sözcüğünün anlamı bozlağın söylenişine nasıl yansır?', 'Yüksek sesle, feryat eder gibi okunur', ['Fısıltıya yakın, alçak sesle okunur', 'Karşılıklı iki toplulukça okunur', 'Usul vurarak, neşeyle okunur'], 'Ses vermek, feryat etmek, acı acı ağıt söylemek. Toroslardaki Avşar ve Türkmenlerin ifadesidir.'],
+      ['Teke yöresinde okunan, sesi kaydırarak karara giden uzun hava hangisidir?', 'Gurbet havası', ['Dîvân', 'Bozlak', 'Arguvan havası'], 'Glissando en karakteristik özelliğidir; sıla hasretini anlatır, karcığar ve hüseynî sıktır.']
+    ],
+    3: [
+      ['Trakya’da iki kişi karşı karşıya, 9 zamanlı bir ezgiyle oynuyor. Bu hangi türdür?', 'Karşılama', ['Horo', 'Bar', 'Teke zortlatması'], 'Horo da Trakya’dandır ama sıra ya da daire oyunudur ve çoğunlukla 2 ya da 4 zamanlıdır.'],
+      ['Barbaşı ve pöççük hangi oyunun, dizinin hangi uçlarındaki kişileridir?', 'Barın başındaki ve sonundaki', ['Halayın sonundaki ve başındaki', 'Zeybeğin ortasındaki ve başındaki', 'Horonun başındaki ve ortasındaki'], 'Bar Kuzeydoğu Anadolu’da, en az beş altı kişiyle dizilerek oynanır.'],
+      ['Kahramanlık konulu, çoğunlukla aksak usullü, erkekler arasında söylenen tür hangisidir?', 'Koçaklama', ['Ağıt', 'Düvaz', 'Güvende'], 'Kars, Erzurum, Artvin ve Ağrı’da yaygındır; âşık önce sazla gezinir.'],
+      ['Düvaz adını nereden alır?', 'Farsça on ikiden; 12 imam için söylenir', ['On iki telli meydan sazından', 'On iki zamanlı bir usulden', 'On iki kişiyle dönülen semahtan'], 'Cemde zâkirler “üç deyiş, bir düvaz” okur; güfteler çoğunlukla Şah Hatayî’nindir.'],
+      ['Zeybek ile halay arasındaki temel oyun farkı nedir?', 'Zeybek solo karakterlidir, halay toplu oynanır', ['Zeybek topludur, halayı tek kişi oynar', 'Zeybek davulsuz, halay zurnasız oynanır', 'Zeybek dinî, halay askerî bir oyundur'], 'Zeybek Ege’nin ağır, heybetli oyunudur; halay bölüm bölüm hızlanır.']
+    ],
+    4: [
+      ['İki âşık belli bir uyak ve ezgi kalıbına uyarak atışıyor. Buradaki “ayak” ne demektir?', 'Atışmanın uyulacak kalıbı', ['Eserden önceki ritmik açış', 'Ezginin karar perdesi', 'Usulün son vuruşu'], 'Âşık geleneğindeki anlam. Atma türküler ise belli bir ayağa bağlı değildir.'],
+      ['“Misket ayağı” ve “Kerem ayağı” sözlerinde ayak neyin yerine kullanılır?', 'Ezginin dizi ya da makam adının', ['Türkünün derlendiği köyün', 'Atışmada verilen konunun', 'Çalgının akort düzeninin'], 'Misket ayağı denen dizi ferahnâk dizisiyle ilişkilendirilir.'],
+      ['Aynı sesleri kullanan iki ezginin seyri farklıysa neleri ortak, neleri ayrıdır?', 'Dizileri ortak, makamları ayrı olabilir', ['Makamları ortak, dizileri ayrıdır', 'Hem dizileri hem makamları ayrıdır', 'Ortaklık yalnız usullerindedir'], 'Dizi seslerin sıralanışıdır, seyirden bağımsızdır. Makam dizi ile seyrin bütünüdür.'],
+      ['Sarısözen’in uzun hava tanımındaki hangi söz makam düşüncesine en yakındır?', '“Seyri belli kalıplara bağlı”', ['“Ölçü bakımından serbest”', '“Oyun havaları gibi”', '“Ritmi belli olan”'], 'Makam, dizi ile o dizi içindeki seyrin bütünüdür.'],
+      ['“Urfa Dîvân Ayağı” adında ayak sözcüğü hangi anlama yakındır?', 'Dîvândan önce çalınan ritmik giriş', ['Dîvânı okuyan âşığın mahlası', 'Dîvânın son dizesindeki uyak', 'Dîvân sazının alt teli'], 'Müstezad ayağı ve maya ayağı da çalgıların çaldığı ritmik girişi anlatır.']
+    ],
+    5: [
+      ['7 zamanlı bir horon Sarısözen’in hangi grubuna girer?', 'Bileşik usul', ['Basit usul', 'Karma usul', 'Usulsüz ezgi'], 'Basit 2–4, bileşik 5–9, karma 10 ve üzeridir.'],
+      ['2+2+3 düzenindeki bir usul kaç zamanlıdır ve neden aksaktır?', '7; birimleri eşit uzunlukta değildir', ['7; birimlerin hepsi ikilidir', '6; vuruşlar eşit aralıklıdır', '9; üç birimi de üçerlidir'], 'İkili ve üçlü birimler yan yana gelince kulağa topallar gibi gelir.'],
+      ['Uzunkaya’nın Sarısözen’in kitabına aktardığı eleştiri nedir?', 'Örneklerin çoğu ritim kalıbını değil toplam süreyi gösterir', ['Usullerin hepsi yanlış bölgelere yazılmıştır', 'Kitapta aksak usullere hiç yer verilmemiştir', 'Uzun havalar da usullü olarak gösterilmiştir'], 'Ölçü ile usul karışır: 9/8 ölçüdür; 2+2+2+3 düzeni ise usulü anlatır.'],
+      ['Uzun havalar usulsüz olduğu hâlde dîvânda 2/4 ve 4/4 neden geçer?', 'Giriş ve ara sazları ritmiktir', ['Güfteli kısımları da usullüdür', 'Dîvân bir oyun havasıdır', 'Âşıklar tempoyu alkışla tutar'], 'Söz serbest, saz ritmiktir. Müstezadın girişi de böyledir.'],
+      ['12 zamanlı bir ezgi, Sarısözen’e göre nasıl oluşmuş sayılır?', 'Ana ve bileşik usullerin birleşmesiyle', ['Tek bir ana usulün hızlanmasıyla', 'Yalnız iki zamanlı usulün uzamasıyla', 'Usulün bütünüyle serbest bırakılmasıyla'], '10 zamanlı ve üzeri usuller karma usullerdir.']
+    ],
+    6: [
+      ['Tar, ud ve cümbüşten hangisi kitaptaki gruplamada bağlamayla aynı gruptadır?', 'Üçü de; hepsi mızrapla çalınır', ['Yalnız tar; çünkü perdelidir', 'Yalnız ud; çünkü en eskisidir', 'Hiçbiri; üçü de yaylı çalgıdır'], 'Ölçüt sesin nasıl çıktığıdır. Ud ve cümbüş perdesizdir ama yine mızraplıdır.'],
+      ['Iklığ ile kabak kemanenin ortak yönü nedir?', 'Deri göğüslü ve yaylı olmaları', ['Üflenerek çalınmaları', 'Karadeniz’e özgü olmaları', 'On ikişer telli olmaları'], 'Iklığ yaylıların atası sayılır; kabak kemanenin gövdesi su kabağındandır.'],
+      ['Meydan sazı ile curayı ayıran nedir?', 'Biri ailenin bas sazı, öteki en küçüğüdür', ['Biri yayla, öteki mızrapla çalınır', 'Biri perdesiz, öteki tek tellidir', 'Biri Ege’ye, öteki Trakya’ya özgüdür'], 'Meydan sazı 12 telli ve pest; cura yaklaşık 50 cm ve tizdir.'],
+      ['Düğünde açık havada çalınacak, sesi en uzağa giden ikili hangisidir?', 'Davul ve zurna', ['Mey ve kaşık', 'Cura ve def', 'Sipsi ve kaval'], 'Zurna en yaygın üflemelidir; davul gür ve tok sesli bir açık hava çalgısıdır.'],
+      ['Kemençede “zil, sağır, bom” neyin adıdır?', 'Üç telinin', ['Üç ayrı kemençe boyunun', 'Gövdesindeki üç parçanın', 'Üç bölümlü horonun'], 'İnce çelik tel zil, kalınlar sağır ve bomdur; dörtlü akortlanır.']
+    ]
+  }
+  };
   Object.keys(T).forEach(function (id) {
     const d = typeof ORTAK !== 'undefined' && ORTAK[id];
     if (!d) return;
-    d.uniteler.forEach(function (u) { u.test = T[id][u.no] || []; });
+    d.uniteler.forEach(function (u) { u.test = (T[id][u.no] || []).concat((EK[id] || {})[u.no] || []); });
   });
 })();
