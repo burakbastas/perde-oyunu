@@ -572,6 +572,12 @@ sina('donanım işaretleri portede alışılmış yerlerinde ve sırasında', (o
   const y = s => o.calistir(`donanimNotalari(${s}).map(n => [notaY(adim(n)), n.a])`);   // sol anahtarı: Fa5 Do5 Sol5 Re5 La4 Mi5 Si4 · Si4 Mi5 La4 Re5 Sol4 Do5 Fa4
   esit(y(7), [50, 65, 45, 60, 75, 55, 70].map(k => [k, '#'])); esit(y(-7), [70, 55, 75, 60, 80, 65, 85].map(k => [k, 'b'])); esit(y(0), []);
 });
+sina('Batı diktesinde karar sesinin adı çalınan sesin adıdır', (o) => {
+  esit(o.calistir('Object.values(BD_TONLAR).map(T => [T.kararAd === HARF_AD[T.karar % 7], T.ad.indexOf(T.kararAd + " ") === 0, T.akor[0] % 7 === T.karar % 7])'), [[true, true, true], [true, true, true]]);
+});
+sina('yedek yüklenirken taşıma çökerse eski kayıt kalır', (o) => {
+  esit(o.calistir('var kod = yedekKodu(); DURUM.bonus = 9; kayitTasi = () => { throw new Error("x"); }; [yedekYukle(kod), DURUM.bonus]'), [false, 9]);
+});
 sina('sayım vuruşları ölçüyü tam doldurur', (o) => {
   esit(o.calistir('Object.keys(OLCULER).filter(k => { const O = OLCULER[k], t = O.g.reduce((a, b) => a + b, 0), [p, b] = k.split("/").map(Number); return O.sayim.vurus * O.sayim.u !== t || t !== p * 48 / b; })'), []);
 });

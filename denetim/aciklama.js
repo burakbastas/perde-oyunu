@@ -96,6 +96,11 @@ function aciklamaDenet(q) {
   if (dm && dm[3] !== (dm[2] === 'diyez' ? DIYEZ : DIYEZ.slice().reverse()).slice(0, +dm[1]).map(x => x + (dm[2] === 'diyez' ? '♯' : '♭')).join(' ')) H.push('doğru cevap yazısı yanlış: ' + q.dogruMetin);
   if (q.ikiI && /Aralıklar: /.test(t)) { const b = q.ikiI.ust.map((u, i) => ({ 2: 'Üçlü', 4: 'Beşli', 5: 'Altılı', 7: 'Sekizli', 9: 'Onlu' })[u - q.ikiI.alt[i]]).join(' · '); if (t.match(/Aralıklar: ([^\n]*)/)[1].trim() !== b) H.push('iki sesin aralıkları yanlış, olmalı: ' + b); }
   const ip = duz(q.ipucu), yon = /^(Diyez sırası: Fa Do|Son diyezin)/.test(ip) ? 'diyez' : /^(Bemol sırası: Si Mi|Sondan bir önceki bemol)/.test(ip) ? 'bemol' : null;
+  const sor = duz((q.soru && q.soru.metin) || '') + ' ' + duz(q.alt), tn = q.soru && q.soru.metin && tonAd(duz(q.soru.metin).trim());
+  if (/^Sadece 7\. derece$/.test(ip) && !/armonik/i.test(sor)) H.push('ipucu armonik diyor, soru demiyor: ' + sor);
+  if (/^6\. ve 7\. dereceler$/.test(ip) && !/melodik/i.test(sor)) H.push('ipucu melodik diyor, soru demiyor: ' + sor);
+  if (yon && tn && tn.s && (tn.s > 0) !== (yon === 'diyez')) H.push('ipucu tona uymuyor: ' + sor + ' | ' + ip);
+  if (/beşli mü\?|dörtlü mi\?/.test(sor)) H.push('soru eki yanlış: ' + sor);
   if (yon && !new RegExp('\\d ' + yon).test(duz(q.aciklama))) H.push('ipucu öbür işaretlerden söz ediyor: ' + ip);
   return H;
 }
