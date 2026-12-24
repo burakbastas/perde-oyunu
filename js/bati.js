@@ -29,13 +29,6 @@ function aralikKur(alt, kod) {
   if (Math.abs(u.d) > 1) return null;
   return { h: u.h, o: u.o, a: u.a };
 }
-function aralikBul(alt, ust) {
-  const n = adim(ust) - adim(alt) + 1;
-  if (n < 2 || n > 7) return null;
-  const fark = yarimOf(ust) - yarimOf(alt) - TABAN_YARIM[n];
-  const q = nitelikler(n).find(function (x) { return nitFark(n, x) === fark; });
-  return q ? q + n : null;
-}
 function cevrimKod(k) {
   const n = +k.slice(1);
   return { E: 'A', A: 'E', K: 'B', B: 'K', T: 'T' }[k[0]] + (9 - n);
@@ -59,7 +52,7 @@ function aralikAciklama(x) {
   const n = +x.kod.slice(1);
   const harfler = [];
   for (let i = 0; i < n; i++) harfler.push(HARF_AD[(x.alt.h + i) % 7]);
-  return '<b>' + batiAd(x.alt, true) + ' – ' + batiAd(x.ust, true) + '</b>: ' + harfler.join('-') + ' = ' + n + ' harf → ' + SAYI_AD[n].toLowerCase() +
+  return '<b>' + batiAd(x.alt, true) + ' – ' + batiAd(x.ust, true) + '</b>: ' + harfler.join('-') + ' = ' + n + ' harf → ' + SAYI_AD[n].toLocaleLowerCase('tr') +
     '. Aralarında ' + kodYarim(x.kod) + ' yarım ses → <b>' + kodAd(x.kod) + '</b>.';
 }
 function aralikPorte(x) { return { notalar: [x.alt, x.ust], aralik: 52 }; }
@@ -85,7 +78,7 @@ function batiAralikSoru(tip, kodlar, ariza) {
     q.siklar = [n].concat(sec).map(function (m) { return { key: String(m), metin: SAYI_AD[m] }; });
     q.dogru = String(n); q.dogruMetin = SAYI_AD[n];
     q.oge = null;
-    q.aciklama = '<b>' + batiAd(x.alt, true) + ' – ' + batiAd(x.ust, true) + '</b>: alt ve üst nota dahil ' + n + ' harf → ' + SAYI_AD[n].toLowerCase() + '. İşaretler sayıyı değiştirmez.';
+    q.aciklama = '<b>' + batiAd(x.alt, true) + ' – ' + batiAd(x.ust, true) + '</b>: alt ve üst nota dahil ' + n + ' harf → ' + SAYI_AD[n].toLocaleLowerCase('tr') + '. İşaretler sayıyı değiştirmez.';
     q.ipucu = 'Alttaki ve üstteki notayı da sayarak harfleri say';
   } else if (tip === 'ad') {
     q.soru = { porte: aralikPorte(x) }; q.alt = 'Bu aralığın adı nedir?';
@@ -100,16 +93,17 @@ function batiAralikSoru(tip, kodlar, ariza) {
   } else if (tip === 'sayiKur') {
     const n = +x.kod.slice(1);
     q.tip = 'yer'; q.oge = null;
-    q.soru = { metin: batiAd(x.alt) + ayrilmaEki(batiAd(x.alt)) + ' yukarı bir ' + SAYI_AD[n].toLowerCase() }; q.alt = 'Üst notayı porteye yerleştir (işaret gerekmez)';
+    q.soru = { metin: batiAd(x.alt) + ayrilmaEki(batiAd(x.alt)) + ' yukarı bir ' + SAYI_AD[n].toLocaleLowerCase('tr') }; q.alt = 'Üst notayı porteye yerleştir (işaret gerekmez)';
     q.yer = { slotlar: [{ sabit: x.alt }, {}], palet: null, beklenen: [x.alt, { h: x.ust.h, o: x.ust.o, a: null }], sadeceAdim: true, smax: 42 };
-    q.dogruMetin = HARF_AD[x.ust.h] + x.ust.o;
-    q.aciklama = n + ' harf: alt nota dahil saymaya başla.';
+    q.dogruMetin = HARF_AD[x.ust.h];
+    const harfler = []; for (let i = 0; i < n; i++) harfler.push(HARF_AD[(x.alt.h + i) % 7]);
+    q.aciklama = '<b>' + harfler.join('-') + '</b> = ' + n + ' harf. Saymaya alt notadan başlanır.';
   } else if (tip === 'cevrim') {
     const c = cevrimKod(x.kod);
     q.soru = { metin: kodAd(x.kod) }; q.alt = 'Çevrimi nedir?';
     q.siklar = [c].concat(aralikCeldirici(c)).map(function (k) { return { key: k, metin: kodAd(k) }; });
     q.dogru = c; q.dogruMetin = kodAd(c);
-    q.aciklama = kodAd(x.kod) + ' çevrilince <b>' + kodAd(c) + '</b> olur: ' + x.kod.slice(1) + ' + ' + c.slice(1) + ' = 9; ' + NIT_AD[x.kod[0]].toLowerCase() + ' ↔ ' + NIT_AD[c[0]].toLowerCase() + '.';
+    q.aciklama = kodAd(x.kod) + ' çevrilince <b>' + kodAd(c) + '</b> olur: ' + x.kod.slice(1) + ' + ' + c.slice(1) + ' = 9; ' + NIT_AD[x.kod[0]].toLocaleLowerCase('tr') + ' ↔ ' + NIT_AD[c[0]].toLocaleLowerCase('tr') + '.';
     q.ipucu = 'Sayıların toplamı 9 olur';
   } else if (tip === 'cevrimSec' || tip === 'cevrimKur') {
     // 3.5: çevrim portede. Alt nota bir oktav yukarı taşınır: [üst nota, alt nota + oktav]
@@ -122,7 +116,7 @@ function batiAralikSoru(tip, kodlar, ariza) {
       q.yer = { slotlar: [{ sabit: ustN }, {}], palet: 'bati', beklenen: [ustN, tasinan], smax: 44 };
       q.dogruMetin = kodAd(c);
     } else {
-      const dis = aralikCeldirici(c).map(function (k) { return aralikKur(ustN, k); }).filter(function (n) { return n && !notaEsit(n, tasinan) && adim(n) <= 44; }).slice(0, 3);
+      const dis = aralikCeldirici(c).concat(karistir(TUM_KODLAR.filter(function (k) { return k !== c && Math.abs(+k.slice(1) - +c.slice(1)) <= 1; }))).map(function (k) { return aralikKur(ustN, k); }).filter(function (n, i, L) { return n && !notaEsit(n, tasinan) && adim(n) <= 44 && L.findIndex(function (y) { return y && notaEsit(y, n); }) === i; }).slice(0, 3);
       if (dis.length < 2) return batiAralikSoru('cevrimPorte', kodlar, ariza);
       q.alt = 'Bu aralığın çevrimi hangisi?';
       q.siklar = [tasinan].concat(dis).map(function (n, i) { return { key: i ? 'y' + i : 'd', porte: { notalar: [ustN, { h: n.h, o: n.o, a: n.a || null }], aralik: 52 } }; });
@@ -210,14 +204,14 @@ function tonSoru(tip, kumeler) {
   } else if (tip === 'ilgili') {
     if (Math.random() < 0.5) {
       q.soru = { metin: tonAd(s, 'majör') }; q.alt = 'İlgili minörü hangisi?';
-      const dis = yakinTonlar(s, tum, 2);
+      const dis = yakinTonlar(s, tum, 3);
       const ayniAd = s - 3 >= -7 ? [s - 3] : [];
       const sec = benzersiz([s].concat(ayniAd, dis)).slice(0, 4);
       q.siklar = sec.map(function (k) { return { key: String(k), metin: tonAd(k, 'minör') }; });
       q.dogru = String(s); q.dogruMetin = tonAd(s, 'minör');
     } else {
       q.soru = { metin: tonAd(s, 'minör') }; q.alt = 'İlgili majörü hangisi?';
-      const dis = yakinTonlar(s, tum, 2);
+      const dis = yakinTonlar(s, tum, 3);
       const ayniAd = s + 3 <= 7 ? [s + 3] : [];
       const sec = benzersiz([s].concat(ayniAd, dis)).slice(0, 4);
       q.siklar = sec.map(function (k) { return { key: String(k), metin: tonAd(k, 'majör') }; });
@@ -252,7 +246,7 @@ function tonSoru(tip, kumeler) {
     const hedef = k0 + yon;
     q.oge = tonOge(k0);
     q.soru = { metin: tonAd(k0, 'majör') }; q.alt = (tip === 'dominant' ? 'Dominant' : 'Alt dominant') + ' tonu hangisi?';
-    const dis = benzersiz([k0 - yon, hedef + yon, k0 + 3 * yon, k0].filter(function (k) { return k !== hedef && k >= -7 && k <= 7; })).slice(0, 3);
+    const dis = benzersiz([k0 - yon, hedef + yon, k0 + 3 * yon, k0 - 2 * yon, k0 - 3 * yon, k0 + 4 * yon].filter(function (k) { return k !== hedef && k >= -7 && k <= 7; })).slice(0, 3);
     q.siklar = [hedef].concat(dis).map(function (k) { return { key: String(k), metin: tonAd(k, 'majör') }; });
     q.dogru = String(hedef); q.dogruMetin = tonAd(hedef, 'majör');
     q.aciklama = 'Beşliler çemberinde ' + (tip === 'dominant' ? 'saat yönünde (tam beşli yukarı, bir diyez fazla / bir bemol eksik)' : 'saat yönünün tersine (tam beşli aşağı, bir bemol fazla / bir diyez eksik)') +
@@ -314,7 +308,7 @@ function minorSoru(tip, kumeler) {
     q.siklar = ['dogal', 'armonik', 'melodik'].map(function (t) { return { key: t, metin: MINOR_TUR_AD[t] }; });
     q.dogru = tur; q.dogruMetin = MINOR_TUR_AD[tur];
     q.aciklama = '<b>' + ton + '</b> · doğal minörde değişiklik yok; armonikte 7. derece yükselir (' + degisen('armonik').join(', ') + '); melodikte (çıkarken) 6. ve 7. dereceler yükselir (' + degisen('melodik').join(', ') + ').';
-    q.ipucu = 'Doğal minör, ilgili majörün donanımıyla aynı sesleri kullanır. 7. derece yükseltilmiş mi?';
+    q.ipucu = '6. ve 7. derecelere bak: ikisi mi yükselmiş, yalnız 7. mi, yoksa donanımdaki gibi mi kalmışlar?';
   } else {
     const t = Math.random() < 0.55 ? 'armonik' : 'melodik';
     q.soru = { metin: ton }; q.alt = (t === 'armonik' ? 'Armonik minörde' : 'Melodik minörde (çıkarken)') + ' yükseltilen ses(ler)?';
@@ -355,7 +349,7 @@ function cemberSVG() {
     svg.appendChild(t);
     const x2 = 150 + 84 * Math.cos(aci), y2 = 150 + 84 * Math.sin(aci);
     const t2 = svgEl('text', { x: x2, y: y2 + 4, 'font-size': 10, 'text-anchor': 'middle', fill: 'currentColor', opacity: .8 });
-    t2.textContent = (s === 6 ? 'Re♯' : batiAd(tonikNota(s, 'minör'), true)).toLowerCase();
+    t2.textContent = (s === 6 ? 'Re♯' : batiAd(tonikNota(s, 'minör'), true)).toLocaleLowerCase('tr');
     svg.appendChild(t2);
     const t3 = svgEl('text', { x: 150 + 104 * Math.cos(aci), y: 150 + 104 * Math.sin(aci) + 3, 'font-size': 8, 'text-anchor': 'middle', fill: 'currentColor', opacity: .55 });
     t3.textContent = s === 0 ? '' : s === 6 ? '6♯/6♭' : Math.abs(s) + (s > 0 ? '♯' : '♭');
@@ -516,13 +510,15 @@ BATI_UNITELER[9].ders = function () {
 // Tekrar (Leitner)
 function batiOgeSorusu(id) {
   const p = id.split(':');
+  if (p[1] === 'y') return ysOgeSorusu(p[2]);
   if (p[1] === 'a') {
     const kod = p[2];
-    const tip = rastgele(['ad', 'ad', 'kur', 'cevrim']);
+    const tip = rastgele(['ad', 'ad', 'kur', uniteBaslamadi(UNITE.b5) ? 'kur' : 'cevrim']);   // çevrim b5'te öğrenilir
     return batiAralikSoru(tip, [kod], 0.4);
   }
   const s = +p[2];
-  return tonSoru(rastgele(['donanimMajor', 'donanimMinor', 'tonDonanim', 'ilgili', 'klavyeMajor', 'ilgiliPorte', 'diziTon']), [s]);   // 3.4: görsel sorular da
+  const major = ['donanimMajor', 'klavyeMajor', 'diziTon'];   // 3.4: görsel sorular da; minörler b8'de öğrenilir
+  return tonSoru(rastgele(uniteBaslamadi(UNITE.b8) ? major : major.concat(['donanimMinor', 'tonDonanim', 'ilgili', 'ilgiliPorte'])), [s]);
 }
 
 // =====================================================

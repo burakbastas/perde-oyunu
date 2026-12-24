@@ -104,6 +104,8 @@ function perdeYazimMetni(p) { return p.parcalar.map(notaMetni).join(' = '); }
 function komaAdi(d) {
   return { 1: 'koma', 3: '3 koma', 4: 'bakiye', 5: 'küçük mücenneb', 8: 'büyük mücenneb' }[d] || (d + ' koma');
 }
+// Adı olan aralıklarda komayı da yazar: "bakiye (4 koma)"; adsız aralıkta yalnız "3 koma"
+function komaAdiSayili(d) { const ad = komaAdi(d); return /koma$/.test(ad) && d !== 1 ? ad : ad + ' (' + d + ' koma)'; }
 // "Neva + bakiye (4 koma) · Hüseyni − küçük mücenneb (5 koma)"
 function perdeKural(p) {
   if (p.tam) return HARF_AD[p.parcalar[0].h] + ' notasına denk gelen tam ses.';
@@ -114,8 +116,8 @@ function perdeKural(p) {
     if (x.koma > p.koma && (!ust || x.koma < ust.koma)) ust = x;
   });
   const parca = [];
-  if (alt) parca.push(alt.ad + ' + ' + komaAdi(p.koma - alt.koma) + ' (' + (p.koma - alt.koma) + ' koma)');
-  if (ust) parca.push(ust.ad + ' − ' + komaAdi(ust.koma - p.koma) + ' (' + (ust.koma - p.koma) + ' koma)');
+  if (alt) parca.push(alt.ad + ' + ' + komaAdiSayili(p.koma - alt.koma));
+  if (ust) parca.push(ust.ad + ' − ' + komaAdiSayili(ust.koma - p.koma));
   return parca.join(' · ');
 }
 
@@ -227,7 +229,7 @@ function soruPerdeYaz(p, mod) {
     q.yer = { slotlar: [{}, {}], palet: palet, beklenen: [diyezli, bemollu], etiketler: ['diyezli', 'bemollü'] };
   } else {
     let hedef = mod === 'diyez' ? diyezli : mod === 'bemol' ? bemollu : null;
-    q.alt = mod === 'tam' ? 'Porteye yerleştir' : mod === 'diyez' ? 'Diyezli yazımını porteye kur' : mod === 'bemol' ? 'Bemollü yazımını porteye kur' : 'Porteye yaz (iki yazımdan biri yeterli)';
+    q.alt = mod === 'tam' ? 'Porteye yerleştir' : mod === 'diyez' ? 'Diyezli yazımını porteye kur' : mod === 'bemol' ? 'Bemollü yazımını porteye kur' : p.parcalar.length > 1 ? 'Porteye yaz (iki yazımdan biri yeterli)' : 'Porteye yaz';
     q.yer = { slotlar: [{}], palet: palet, beklenen: [hedef || p.parcalar[0]] };
     if (!hedef) q.yer.kabul = p.parcalar.map(function (x) { return [x]; });
   }
@@ -236,6 +238,7 @@ function soruPerdeYaz(p, mod) {
 
 // ---- Seviye üreticisi ----
 // o: { havuz:[ad], yeni:[ad], yeniOran, yon:'portead'|'adporte'|'karisik', yerOran, yerMod, cel:[ad], zor }
+function perdeOgeleri(adlar) { return perdeler(adlar).map(function (p) { return p.oge; }); }
 function perdeUretici(o) {
   return function (n, sikSay) {
     const havuz = perdeler(o.havuz);
@@ -281,7 +284,7 @@ const PERDE_UNITELER = [
   {
     id: 'p1', dal: 'perde', no: 1, ad: 'Tam seslerin perde adları',
     kisa: 'Batı’daki Do, Re, Mi… seslerine denk gelen 15 perde',
-    ogeler: PAKET[0],
+    ogeler: perdeOgeleri(PAKET[0]),
     seviyeler: [
       { id: 'p1-1', tip: 'seviye', ad: 'Ana perdeler: porteden ada', soruSay: 8,
         uret: perdeUretici({ havuz: P_ANA, yon: 'portead', zor: 0.1 }) },
@@ -298,7 +301,7 @@ const PERDE_UNITELER = [
   {
     id: 'p2', dal: 'perde', no: 2, ad: 'En çok kullanılan ara perdeler',
     kisa: 'Segâh, Kürdi, Nim Hicaz, Evç ve 12 perde daha',
-    ogeler: PAKET[1],
+    ogeler: perdeOgeleri(PAKET[1]),
     seviyeler: [
       { id: 'p2-1', tip: 'seviye', ad: 'Hicaz, Hisar ve Zirgüle aileleri', soruSay: 8,
         uret: perdeUretici({ havuz: PAKET[0].concat(P2_A), yeni: P2_A, yeniOran: 0.75, yon: 'portead', zor: 0.3 }) },
@@ -317,7 +320,7 @@ const PERDE_UNITELER = [
   {
     id: 'p3', dal: 'perde', no: 3, ad: 'Sık kullanılan diğer perdeler',
     kisa: 'Tiz Segâh, Mahur, Dik Acem, Dik Sünbüle',
-    ogeler: PAKET[2],
+    ogeler: perdeOgeleri(PAKET[2]),
     seviyeler: [
       { id: 'p3-1', tip: 'seviye', ad: 'Porteden ada', soruSay: 8,
         uret: perdeUretici({ havuz: paketeKadar(2), yeni: PAKET[2], yeniOran: 0.7, yon: 'portead', zor: 0.5 }) },
@@ -332,7 +335,7 @@ const PERDE_UNITELER = [
   {
     id: 'p4', dal: 'perde', no: 4, ad: 'Ara sıklıkta kullanılan perdeler',
     kisa: 'Kaba Nim Hicaz, Kaba Nim Hisar, Kaba Hisar, Dik Acem Aşiran, Dik Şehnaz',
-    ogeler: PAKET[3],
+    ogeler: perdeOgeleri(PAKET[3]),
     seviyeler: [
       { id: 'p4-1', tip: 'seviye', ad: 'Porteden ada', soruSay: 8,
         uret: perdeUretici({ havuz: paketeKadar(3), yeni: PAKET[3], yeniOran: 0.7, yon: 'portead', zor: 0.6 }) },
@@ -347,7 +350,7 @@ const PERDE_UNITELER = [
   {
     id: 'p5', dal: 'perde', no: 5, ad: 'Nadir perdeler',
     kisa: 'Kuramı tamamlayan 8 perde',
-    ogeler: PAKET[4],
+    ogeler: perdeOgeleri(PAKET[4]),
     seviyeler: [
       { id: 'p5-1', tip: 'seviye', ad: 'Porteden ada', soruSay: 8,
         uret: perdeUretici({ havuz: paketeKadar(4), yeni: PAKET[4], yeniOran: 0.7, yon: 'portead', zor: 0.7 }) },
@@ -413,8 +416,9 @@ PERDE_UNITELER[4].ders = function () {
 // =====================================================
 function oktavKardes(p, yon) { return KOMADAN_PERDE[p.koma + 53 * yon] || null; }
 const P_OKTAV_HAVUZ = paketeKadar(2).filter(function (a) { const p = PERDE[a]; return oktavKardes(p, 1) || oktavKardes(p, -1); });
-function perdeAdSiklari(dogru, sayi, zor) {
-  const cel = celdiriciSec(dogru, PERDELER, zor || 0.6, (sayi || 4) - 1);
+// verilen: soruda adı ya da notası görünen perde; şık olursa kendiliğinden elenir, o yüzden dışarıda kalır
+function perdeAdSiklari(dogru, sayi, zor, verilen) {
+  const cel = celdiriciSec(dogru, PERDELER.filter(function (x) { return x !== verilen; }), zor || 0.6, (sayi || 4) - 1);
   return [dogru].concat(cel).map(function (x) { return { key: x.id, metin: x.ad }; });
 }
 function soruOktav(p, yon) {
@@ -423,7 +427,7 @@ function soruOktav(p, yon) {
   return {
     oge: p.oge, tip: 'secim',
     soru: { metin: p.ad }, alt: 'Bir oktav ' + yonAd + ' hangi perde?',
-    siklar: perdeAdSiklari(k, 4, 0.55), dogru: k.id, dogruMetin: k.ad,
+    siklar: perdeAdSiklari(k, 4, 0.55, p), dogru: k.id, dogruMetin: k.ad,
     ipucu: 'Oktav = 53 koma. Aynı harf, bir oktav ' + (yon > 0 ? 'yukarıda' : 'aşağıda') + '.',
     aciklama: '<b>' + p.ad + '</b> (' + kacis(perdeYazimMetni(p)) + ') → bir oktav ' + yonAd + ': <b>' + k.ad + '</b> (' + kacis(perdeYazimMetni(k)) + ')'
   };
@@ -433,7 +437,7 @@ function soruOktavPorte(p, yon) {
   return {
     oge: p.oge, tip: 'secim',
     soru: { porte: perdePorte(p) }, alt: 'Bu perdenin bir oktav ' + (yon > 0 ? 'tizi' : 'pesti') + ' hangi perde?',
-    siklar: perdeAdSiklari(k, 4, 0.6), dogru: k.id, dogruMetin: k.ad,
+    siklar: perdeAdSiklari(k, 4, 0.6, p), dogru: k.id, dogruMetin: k.ad,
     ipucu: 'Önce porteki perdeyi bul: ' + p.ad + '.',
     aciklama: '<b>' + p.ad + '</b> → <b>' + k.ad + '</b> (' + kacis(perdeYazimMetni(k)) + ')'
   };
@@ -482,7 +486,7 @@ function soruKomsu(p, yon) {
   return {
     oge: p.oge, tip: 'secim',
     soru: { metin: p.ad }, alt: yon > 0 ? 'Hemen üstündeki (bir sonraki tiz) perde hangisi?' : 'Hemen altındaki (bir önceki pest) perde hangisi?',
-    siklar: perdeAdSiklari(k, 4, 0.75), dogru: k.id, dogruMetin: k.ad,
+    siklar: perdeAdSiklari(k, 4, 0.75, p), dogru: k.id, dogruMetin: k.ad,
     ipucu: 'Aradaki fark ' + Math.abs(k.koma - p.koma) + ' koma.',
     aciklama: '<b>' + p.ad + '</b> → <b>' + k.ad + '</b>: ' + Math.abs(k.koma - p.koma) + ' koma ' + (yon > 0 ? 'tiz' : 'pest') + ' (' + kacis(perdeYazimMetni(k)) + ')'
   };
@@ -499,7 +503,7 @@ function soruTamdanAralik() {
       oge: k.oge, tip: 'secim',
       soru: { metin: t.ad + (fark > 0 ? ' + ' : ' − ') + P_ARALIK_AD[Math.abs(fark)], kucuk: true },
       alt: 'Hangi perde olur?',
-      siklar: perdeAdSiklari(k, 4, 0.8), dogru: k.id, dogruMetin: k.ad,
+      siklar: perdeAdSiklari(k, 4, 0.8, t), dogru: k.id, dogruMetin: k.ad,
       ipucu: Math.abs(fark) + ' koma ' + (fark > 0 ? 'tiz' : 'pest') + '.',
       aciklama: '<b>' + t.ad + '</b> ' + (fark > 0 ? '+' : '−') + ' ' + P_ARALIK_AD[Math.abs(fark)] + ' (' + Math.abs(fark) + ' koma) = <b>' + k.ad + '</b> (' + kacis(perdeYazimMetni(k)) + ')'
     };
@@ -597,8 +601,8 @@ PERDE_UNITELER[6].ders = function () {
 // Tekrar (Leitner) için tek öğe sorusu
 function perdeOgeSorusu(id) {
   const p = perdeOge(id);
-  const r = Math.random();
-  if (r < 0.4) return soruPorteAd(p, PERDELER, 0.6);
-  if (r < 0.8) return soruAdPorte(p, PERDELER, 0.6);
+  const r = Math.random(), havuz = ogrenilenHavuz(PERDELER, id);
+  if (r < 0.4) return soruPorteAd(p, havuz, 0.6);
+  if (r < 0.8) return soruAdPorte(p, havuz, 0.6);
   return soruPerdeYaz(p, p.tam ? 'tam' : rastgele(['diyez', 'bemol']));
 }

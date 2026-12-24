@@ -10,7 +10,7 @@ ORTAK_DERS({ id: 'ing', ad: 'İngilizce 1', kisa: 'YDİ101', ikon: '🗣️', re
     ['Sunuma göre dil öğrenmek neye benzetilir?', 'Araba sürmeye (yaparak öğrenilir)', ['Matematik formülü ezberlemeye', 'Bir sınava hazırlanmaya', 'Resim izlemeye']],
     ['Konuşanın sesini hemen arkasından taklit ederek tekrar etme tekniğinin adı nedir?', 'Shadowing', ['Dictation', 'Skimming', 'Scanning']],
     ['Dinlediğini kâğıda yazma çalışmasına ne denir?', 'Dictation', ['Shadowing', 'Translation', 'Summary']],
-    ['Evde eşyalara İngilizce adlarını yazıp yapıştırmak hangi önerinin örneğidir?', 'Surround yourself with English', ['Get a pen friend', 'Keep a diary', 'Review old topics']],
+    ['Evde eşyalara İngilizce adlarını yazıp yapıştırmak hangi önerinin örneğidir?', 'Surround yourself with English', ['Find a pen friend from abroad', 'Keep a diary in English', 'Review old topics regularly']],
     ['Hangisi sunumdaki önerilerden biri değildir?', 'Study only grammar', ['Don’t be afraid to make mistakes', 'Practice every day', 'Keep an English diary']],
     ['Telaffuzunu geliştirmek için sunumun önerdiği yöntem hangisidir?', 'Sesini kaydedip dinlemek', ['Yalnızca yazarak çalışmak', 'Hiç konuşmamak', 'Kelimeleri Türkçe okunuşla ezberlemek']],
     ['Avrupa dil seviyeleri çerçevesinin kısaltması nedir?', 'CEFR', ['TOEFL', 'IELTS', 'YDS']],
@@ -84,7 +84,7 @@ ORTAK_DERS({ id: 'ing', ad: 'İngilizce 1', kisa: 'YDİ101', ikon: '🗣️', re
     ['“city” kelimesinin çoğulu nedir?', 'cities', ['citys', 'cityes', 'citis']],
     ['“child” kelimesinin çoğulu nedir?', 'children', ['childs', 'childes', 'childrens']],
     ['“knife” kelimesinin çoğulu nedir?', 'knives', ['knifes', 'knifs', 'knive']],
-    ['“person” kelimesinin çoğulu nedir?', 'people', ['persons', 'peoples', 'persones']],
+    ['“person” kelimesinin çoğulu nedir?', 'people', ['peoples', 'personies', 'peopel']],
     ['“box” kelimesinin çoğulu nedir?', 'boxes', ['boxs', 'boxies', 'boxen']],
     ['“tooth” kelimesinin çoğulu nedir?', 'teeth', ['tooths', 'teeths', 'toothes']],
     ['“wallet” ne demektir?', 'Cüzdan', ['Anahtar', 'Şemsiye', 'Saat']],
@@ -150,7 +150,7 @@ ORTAK_DERS({ id: 'ing', ad: 'İngilizce 1', kisa: 'YDİ101', ikon: '🗣️', re
     ['10:50 nasıl söylenir?', 'ten to eleven', ['ten past ten', 'ten to ten', 'fifty past eleven']],
     ['I get up ___ 7 o’clock.', 'at', ['in', 'on', 'to']],
     ['We watch TV ___ the evening.', 'in', ['at', 'on', 'to']],
-    ['I sleep well ___ night.', 'at', ['in', 'on', 'by']],
+    ['I sleep well ___ night.', 'at', ['in', 'on', 'to']],
     ['Doğru sıralama hangisidir?', 'I always have breakfast.', ['I have always breakfast.', 'Always I have breakfast.', 'I have breakfast always am.']],
     ['Doğru sıralama hangisidir?', 'They are never late.', ['They never are late.', 'Never they are late.', 'They are late never.']],
     ['Hangisi “hiçbir zaman” anlamına gelir?', 'never', ['always', 'often', 'sometimes']],
@@ -181,7 +181,7 @@ ORTAK_DERS({ id: 'ing', ad: 'İngilizce 1', kisa: 'YDİ101', ikon: '🗣️', re
     ['Doğru eşleştirme hangisidir?', 'wash the dishes', ['wash the music', 'listen the dishes', 'cook TV']],
     ['Doğru eşleştirme hangisidir?', 'listen to music', ['listen music to', 'watch to music', 'play to music']],
     ['He never ___ dinner. His mother cooks.', 'cooks', ['cook', 'cooking', 'is cook']],
-    ['Hangisi yanlıştır?', 'She don’t like coffee.', ['She doesn’t like coffee.', 'He likes tea.', 'Does he like milk?']]
+    ['Hangi cümle yanlıştır?', 'She don’t like coffee.', ['She doesn’t like coffee.', 'He likes tea.', 'Does he like milk?']]
   ] },
 { no: 9, ad: 'Hobbies, likes & dislikes',
   ozet: [
@@ -200,7 +200,7 @@ ORTAK_DERS({ id: 'ing', ad: 'İngilizce 1', kisa: 'YDİ101', ikon: '🗣️', re
     ['Hangisi “fark etmez, olur” anlamına gelir?', 'don’t mind', ['love', 'hate', 'can’t stand']],
     ['What ___ you like doing in your free time?', 'do', ['does', 'are', 'is']],
     ['My brother ___ playing chess.', 'likes', ['like', 'liking', 'is like']],
-    ['Hangisi bir boş zaman etkinliği değildir?', 'commuting to work', ['gardening', 'fishing', 'painting']],
+    ['Hangisi bir boş zaman etkinliği değildir?', 'commuting', ['gardening', 'fishing', 'painting']],
     ['“hiking” ne demektir?', 'Doğa yürüyüşü', ['Bisiklete binmek', 'Kamp yapmak', 'Balık tutmak']],
     ['Doğru cümle hangisidir?', 'I enjoy reading books.', ['I enjoy read books.', 'I enjoying read books.', 'I enjoy to reads books.']]
   ] },
@@ -224,7 +224,7 @@ ORTAK_DERS({ id: 'ing', ad: 'İngilizce 1', kisa: 'YDİ101', ikon: '🗣️', re
     ['She ___ judo.', 'does', ['plays', 'goes', 'makes']],
     ['Let’s go ___ walk.', 'for a', ['to', 'on', 'at']],
     ['“Quite well” ne kadar iyi demektir?', 'Oldukça iyi (✓✓)', ['Çok iyi (✓✓✓)', 'Pek iyi değil (✗)', 'Hiç']],
-    ['Hangisi yanlıştır?', 'They can plays chess.', ['They can play chess.', 'Can they play chess?', 'They can’t play chess.']]
+    ['Hangi cümle yanlıştır?', 'They can plays chess.', ['They can play chess.', 'Can they play chess?', 'They can’t play chess.']]
   ] },
 { no: 11, ad: 'Talking about home',
   ozet: [
@@ -277,16 +277,16 @@ ORTAK_DERS({ id: 'ing', ad: 'İngilizce 1', kisa: 'YDİ101', ikon: '🗣️', re
     ['Yol tarif etme', '<ul><li><b>Go straight on</b> (dümdüz git)</li><li><b>Turn left / turn right</b></li><li><b>Take the first / second street</b> on the left</li><li><b>Cross the road</b> at the traffic lights</li><li><b>Go past</b> the post office</li><li>It’s <b>on the right / on the left</b>, <b>at the end of</b> the street, <b>at the corner</b></li><li>It’s about <b>five minutes</b> from here. · <b>You can’t miss it!</b></li></ul><p>Cevap başı: <i>Sure, … / Of course, … / Yes, why not?</i> Bilmiyorsan: <i>I’m sorry, I have no idea.</i></p><p>Yol bulma yolları: look at a map, use satnav, find it on the internet, stop a person on the street, phone a friend.</p>'],
   ],
   sorular: [
-    ['Kibarca yol sorma cümlesi hangisidir?', 'Excuse me, how do I get to the station?', ['Station where?', 'Tell me station now.', 'Where you station?']],
+    ['Kibarca yol sorma cümlesi hangisidir?', 'Excuse me, how do I get to the station?', ['Where station? Tell me the way now.', 'Station is where? You go with me.', 'How I do get to station, you?']],
     ['“Go straight on” ne demektir?', 'Dümdüz ilerle', ['Sağa dön', 'Geri dön', 'Karşıya geç']],
     ['“Take the second street on the left” ne demektir?', 'Soldaki ikinci sokağa gir', ['Sağdaki ikinci sokağa gir', 'İki kez sola dön', 'İkinci ışıkta dur']],
-    ['“Cross the road at the traffic lights” ne demektir?', 'Trafik ışıklarından karşıya geç', ['Trafik ışıklarında dön', 'Işıkları geç ve dur', 'Yolu takip et']],
-    ['“You can’t miss it!” ne anlama gelir?', 'Gözünden kaçmaz, kolayca bulursun', ['Oraya gidemezsin', 'Kaybolacaksın', 'Kapalı']],
+    ['“Cross the road at the traffic lights” ne demektir?', 'Trafik ışıklarından karşıya geç', ['Trafik ışıklarında sağa dön', 'Trafik ışıklarını geçmeden dur', 'Trafik ışıklarına kadar düz git']],
+    ['“You can’t miss it!” ne anlama gelir?', 'Kolayca bulursun', ['Oraya gidemezsin', 'Yolunu kaybedersin', 'Orası şimdi kapalı']],
     ['Turn ___ at the corner.', 'left', ['straight', 'across', 'past']],
     ['The café is ___ the end of the street.', 'at', ['in', 'on', 'to']],
     ['It’s ___ the right, next to the bank.', 'on', ['in', 'at', 'to']],
     ['Go ___ the post office and turn right. (önünden geç)', 'past', ['pass', 'across', 'through to']],
-    ['“Is the bank far from here?” sorusuna uygun cevap hangisidir?', 'No, it’s about five minutes from here.', ['Yes, I can.', 'I’m a student.', 'It’s five o’clock.']],
+    ['“Is the bank far from here?” sorusuna uygun cevap hangisidir?', 'No, it’s five minutes from here.', ['Yes, I can go to the bank.', 'I’m a student at that bank.', 'It’s five o’clock now.']],
     ['Yolu bilmiyorsan hangisini söylersin?', 'I’m sorry, I have no idea.', ['Of course, go straight on.', 'You can’t miss it!', 'Sure, turn left.']],
     ['“satnav” nedir?', 'Araç navigasyon cihazı', ['Harita uygulaması olmayan telefon', 'Trafik polisi', 'Otobüs durağı']],
     ['Hangisi yol tarifine başlarken kullanılan bir ifadedir?', 'Sure, …', ['Goodbye, …', 'Nice to meet you, …', 'Happy birthday, …']]

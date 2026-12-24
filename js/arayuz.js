@@ -260,7 +260,7 @@ function dallarCiz(g) {
     let biten = 0, yil = 0, top = 0;
     const gercek = d.uniteler.filter(function (u) { return !u.sonsuz; });
     gercek.forEach(function (u) { if (uniteBitti(u)) biten++; u.seviyeler.forEach(function (s) { yil += yildizOf(s.id); top += 3; }); });
-    const sira = siradakiSeviye(k);
+    const sira = siradakiSeviye(k), eksik = gercek.find(function (u) { return !uniteBitti(u); });   // sonradan gelen ünite yolu kesmez ama burada duyurulur
     const acik = DAL_ACIK === k;
     const kart = h('button', { class: 'dalKart' + (acik ? ' acikKart' : ''), type: 'button', style: { '--dal': d.renk }, 'aria-expanded': acik ? 'true' : 'false',
       onclick: function () { DAL_ACIK = acik ? null : k; const y = g.scrollTop; sekmeAc('yol', false); $('sekme').scrollTop = y; } },
@@ -268,7 +268,7 @@ function dallarCiz(g) {
       h('div', { class: 'dalMetin' },
         h('b', null, d.ad),
         h('span', null, biten + ' / ' + gercek.length + ' ünite · ⭐ ' + yil + '/' + top + ((DURUM.rekor || {})[k] ? ' · ♾️ ' + DURUM.rekor[k] : '')),
-        h('small', null, sira ? (sira.tip === 'sonsuz' ? '🏆 Tamamlandı · ♾️ Sonsuz Meşk açık' : 'Sıradaki: ' + sira.unite.ad) : '🏆 Tamamlandı')),
+        h('small', null, sira ? 'Sıradaki: ' + sira.unite.ad : eksik ? '✨ Yeni ünite: ' + eksik.ad : '🏆 Tamamlandı · ♾️ Sonsuz Meşk açık')),
       h('div', { class: 'dalOk' }, acik ? '▴' : '▾'),
       h('div', { class: 'cubuk' }, h('div', { style: { width: (biten / gercek.length * 100) + '%' } })));
     kap.appendChild(kart);
@@ -326,12 +326,16 @@ function seviyeGiris(s) {
     h('h2', null, (s.tip === 'boss' ? '👑 ' : s.tip === 'yer' ? '✍️ ' : '') + s.ad),
     h('p', null, s.soruSay + ' soru · ' + kalpTahmini(s) + ' kalp' + (s.sure ? ' · ⏱️ her soru için süre var' : '')),
     h('p', { class: 'soluk' }, TIP_ACIKLAMA[s.tip]),
-    istegeBagliMi(s) ? h('p', { class: 'kucukNot' }, s.bonus ? '✚ Köprü seviyesi: isteğe bağlı. Zor bir adımın öncesinde ara basamak; atlarsan sıradaki seviye kilitlenmez.' : '✚ Bu üniteyi önceden bitirdiğin için bu yeni seviye isteğe bağlı.') : null,
+    istegeBagliMi(s) ? h('p', { class: 'kucukNot' }, s.bonus ? '✚ Köprü seviyesi: isteğe bağlı. Zor bir adımın öncesinde ara basamak; atlarsan sıradaki seviye kilitlenmez.' : uniteBitti(u) ? '✚ Bu üniteyi önceden bitirdiğin için bu yeni seviye isteğe bağlı.' : '✚ İlerisini geçtiğin için bu yeni seviye isteğe bağlı.') : null,
     yildizOf(s.id) ? h('p', null, 'Rekorun: ' + '★'.repeat(yildizOf(s.id)) + '☆'.repeat(3 - yildizOf(s.id))) : null,
     h('p', { class: 'kucukNot' }, '⭐ Cüzdanın: ' + cuzdan() + ' · Joker kullanırsan bu seviyeden en fazla 2 ⭐ alırsın.'),
     dersUyari ? h('div', { class: 'uyariKutu' }, '📖 Bu ünitenin dersini henüz görmedin. Önce dersi görmek ister misin?',
       dugme('Önce dersi gör', function () { modalKapat(); uniteDersiAc(u); }, 'ikincil')) : null,
-    dugme('Başla', function () { modalKapat(); seviyeBaslat(s); }),
+    adimDersiGerek(s)
+      ? [dugme('📖 Önce tanış (' + s.kartlar().length + ' kart)', function () { modalKapat(); adimDersiAc(s, function () { seviyeBaslat(s); }); }),
+        dugme('Kartsız başla', function () { modalKapat(); seviyeBaslat(s); }, 'gri')]
+      : [dugme('Başla', function () { modalKapat(); seviyeBaslat(s); }),
+        s.kartlar ? dugme('📖 Kartlara bak', function () { modalKapat(); adimDersiAc(s); }, 'ikincil') : null],
     dugme('Geri', modalKapat, 'gri')));
 }
 function atlamaSor(u) {
@@ -654,15 +658,19 @@ function hakkinda() {
 }
 function yenilikler() {
   sayfa('🆕 Yenilikler', h('div', { class: 'metinSayfa', html:
+    '<h3>Sürüm 0.40</h3><ul>' +
+    '<li>🪜 <b>Adım adım üniteler.</b> Kalabalık üniteler küçük adımlara bölündü: önce iki ile altı yeni kart, hemen ardından yalnız onları çalıştıran kısa bir seviye.</li>' +
+    '<li>⚖️ <b>Dengeli sorular.</b> Bir turda her yeni konu sorulur, aynı soru biçimi üst üste gelmez; zorlandığın konular biraz daha sık çıkar.</li>' +
+    '<li>〰️ <b>Yeni ünite: Seyir.</b> Makam dalında çıkıcı, inici ve inici-çıkıcı seyir; yarım karar ve tam karar.</li>' +
+    '<li>🎹 <b>Yeni ünite: Yarım ses ve tam ses.</b> Batı Teorisi’nde aralıklardan önce: klavyede adımlar, diyez ve bemol, majör dizi.</li>' +
+    '<li>🥁 <b>Süreleri say.</b> Tartım ünitelerinde yeni seviye: ölçüyü tamamlayan kalıbı dinlemeden, sayarak bul.</li>' +
+    '<li>🔁 <b>Tekrar</b> soruları artık yalnız o ana dek öğrendiklerinden seçilir.</li>' +
+    '<li>🔎 Soruların hepsi yeniden gözden geçirildi; iki doğru cevabı olan ya da konusu gelmeden sorulan sorular düzeltildi. Bitirdiğin üniteler ve ünvanın aynen duruyor.</li></ul>' +
     '<h3>Sürüm 0.39</h3><ul>' +
     '<li>🪕 <b>THM Bilgisi: final konuları.</b> Öğren → Ortak dersler’de beş yeni ünite, konu kartları ve önem puanlı 50 soru. 10 soruluk final provası da var. Vize ve final artık ayrı sekmelerde.</li></ul>' +
     '<h3>Sürüm 0.37</h3><ul>' +
     '<li>🎼 <b>Batı dikte aracı.</b> Öğren → Araçlar’da ya da Kulak eğitimi → Batı müziği’nde. Do–Re ile başlayıp ses ses oktava, sonra La minöre, yarım seslere (♯ ♭ ♮) ve iki sesli dikteye uzanan 17 kademe. Serbest çalışmada ses sayısını, uzunluğu, tartımı ve soru tiplerini sen seçersin.</li>' +
     '<li>🎯 Yeni soru tipleri: kadanstan sonra “Bu ses hangisi?”, ezginin çizgisi, iki ses birlikte hangi aralık.</li></ul>' +
-    '<h3>Sürüm 0.35</h3><ul>' +
-    '<li>✍️ <b>Yeni dal: Dikte.</b> Türk müziği diktesi: önce dörtlüler (karar ve üstündeki ses, sonra üç ses, sonra tam dörtlü), ardından usul diktesi, beşliler, makam dizisi, makamda ezgi, usullü ezgi, aksak usuller ve şed makamlar. Çeşninin ya da makamın adı ve ilk ses hep verilir.</li>' +
-    '<li>🔁 Aynı soru bir turda artık iki kez çıkmıyor, art arda da gelmiyor.</li>' +
-    '<li>🏵️ Makam, Ahenk, Koma, Göçürme, Perde, Usul ve Dörtlü-Beşli dallarında yeni görsel sorular: portede karar, güçlü ve yeden; klavye ve ney boyları; koma cetveli; porteli şıklar. Makam sorularında isteğe bağlı 🔊 Dinle.</li></ul>' +
     '<p class="kucukNot">İlerlemen ve ünvanın her güncellemede korunur.</p>' }));
 }
 

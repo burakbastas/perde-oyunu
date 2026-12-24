@@ -107,7 +107,7 @@ function kmSoru0(tip, havuz, agir) {
       q.alt = alan === 'koma' ? 'Bu işaret kaç komadır?' : 'Bu işaretin simge harfi nedir?';
       q.siklar = [o[alan]].concat(dis).map(function (x) { return { key: x, metin: x + son }; });
       q.dogru = o[alan]; q.dogruMetin = o[alan] + son;
-      q.ipucu = 'Bu ' + o.v.ad.toLowerCase() + ' işareti.';
+      q.ipucu = 'Bu ' + o.v.ad.toLocaleLowerCase('tr') + ' işareti.';
     }
     return q;
   }

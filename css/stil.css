@@ -633,7 +633,7 @@ svg.cember { width: 100%; max-width: 300px; height: auto; display: block; margin
 .tusIpucu kbd { font: 800 11.5px Nunito, sans-serif; border: 1.5px solid var(--cizgi); border-bottom-width: 3px; border-radius: 6px; padding: 1px 6px; background: var(--kart); }
 
 /* ---------- Fareyle kullanım: üzerine gelince vurgu, klavye ipuçları ---------- */
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (min-width: 480px) {
   .dugme:hover:not(:disabled) { filter: brightness(1.06); }
   .sik:hover:not(:disabled) { border-color: var(--turkuaz); }
   .paletDugme:hover, .diziTas:hover:not(:disabled), .diziSlot:hover { border-color: var(--turkuaz); }
@@ -1149,3 +1149,8 @@ svg.cesniSerit { display: block; width: 100%; height: auto; color: var(--metin);
   .siklar.notaAdlar .sik { padding-top: 16px; }
   .siklar.notaAdlar .sik::before { top: 3px; left: 3px; min-width: 15px; height: 15px; padding: 0 3px; font-size: 10px; line-height: 12px; border-radius: 5px; }
 }
+
+/* 0.40: seyir çizgisi */
+svg.seyirCizgi { display: block; width: 100%; height: auto; color: var(--metin); }
+.soruKutu svg.seyirCizgi, .dersCizim svg.seyirCizgi { max-width: 360px; margin: 0 auto; }
+.siklar.portler .sik svg.seyirCizgi { margin: 4px 0; max-height: 110px; }

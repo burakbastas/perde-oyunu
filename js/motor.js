@@ -20,7 +20,7 @@ const DAL_SIRA = ['koma', 'perde', 'usul', 'cesni', 'gocurme', 'makam', 'ahenk',
 const TR_DALLAR = ['koma', 'perde', 'usul', 'cesni', 'gocurme', 'makam', 'ahenk'];
 
 // Batı Teorisi'nin pedagojik sırası: tartımlar aralıkların arasına; tonlar en sona (TSM'de görülmeyebilir)
-const BATI_SIRA = ['b11', 'b1', 'b12', 'b2', 'b3', 'b13', 'b21', 'b4', 'b14', 'b15', 'b16', 'b17', 'b18', 'b19', 'b20', 'sn-dikte', 'b5', 'b6', 'b7', 'b8', 'b9', 'b10'];
+const BATI_SIRA = ['b11', 'b1', 'b12', 'bys', 'b2', 'b3', 'b13', 'b21', 'b4', 'b14', 'b15', 'b16', 'b17', 'b18', 'b19', 'b20', 'sn-dikte', 'b5', 'b6', 'b7', 'b8', 'b9', 'b10'];
 (function () {
   const L = BATI_SIRA.map(function (id) { return BATI_UNITELER.find(function (u) { return u.id === id; }); }).filter(Boolean);
   BATI_UNITELER.forEach(function (u) { if (L.indexOf(u) < 0) L.push(u); });
@@ -55,8 +55,8 @@ DAL_SIRA.forEach(function (d) {
 
 // Önerilen sıra (Meşk Yolu): dallar karışık, pedagojik sırayla. Batı üniteleri (b…) yalnızca
 // Ayarlar'da Batı açıksa görünür; Batı'nın ton konuları en sonda.
-const MESK_SIRA = ['km1', 'b11', 'p1', 'b1', 'km2', 'u1', 'p2', 'km3', 'b12', 'db1', 'u2', 'b2', 'db2', 'p3', 'b3', 'db3', 'b13',
-  'dk1', 'gc1', 'b21', 'b4', 'dk2', 'db4', 'b14', 'dk3', 'gc2', 'b15', 'b16', 'b17', 'u3', 'dk4', 'mk1', 'p4', 'dk5', 'mk2', 'a1', 'mk3', 'gc3', 'u4', 'b18', 'db5', 'mk4', 'dk6', 'p5', 'gc4',
+const MESK_SIRA = ['km1', 'b11', 'p1', 'b1', 'km2', 'u1', 'p2', 'km3', 'b12', 'db1', 'u2', 'bys', 'b2', 'db2', 'p3', 'b3', 'db3', 'b13',
+  'dk1', 'gc1', 'b21', 'b4', 'dk2', 'db4', 'b14', 'dk3', 'gc2', 'b15', 'b16', 'b17', 'u3', 'dk4', 'mk1', 'p4', 'dk5', 'mk2', 'a1', 'mk3', 'gc3', 'u4', 'b18', 'db5', 'mk4', 'dk6', 'p5', 'gc4', 'mks',
   'u5', 'b19', 'dk7', 'p6', 'a2', 'db6', 'dk8', 'gc5', 'u6', 'b20', 'dk9', 'mk5', 'p7', 'u7', 'mk6', 'b5', 'b6', 'b7', 'b8', 'b9', 'b10'];
 const MESK_TR = MESK_SIRA.filter(function (id) { return id[0] !== 'b'; });
 function meskSirasi() {
@@ -75,7 +75,14 @@ function bittiMi(s) { return yildizOf(s.id) > 0; }
 // Zincir: kilit sırasına giren seviyeler. Köprü (bonus) seviyeleri her zaman isteğe bağlıdır;
 // sonradan eklenen (yeni) seviyeler, oyuncu o üniteyi daha önce bitirdiyse isteğe bağlı sayılır.
 // 3.1: Ayarlar'da sesli sorular kapalıysa 👂 seviyeleri de isteğe bağlıdır
-function istegeBagliMi(s) { return !!s.bonus || (!!s.yeni && uniteBitti(s.unite)) || (!!s.kulak && DURUM.ayar.kulak === false); }
+// 0.40: ünitenin ortasındayken araya giren yeni seviye de, oyuncu daha ilerisini geçtiyse yolunu kesmez
+function ilerisiGecildi(s) {
+  const L = DAL_SEVIYELERI[s.dal];
+  for (let i = L.indexOf(s) + 1; i < L.length; i++) if (!L[i].bonus && !L[i].yeni && (s.kulak || !L[i].kulak) && bittiMi(L[i])) return true;
+  return false;
+}
+// Sonsuz Meşk bitmez: arada kalırsa (Sonsuz dikte) arkasındaki üniteleri kilitlemez
+function istegeBagliMi(s) { return !!s.bonus || s.tip === 'sonsuz' || (!!s.yeni && (uniteBitti(s.unite) || (!bittiMi(s) && ilerisiGecildi(s)))) || (!!s.kulak && DURUM.ayar.kulak === false); }
 function acikMi(s) {
   if (bittiMi(s)) return true;   // daha önce geçilmiş seviye (sıra değişse de) açık kalır
   const L = DAL_SEVIYELERI[s.dal];
@@ -164,7 +171,14 @@ const TASIMALAR = [
     DURUM.rekor = r;
   },
   // 3 (2.11): Koma'nın ilk dört seviyesi ikiye indi; yıldızlar yeni seviyeye, fark cüzdana
-  function () { yildizBirlestir(['km1', 'km2'], 'km1'); yildizBirlestir(['km3', 'km4'], 'km3'); }
+  function () { yildizBirlestir(['km1', 'km2'], 'km1'); yildizBirlestir(['km3', 'km4'], 'km3'); },
+  // 4 (0.40): perde dersleri kartları perde adıyla yazıyordu; kart kimliğine (p:…) çevrilir
+  function () {
+    Object.keys(DURUM.kart).forEach(function (k) { if (PERDE[k]) { DURUM.kart[PERDE[k].oge] = DURUM.kart[PERDE[k].oge] || 1; delete DURUM.kart[k]; } });
+    // Yeni ünite (mks) eklendi: ünvan, 0.39'daki 36 ünitenin eşikleriyle bir kez daha yazılır; Hâce olan Hâce kalır
+    const n = bitenUniteSayisi(TR_DALLAR);
+    UNVANLAR.forEach(function (x, i) { if (n >= Math.ceil(x.oran * 36 - 1e-9)) DURUM.unvanEn = Math.max(DURUM.unvanEn || 0, i); });
+  }
 ];
 function kayitTasi() {
   const v = DURUM.tv || 0;
@@ -216,7 +230,7 @@ function ogeGecerli(id) {
   if (p === 'k') return KM_VERI.some(function (v) { return v.oge === id; });
   if (p === 'd') return CESNILER.some(function (c) { return c.oge === id; });
   if (p === 'm') return !!makamBul(id);
-  if (p === 'b') return true;
+  if (p === 'b') return id.indexOf('b:y:') !== 0 || !!YS_OGE[id.slice(4)];
   if (p === 'u') return !!USUL[id.slice(2)];
   if (p === 'g') return !!(MAKAM[id.slice(2)] || CESNI[id.slice(2)]);
   return false;
@@ -236,12 +250,26 @@ function ogeAdi(id) {
   if (p[0] === 'k') return KM_VERI.find(function (v) { return v.oge === id; }).ad;
   if (p[0] === 'd') return CESNILER.find(function (c) { return c.oge === id; }).ad;
   if (p[0] === 'm') return makamBul(id).ad;
+  if (p[0] === 'b' && p[1] === 'y') return YS_OGE[p[2]];
   if (p[0] === 'b') return p[1] === 'a' ? kodAd(p[2]) : tonAd(+p[2], 'majör') + ' / ' + tonAd(+p[2], 'minör');
   if (p[0] === 'u') return USUL[p[1]].ad;
   if (p[0] === 'g') return (MAKAM[p[1]] ? MAKAM[p[1]].ad + ' dizisi' : CESNI[p[1]].ad) + ' göçürme';
   return id;
 }
 function ogeDali(id) { return { p: 'perde', k: 'koma', d: 'cesni', m: 'makam', b: 'bati', u: 'usul', g: 'gocurme' }[id.split(':')[0]]; }
+// 0.40: Tekrar sorusunun şıkları da oyuncunun geldiği yere kadar öğretilenlerden seçilir: öğenin kendi ünitesi ve
+// başlanmış üniteler; öğe azsa dört şık çıksın diye sıradaki ünitelerle tamamlanır
+function ogrenilenOgeler(id) {
+  const U = gercekUniteler(ogeDali(id));
+  let son = 0, L = [];
+  U.forEach(function (u, i) { if ((u.ogeler || []).indexOf(id) >= 0 || !uniteBaslamadi(u)) son = i; });
+  U.forEach(function (u, i) { if (i <= son || L.length < 5) L = L.concat(u.ogeler || []); });
+  return benzersiz(L);
+}
+function ogrenilenHavuz(tumu, id) {
+  const L = ogrenilenOgeler(id);
+  return tumu.filter(function (x) { return L.indexOf(x.oge || 'u:' + x.id) >= 0; });
+}
 function ogeSorusu(id) {
   const p = id.split(':')[0];
   if (p === 'p') return perdeOgeSorusu(id);
@@ -306,6 +334,52 @@ function ardisikAyir() {
     if (soruImza(L[j]) !== onceki) { const g = L[k]; L[k] = L[j]; L[j] = g; return; }
   }
 }
+// ---------- Dengeli seçim ----------
+// Üreticiler rastgele seçer; tek çekilişte yeni bir öğe hiç gelmeyebilir ya da bir soru biçimi
+// üst üste gelebilir. Üretici birkaç kez çalıştırılır ve her sıra için o ana kadar en az sorulmuş
+// öğe ve biçim seçilir: ünitenin yeni öğeleri iki kat, oyuncunun zayıf olduğu öğeler biraz daha sık gelir.
+const DENGE_ADAY = 8;
+function soruOgeleri(q) {
+  if (q.sinif && !q.oge) return q.sinif.ogeler.map(function (o) { return String(o.metin || o.key); });
+  return [q.kartPerde ? 'p:' + PERDE[q.kartPerde].id : q.oge || String(q.dogruMetin || q.dogru || '')];
+}
+function soruBicimi(q) { return q.tip + '|' + String(q.alt || '').replace(/[0-9]+/g, '#').slice(0, 40); }
+function dengeliSec(s, n) {
+  const kosu = [];
+  for (let k = 0; k < DENGE_ADAY; k++) { const L = s.uret(n); if (L && L.length) kosu.push(L.filter(Boolean)); }
+  if (!kosu.length) return [];
+  const yeni = {}, oge = {}, bicim = {}, gorulen = {}, sonuc = [];
+  (s.yeniOge || (s.unite && s.unite.ogeler) || []).forEach(function (id) { yeni[id] = true; });
+  let onceki = null;
+  const uzunluk = Math.max.apply(null, kosu.map(function (L) { return L.length; }));
+  for (let i = 0; i < uzunluk; i++) {
+    let en = null, enPuan = Infinity;
+    kosu.forEach(function (L) {
+      const q = L[i];
+      if (!q) return;
+      const ids = soruOgeleri(q);
+      let puan = 0;
+      ids.forEach(function (id) {
+        const r = DURUM.tekrar[id];
+        puan += (oge[id] || 0) * (yeni[id] ? 1 : 2) - (yeni[id] ? 0.6 : 0);
+        if (r && r.y > 0 && r.k <= 1) puan -= 0.5;
+        if (yeni[id]) puan -= 0.35 * Math.max(0, 3 - (r ? r.d + r.y : 0));   // önceki seviyelerde üç kez sorulmamış öğe öne geçer
+        if (id === onceki) puan += 2;
+      });
+      puan = puan / ids.length + 0.5 * (bicim[soruBicimi(q)] || 0) + (gorulen[soruImza(q)] ? 6 : 0) + Math.random() * 0.3;
+      if (puan < enPuan) { enPuan = puan; en = q; }
+    });
+    if (!en) continue;
+    const ids = soruOgeleri(en);
+    ids.forEach(function (id) { oge[id] = (oge[id] || 0) + 1; });
+    bicim[soruBicimi(en)] = (bicim[soruBicimi(en)] || 0) + 1;
+    gorulen[soruImza(en)] = true;
+    onceki = ids.length === 1 ? ids[0] : null;
+    sonuc.push(en);
+  }
+  return sonuc;
+}
+function seviyeSorulari(s, n) { return sorulariTekille(dengeliSec(s, n || s.soruSay), s.uret); }
 function turBaslat(o) {
   if (!o.sorular || !o.sorular.length) { toast('Bu turda soru yok'); return; }
   TUR = Object.assign({ k: 0, hata: 0, dogru: 0, atlanan: 0, ceza: 0, jokerSay: 0, jokerKullandi: false, yeniKart: [], q: null, zaman: null }, o);
@@ -942,7 +1016,7 @@ function kalpTahmini(s) {
 function seviyeBaslat(s, ek) {
   SON_UNITE = s.unite.id;
   if (s.tip === 'sonsuz') { sonsuzBaslat(s.unite.sonsuzDal || s.dal); return; }
-  const q = sorulariTekille(s.uret(s.soruSay), s.uret);
+  const q = seviyeSorulari(s);
   turBaslat(Object.assign({
     tip: s.tip, seviye: s, sorular: q, kalp: kalpTahmini(s), joker: true, kayit: true, sure: s.sure || 0,
     bitince: function (r) { seviyeSonucu(s, r); }
@@ -954,8 +1028,8 @@ function seviyeSonucu(s, r) {
   const eski = yildizOf(s.id);
   const uniteOnce = uniteBitti(s.unite);
   if (r.basari) { DURUM.yildiz[s.id] = Math.max(eski, r.yildiz); if (DURUM.kalis) delete DURUM.kalis[s.id]; }
+  const yeniUnvan = unvan().ad;   // ulaşılan ünvanı da yazar, bu yüzden kayıttan önce
   kaydet();
-  const yeniUnvan = unvan().ad;
   const L = DAL_SEVIYELERI[s.dal];
   const sonraki = L[L.indexOf(s) + 1];
   const icerik = [];
@@ -1004,18 +1078,25 @@ function kartSatiri(r) {
   return r.yeniKart && r.yeniKart.length ? h('p', { class: 'kucukNot' }, '🃏 ' + r.yeniKart.length + ' yeni kart: ' + r.yeniKart.slice(0, 6).join(', ') + (r.yeniKart.length > 6 ? '…' : '')) : null;
 }
 
+// Seviyeden tek soru: üreticiler soru biçimlerini sırayla dolaşır, uret(1) hep ilk biçimi verir.
+// Bütün tur üretilir ve içinden biri seçilir; böylece karışık turlarda seviyenin her biçimi çıkar.
+function birSoru(s, sik) { return rastgele(s.uret(Math.max(4, s.soruSay || 0), sik)); }
 // Ünitenin seviyelerinden karışık sorular
 function uniteKarisik(u, n, sadeceUretim, sesliDe) {
   const L = [];
   // 3.3.2: sesli sorular kapalıysa 👂 seviyeleri ve sesli sorular karışık tura girmez
   const sessiz = DURUM.ayar.kulak === false && !sesliDe;
   const sessizSev = u.seviyeler.filter(function (s) { return !s.kulak; });
-  const sev = sessiz && sessizSev.length ? sessizSev : u.seviyeler;
+  let sev = sessiz && sessizSev.length ? sessizSev : u.seviyeler;
+  if (sadeceUretim) {   // porteye yazma, dizme, vurma: ünitede bunları soran seviyelerden seç
+    const uretim = sev.filter(function (s) { return s.uret(Math.max(4, s.soruSay || 0)).some(function (q) { return q.tip !== 'secim'; }); });
+    if (uretim.length) sev = uretim;
+  }
   let deneme = 0;
   while (L.length < n && deneme < 120) {
     deneme++;
     const s = rastgele(sev);
-    const q = s.uret(1)[0];
+    const q = birSoru(s);
     if (sessiz && q && q.dinle && q.dinle.kulak) continue;
     if (sadeceUretim && q.tip === 'secim' && deneme < 90) continue;
     if (deneme < 100 && L.some(function (y) { return soruImza(y) === soruImza(q); })) continue;   // 3.5: aynı soru iki kez girmesin
@@ -1047,12 +1128,13 @@ function sandikBaslat(u) {
 
 function atlamaBaslat(u) {
   turBaslat({
-    tip: 'atlama', sorular: u.boss.uret(12), kalp: 3, joker: false, kayit: true,
+    tip: 'atlama', sorular: seviyeSorulari(u.boss, 12), kalp: 3, joker: false, kayit: true,
     bitince: function (r) {
       if (r.basari) {
         u.seviyeler.forEach(function (s) { if (!yildizOf(s.id)) DURUM.yildiz[s.id] = 1; });
         DURUM.ders[u.id] = true;
         (u.ogeler || []).forEach(function (id) { DURUM.kart[id] = DURUM.kart[id] || 1; });
+        unvanSira();
         kaydet();
       }
       modalAc(h('div', { class: 'sonuc' },
@@ -1173,9 +1255,9 @@ function sonsuzSorulari(dal, seri, n) {
     if (zayif.length && Math.random() < 0.2) { try { sorular.push(sonsuzSert(ogeSorusu(rastgele(zayif)), kat)); continue; } catch (e) {} }
     const s = rastgele(P);
     try {
-      let q = s.uret(1, kat.sik)[0];
+      let q = birSoru(s, kat.sik);
       if (q && q.tip === 'secim' && q.siklar && q.siklar.length < kat.sik && kat.sik > 4) {
-        const q2 = s.uret(1, kat.sik)[0]; if (q2 && q2.siklar && q2.siklar.length > q.siklar.length) q = q2;
+        const q2 = birSoru(s, kat.sik); if (q2 && q2.siklar && q2.siklar.length > q.siklar.length) q = q2;
       }
       sorular.push(sonsuzSert(q, kat));
     } catch (e) { console.warn(e); }
@@ -1226,7 +1308,7 @@ function isinmaBaslat(u, bitince) {
   const ilk = u.seviyeler[0];
   const L = [];
   for (let i = 0; i < 4; i++) {
-    const q = ilk.uret(1, [2, 3, 4, 4][i])[0];
+    const q = ilk.uret(4, [2, 3, 4, 4][i])[i];
     if (q.tip === 'secim' && q.siklar.length > [2, 3, 4, 4][i]) {
       const dogrular = [].concat(q.dogru);
       const d = q.siklar.filter(function (x) { return dogrular.indexOf(x.key) >= 0; });
@@ -1303,6 +1385,16 @@ function miniDeneme(q) {
 
 function uniteDersiAc(u) {
   if (!u.ders) { toast('Bu ünitenin dersi yok'); return; }
+  // Adım adım ünite: ilk açılışta yalnız giriş kartları; öğelerin kartları kendi seviyelerinden önce gelir
+  if (u.giris && !DURUM.ders[u.id]) {
+    dersGoster(DALLAR[u.dal].ad + ' · Ünite ' + u.no, u.giris(), function () {
+      DURUM.ders[u.id] = true; kaydet();
+      anaEkranaDon();
+      const s = u.seviyeler.find(function (x) { return acikMi(x) && !bittiMi(x); });
+      if (s) seviyeGiris(s);
+    }, 'İlk adıma geç →', u.dal === 'bati');
+    return;
+  }
   const kartlar = u.ders();
   dersGoster(DALLAR[u.dal].ad + ' · Ünite ' + u.no, kartlar, function () {
     DURUM.ders[u.id] = true;
@@ -1310,6 +1402,18 @@ function uniteDersiAc(u) {
     kaydet();
     isinmaBaslat(u);
   }, 'Isınma turuna geç →', u.dal === 'bati');
+}
+
+// Adım dersi: seviyeden hemen önce, yalnız o seviyenin yeni öğelerinin kartları
+function adimAnahtar(s) { return 's-' + s.id; }
+function adimDersiGerek(s) { return !!s.kartlar && !DURUM.ders[adimAnahtar(s)] && !bittiMi(s); }
+function adimDersiAc(s, sonra) {
+  dersGoster(s.ad, s.kartlar(), function () {
+    DURUM.ders[adimAnahtar(s)] = true;
+    (s.yeniOge || []).forEach(function (id) { if ('pkdm'.indexOf(id[0]) >= 0) DURUM.kart[id] = DURUM.kart[id] || 1; });
+    kaydet();
+    if (sonra) sonra(); else anaEkranaDon();
+  }, sonra ? 'Sorulara geç →' : 'Bitir', s.dal === 'bati');
 }
 
 // =====================================================

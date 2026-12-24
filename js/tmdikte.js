@@ -155,9 +155,12 @@ function tdqBirim(L) {
   };
 }
 // Usulü çalarak dinlet (bendir sesiyle), adını ya da zaman sayısını sor (Usul dalının verisiyle)
-function tdqUsulDinle(tur) {
+// Usul diktesi, Usul dalının 3. ünitesinden önce gelir: ilk seviyelerde yalnız o zamana dek öğrenilen dört usul sorulur
+const TD_DINLE_ILK = ['nimsofyan', 'semai', 'sofyan', 'turkaksagi'];
+const TD_DINLE_HEPSI = TD_DINLE_ILK.concat(['yuruksemai', 'devrihindi', 'devrituran', 'duyek', 'aksak']);
+function tdqUsulDinle(tur, idler) {
   return function () {
-    const havuz = ['nimsofyan', 'semai', 'sofyan', 'turkaksagi', 'yuruksemai', 'devrihindi', 'devrituran', 'duyek', 'aksak'].map(function (i) { return USUL[i]; }).filter(Boolean);
+    const havuz = idler.map(function (i) { return USUL[i]; }).filter(Boolean);
     const u = rastgele(havuz);
     const q = { oge: null, kulak: true, tip: 'secim', soru: {}, aciklama: usulAciklama(u),
       dinle: { olaylar: u.olaylar, onaltilikSn: usulOnaltilikSn(u), devir: u.zaman <= 4 ? 3 : 2 } };
@@ -178,8 +181,10 @@ function tdqUsulDinle(tur) {
 const TD_TIPLER = {
   usulBul: function (L) { return tdqUsulBul(L); },
   birim: function (L) { return tdqBirim(L); },
-  usulDinle: tdqUsulDinle('ad'),
-  usulZaman: tdqUsulDinle('zaman'),
+  usulDinle: tdqUsulDinle('ad', TD_DINLE_ILK),
+  usulZaman: tdqUsulDinle('zaman', TD_DINLE_ILK),
+  usulDinleHepsi: tdqUsulDinle('ad', TD_DINLE_HEPSI),
+  usulZamanHepsi: tdqUsulDinle('zaman', TD_DINLE_HEPSI),
   tartimKalip: function () { return tartimDikteSorusu(T_IKIDORT); }
 };
 // Usullü üretici: her soruda usul seçilir; perdeli sorularda bağlam (makam) da seçilir
@@ -285,7 +290,7 @@ const TD_UNITELER = [
         { baslik: 'Kararı aklında tut', metin: '<p>🎯 <b>Karar</b> düğmesi karar perdesini istediğin an çalar. Ezgi başta <b>iki kez</b> çalar, sonra istediğin kadar dinlersin.</p><p>Dörtlüler baştan <b>karışık</b> sorulur: bir soruda Hicaz, sonrakinde Rast. Tek bir dörtlüye alışıp ötekine geçememek en sık yaşanan güçlüktür; karışık çalışmak bunu önler.</p><p class="kucukNot">Sesler Kız ahenginde çalar: yazıldığı yerden değil, daha pestten duyarsın. Perdeler kuramsal (Arel-Ezgi-Uzdilek) yerlerindedir; icrada bazı perdeler biraz farklı basılır.</p>' }
       ];
     },
-    dk2: function () { return [{ baslik: 'Tam dörtlü', metin: '<p>Artık dörtlünün dört sesi de ezgide. Önce yalnız <b>adım adım</b> yürüyen, sonra bir sesi atlayıp <b>sıçrayan</b> ezgiler gelir.</p><p>Ezgi çoğu zaman <b>kararda</b> biter. Son sesi duyunca "evine döndü mü" diye kendine sor: bu, ötekileri bulmanı kolaylaştırır.</p>' }]; },
+    dk2: function () { return [{ baslik: 'Tam dörtlü', metin: '<p>Bundan sonra dörtlünün dört sesi de ezgide. Önce yalnız <b>adım adım</b> yürüyen, sonra bir sesi atlayıp <b>sıçrayan</b> ezgiler gelir.</p><p>Ezgi çoğu zaman <b>kararda</b> biter. Son sesi duyunca "evine döndü mü" diye kendine sor: bu, ötekileri bulmanı kolaylaştırır.</p>' }]; },
     dk3: function () {
       return [
         { baslik: 'Usul diktesi: perdesiz', metin: '<p>Burada perde yok, yalnız <b>süre</b> var. Ezgi tek seste çalar; sen sürelerini yazarsın.</p><p>İyi bir dikte önce tartımı, sonra perdeleri yazar. Bu yüzden usul diktesi, usullü ezgiden önce gelir.</p>' },

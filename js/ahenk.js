@@ -33,17 +33,23 @@ const AH_KISA = { bolahenk: 'Bolâhenk', sipurde: 'Sipürde', mustahsen: 'Müsta
 function ahenkAciklama(a) {
   return '<b>' + a.ad + '</b> = ' + a.yeniTam + '<br>Rast perdesi <b>' + a.rast + '</b> sesinden duyulur' + (a.tur === 'ney' ? ' (nısfiyeye göre bir oktav pest)' : '') + '.';
 }
+// Şıklar, varsa o ana kadar öğretilen nısfiyelerden seçilir
+function nisfiyeHavuzu(havuz) { const L = havuz.filter(function (x) { return x.tur === 'nisfiye'; }); return L.length >= 4 ? L : AH_NISFIYE; }
 function ahenkSiklari(dogru, havuz, alan) {
   const dis = karistir(havuz.filter(function (x) { return x !== dogru && x[alan] !== dogru[alan]; })).slice(0, 3);
   return [dogru].concat(dis).map(function (x) { return { key: x.id, metin: x[alan] }; });
 }
 const AH_BILGI = [
   { s: 'Ahenkler adını neyden alır?', d: 'Ney çeşitlerinden', y: ['Makamlardan', 'Usullerden', 'Bestecilerden'] },
-  { s: 'İki ahengin arasındaki ahenge ne denir?', d: 'Mâbeyin', y: ['Nısfiye', 'Şed', 'Geçki'] },
+  { s: 'İki ahengin arasındaki ahenge ne denir?', d: 'Mâbeyin', y: ['Nısfiye', 'Yeden', 'Mertebe'] },
   { s: 'Nısfiye ile aynı adlı ney arasındaki fark nedir?', d: 'Bir oktav', y: ['Bir dörtlü', 'Bir beşli', 'Bir tanini'] },
-  { s: 'Hangisi nısfiyeden daha pesttir?', d: 'Aynı adlı ney', y: ['Aynı adlı nısfiye', 'İkisi de aynı ses', 'Bolâhenk nısfiye'] },
+  { s: 'Kız neyi, Kız nısfiyesine göre nasıl duyulur?', d: 'Bir oktav pest', y: ['Bir oktav tiz', 'Aynı yükseklikte', 'Bir dörtlü pest'] },
   { s: 'Yeni adlandırmada Bolâhenk Nısfiye ahengine ne denir?', d: 'Yerinden', y: ['Dörtlü pestten', 'Beşli pestten', 'Sekizli pestten'] },
   { s: 'Notada Sol yazılan perdenin adı nedir?', d: 'Rast', y: ['Dügâh', 'Neva', 'Çargâh'] },
+  { s: 'Kız ahenginde Rast hangi sesten duyulur?', d: 'La', y: ['Re', 'Sol', 'Mi'] },
+  { s: 'Mansur nısfiyesinin yeni adı nedir?', d: 'Beşli pestten', y: ['Dörtlü pestten', 'Yerinden', 'Altılı pestten'] },
+  { s: 'Bir ney ne kadar uzunsa sesi nasıl olur?', d: 'O kadar pest', y: ['O kadar tiz', 'O kadar kısa', 'Boyu sesi değiştirmez'] },
+  { s: 'Okuyucuya eser yüksek geliyorsa hangisi doğrudur?', d: 'Daha pest bir ahenk seçilir', y: ['Nota baştan yazılır', 'Makam değiştirilir', 'Usul ağırlaştırılır'] },
   { s: 'Ahenk neyi değiştirir?', d: 'Seslerin duyulduğu yüksekliği', y: ['Notanın yazılışını', 'Makamın dizisini', 'Usulü'] }
 ];
 
@@ -74,7 +80,7 @@ function ahenkGorselSoru(tip, a, havuz, q) {
   if (tip === 'klavyeAd') {
     a = nisfiye(a); q.aciklama = ahenkAciklama(a);
     q.soru = { svg: function () { return ahenkKlavyeSVG(a); } }; q.alt = 'Sarı tuş yazılan Rast (Sol), yeşil tuş duyulduğu ses. Hangi nısfiye ahengi?';
-    q.siklar = ahenkSiklari(a, AH_NISFIYE, 'ad'); q.dogru = a.id; q.dogruMetin = a.ad;
+    q.siklar = ahenkSiklari(a, nisfiyeHavuzu(havuz), 'ad'); q.dogru = a.id; q.dogruMetin = a.ad;
     q.ipucu = 'Bolâhenk’te Rast, Re’den duyulur. Re’den yeşil tuşa kadar say.';
   } else if (tip === 'adKlavye') {
     a = nisfiye(a); q.aciklama = ahenkAciklama(a);
@@ -84,7 +90,7 @@ function ahenkGorselSoru(tip, a, havuz, q) {
     q.klavye = { bas: -8, son: 7, tam: true, verilen: [{ y: 7, etiket: 'yazılan' }], hedefPc: ((y % 12) + 12) % 12, hedefY: y, hedefEtiket: a.rast };
     q.ozel = { karar: 1, ciz: klavyeSoruCiz };
     q.dogruMetin = a.rast;
-    q.ipucu = 'Bolâhenk’te Rast = Re. Oradan ' + a.aralik.toLowerCase() + ' pest.';
+    if (a.sira) q.ipucu = a.id === 'bolahenkNey' ? 'Ney, aynı adlı nısfiyeden bir oktav pesttir; oktavda sesin adı değişmez.' : 'Bolâhenk’te Rast = Re. Oradan ' + a.aralik.toLocaleLowerCase('tr') + ' pest.';
   } else if (tip === 'boyAd' || tip === 'adBoy') {
     const kume = havuz.length >= 4 ? havuz : AHENKLER;
     if (tip === 'boyAd') {
@@ -116,7 +122,7 @@ function ahenkGorselSoru(tip, a, havuz, q) {
   return q;
 }
 function ahenkSoru(tip, a, havuz) {
-  const q = { oge: null, tip: 'secim', aciklama: ahenkAciklama(a), ipucu: 'Bolâhenk’ten ' + a.aralik.toLowerCase() + ' pest.' };
+  const q = { oge: null, tip: 'secim', aciklama: ahenkAciklama(a), ipucu: a.sira ? 'Bolâhenk’ten ' + a.aralik.toLocaleLowerCase('tr') + ' pest.' : 'Bu ahenkte Neva, La’dan duyulur; Rast ondan bir beşli pesttir.' };
   if (['klavyeAd', 'adKlavye', 'boyAd', 'adBoy', 'dinle'].indexOf(tip) >= 0) return ahenkGorselSoru(tip, a, havuz, q);
   if (tip === 'adYeni') {
     q.soru = { metin: a.ad, kucuk: a.ad.length > 18 }; q.alt = 'Yeni adı (Bolâhenk’e göre) hangisi?';
@@ -130,17 +136,17 @@ function ahenkSoru(tip, a, havuz) {
     const sesler = ['Re', 'Do', 'Si', 'La', 'Sol', 'Fa', 'Mi'];
     const dis = karistir(sesler.filter(function (x) { return x !== a.rast; })).slice(0, 3);
     q.siklar = [a.rast].concat(dis).map(function (x) { return { key: x, metin: x }; }); q.dogru = a.rast; q.dogruMetin = a.rast;
-    q.ipucu = 'Bolâhenk’te Rast = Re. ' + a.aralik + ' pest.';
+    if (a.sira) q.ipucu = a.id === 'bolahenkNey' ? 'Ney, aynı adlı nısfiyeden bir oktav pesttir; oktavda sesin adı değişmez.' : 'Bolâhenk’te Rast = Re. ' + a.aralik + ' pest.';
   } else if (tip === 'rastAd') {
     if (a.tur === 'ney') { a = AH_NISFIYE.find(function (x) { return x.rast === a.rast; }); q.aciklama = ahenkAciklama(a); }
     q.soru = { metin: 'Rast → ' + a.rast, kucuk: true }; q.alt = 'Rast perdesi ' + a.rast + ' sesinden duyuluyor. Hangi nısfiye ahengi?';
-    q.siklar = ahenkSiklari(a, AH_NISFIYE, 'ad'); q.dogru = a.id; q.dogruMetin = a.ad;
+    q.siklar = ahenkSiklari(a, nisfiyeHavuzu(havuz), 'ad'); q.dogru = a.id; q.dogruMetin = a.ad;
   } else if (tip === 'halk') {
     const h_ = rastgele(AHENKLER.filter(function (x) { return x.halk && x.tur === a.tur; }));
     q.soru = { metin: '“' + h_.halk + '”' }; q.alt = 'Halk arasında böyle anılan ' + (h_.tur === 'ney' ? 'ney' : 'nısfiye') + ' ahengi hangisi?';
     q.siklar = ahenkSiklari(h_, havuz.filter(function (x) { return x.tur === h_.tur; }).length >= 4 ? havuz.filter(function (x) { return x.tur === h_.tur; }) : AHENKLER, 'ad');
     q.dogru = h_.id; q.dogruMetin = h_.ad; q.aciklama = ahenkAciklama(h_);
-    q.ipucu = '“' + h_.halk + '” = ' + h_.yeni.toLowerCase();
+    q.ipucu = '“' + h_.halk + '” = ' + h_.yeni.toLocaleLowerCase('tr');
   } else if (tip === 'sirala') {
     const L = karistir(AH_NISFIYE).slice(0, 4).sort(function (x, y) { return x.sira - y.sira; });
     q.tip = 'dizi';
@@ -157,13 +163,13 @@ function ahenkSoru(tip, a, havuz) {
   }
   return q;
 }
-function ahenkUretici(havuzL, tipler) {
+function ahenkUretici(havuzL, tipler, yeni) {
   return function (n) {
     const L = [];
     let onceki = null;
     for (let i = 0; i < n; i++) {
       let a;
-      for (let d = 0; d < 10; d++) { a = rastgele(havuzL); if (a !== onceki) break; }
+      for (let d = 0; d < 10; d++) { a = rastgele(yeni && Math.random() < 0.75 ? yeni : havuzL); if (a !== onceki) break; }
       onceki = a;
       L.push(ahenkSoru(tipler[i % tipler.length], a, havuzL));
     }

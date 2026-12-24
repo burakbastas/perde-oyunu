@@ -29,6 +29,8 @@ function bdKadansOlay(T) {
   });
   return L;
 }
+// Nota adı: La minörün oktavındaki üst karar da işaretli yazılır (La … La’); yoksa iki şık aynı görünür
+function bdAd(T, s, a) { return dkAd(s, a) + (T && s === T.karar + 7 && s < 35 && !a ? '’' : ''); }
 // Soru için ton bilgisi (dikte.js: M.ton)
 function bdTon(id, kadans) {
   const T = BD_TONLAR[id] || BD_TONLAR.major;
@@ -197,7 +199,7 @@ function bqYon(L) {
     dinle: dkDinle(M, o),
     siklar: [{ key: 'c', metin: '↗ Çıktı (daha tiz)' }, { key: 'i', metin: '↘ İndi (daha pest)' }, { key: 'a', metin: '→ Aynı kaldı' }], sirali: true,
     dogru: tur, dogruMetin: tur === 'c' ? 'Çıktı' : tur === 'i' ? 'İndi' : 'Aynı kaldı',
-    aciklama: 'Çalınan: <b>' + dkAd(a) + ' → ' + dkAd(b) + '</b>.',
+    aciklama: 'Çalınan: <b>' + bdAd(L.ton, a) + ' → ' + bdAd(L.ton, b) + '</b>.',
     geriEk: dkGeri(M, o)
   };
 }
@@ -235,9 +237,12 @@ function bqDerece(L) {
       });
     });
   }
-  const hepsi = dogal.concat(krom).sort(function (x, y) { return dkYarim(x.s, x.a) - dkYarim(y.s, y.a); });
   const hedef = krom.length && Math.random() < 0.5 ? rastgele(krom) : rastgele(dogal.length > 2 ? dogal.filter(function (x) { return x.s !== T.karar; }).concat([dogal[0]]) : dogal);
-  const ad = dkAd(hedef.s, hedef.a);
+  // Re♯ ile Mi♭ aynı duyulur: tek seste ikisi birden şık olmaz, cevabın yazımı (cevap değilse biri) kalır
+  const yarim = function (x) { return dkYarim(x.s, x.a); };
+  const hepsi = [hedef].concat(dogal, karistir(krom)).filter(function (x, i, L) { return L.findIndex(function (y) { return yarim(y) === yarim(x); }) === i; })
+    .sort(function (x, y) { return yarim(x) - yarim(y); });
+  const ad = bdAd(T, hedef.s, hedef.a);
   const notaOl = [{ hz: dkHz(hedef.s, hedef.a), t: 0, d: 1.5 }];
   const parcalar = T.kadans ? [{ etiket: 'Kadans', olaylar: T.kadans }, { etiket: 'Ses', olaylar: notaOl }] : [{ olaylar: notaOl }];
   const coz = bdCozulus(T, hedef.s, hedef.a);
@@ -248,9 +253,9 @@ function bqDerece(L) {
     soru: { metin: '👂 Bu ses hangisi?', kucuk: true },
     alt: (T.kadans ? 'Önce kadans, sonra tek ses' : 'Karar sesi ' + T.kararAd) + ' · ' + T.ad,
     dinle: kulakDinle(parcalar, { bati: true, kararOlay: [{ hz: dkHz(T.karar), t: 0, d: 1.2 }], kararAd: T.kararAd, ara: 0.6 }),
-    siklar: hepsi.map(function (x) { return { key: key(x), metin: dkAd(x.s, x.a) }; }), sirali: true, sikSinif: hepsi.length > 4 ? 'notaAdlar' : null,
+    siklar: hepsi.map(function (x) { return { key: key(x), metin: bdAd(T, x.s, x.a) }; }), sirali: true, sikSinif: hepsi.length > 4 ? 'notaAdlar' : null,
     dogru: key(hedef), dogruMetin: ad,
-    aciklama: '<b>' + ad + '</b> (' + T.ad + ', ' + bdDereceAdi(T, hedef.s, hedef.a) + '). Çözülüşü: ' + coz.map(function (x) { return dkAd(x.s, x.a); }).join(' → ') + '.',
+    aciklama: '<b>' + ad + '</b> (' + T.ad + ', ' + bdDereceAdi(T, hedef.s, hedef.a) + '). Çözülüşü: ' + coz.map(function (x) { return bdAd(T, x.s, x.a); }).join(' → ') + '.',
     geriEk: kulakGeri({ porte: { notalar: [adimdanNota(hedef.s, hedef.a)], enAz: 150 }, kaydir: 0, dogru: { etiket: 'Çözülüş', olaylar: cozOl }, ekler: [{ etiket: ad, olaylar: notaOl }] })
   };
 }
@@ -888,7 +893,7 @@ function bdAlanKarti(L) {
     return L2;
   };
   return h('div', { class: 'kaKart' },
-    h('div', { class: 'kaBaslik' }, h('b', null, T.ad + ' · ' + L.alan.ad), h('span', null, L.ses.kume.map(function (s) { return dkAd(s); }).join(' ') + (krom.length ? ' · ' + krom.map(function (x) { return dkAd(x.s, x.a); }).join(' ') : ''))),
+    h('div', { class: 'kaBaslik' }, h('b', null, T.ad + ' · ' + L.alan.ad), h('span', null, L.ses.kume.map(function (s) { return bdAd(T, s); }).join(' ') + (krom.length ? ' · ' + krom.map(function (x) { return dkAd(x.s, x.a); }).join(' ') : ''))),
     h('div', { class: 'kartPorte' }, porteSVG({ notalar: notalar.concat(krom.map(function (x) { return adimdanNota(x.s, x.a); })), aralik: 30, enAz: 240 })),
     h('div', { class: 'kulakSatir' },
       kaDugme('▶ Sesleri dinle', function () { return olay; }, function () { return { kaydir: 0, ad: '' }; }),

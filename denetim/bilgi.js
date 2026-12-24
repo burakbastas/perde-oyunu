@@ -1,0 +1,137 @@
+// Altın bilgi: kuram tabloları burada uygulamadan BAĞIMSIZ olarak ikinci kez yazılıdır.
+// Uygulamanın verisi bozulursa testler bu tabloya göre yakalar. Uygulama kodundan hiçbir şey okumaz.
+'use strict';
+const DOGAL = [0, 9, 18, 22, 31, 40, 49];                        // Do Re Mi Fa Sol La Si (53 koma)
+const ARIZA = { k: 1, bk: 4, km: 5, bm: 8 };
+const YARIM = [0, 2, 4, 5, 7, 9, 11];
+const HARF = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'];
+const koma = n => n.o * 53 + DOGAL[n.h] + (n.a ? (n.a[0] === '+' ? 1 : -1) * ARIZA[n.a.slice(1)] : 0);
+
+// ad, oktav içindeki koma (Kaba Çargâh = 0)
+const PERDE = [
+  ['Kaba Çargâh', 0], ['Kaba Nim Hicaz', 4], ['Kaba Hicaz', 5], ['Kaba Dik Hicaz', 8], ['Yegâh', 9], ['Kaba Nim Hisar', 13], ['Kaba Hisar', 14], ['Kaba Dik Hisar', 17],
+  ['Hüseyni Aşiran', 18], ['Acem Aşiran', 22], ['Dik Acem Aşiran', 23], ['Irak', 26], ['Geveşt', 27], ['Dik Geveşt', 30], ['Rast', 31], ['Nim Zirgüle', 35], ['Zirgüle', 36], ['Dik Zirgüle', 39],
+  ['Dügâh', 40], ['Kürdi', 44], ['Dik Kürdi', 45], ['Segâh', 48], ['Bûselik', 49], ['Dik Bûselik', 52], ['Çargâh', 53], ['Nim Hicaz', 57], ['Hicaz', 58], ['Dik Hicaz', 61], ['Neva', 62],
+  ['Nim Hisar', 66], ['Hisar', 67], ['Dik Hisar', 70], ['Hüseyni', 71], ['Acem', 75], ['Dik Acem', 76], ['Evç', 79], ['Mahur', 80], ['Dik Mahur', 83], ['Gerdâniye', 84], ['Nim Şehnaz', 88],
+  ['Şehnaz', 89], ['Dik Şehnaz', 92], ['Muhayyer', 93], ['Sünbüle', 97], ['Dik Sünbüle', 98], ['Tiz Segâh', 101], ['Tiz Bûselik', 102], ['Tiz Çargâh', 106]
+].map(([ad, k], i) => ({ ad, k: k + 4 * 53, sira: i, tam: DOGAL.includes(k % 53) }));
+const perde = {}, komadan = {};
+PERDE.forEach(p => { perde[p.ad] = p; komadan[p.k] = p; });
+// Bir perdenin kabul edilen yazımları: tam perde tek yazım; ara perde alttaki tam sesten diyez, üsttekinden bemol
+function yazimlar(k) {
+  const L = [];
+  for (let o = 3; o < 8; o++) for (let h = 0; h < 7; h++) {
+    const b = o * 53 + DOGAL[h], d = k - b;
+    if (d === 0) return [{ h, o, a: null }];
+    const ara = Object.keys(ARIZA).find(x => ARIZA[x] === Math.abs(d));
+    const komsu = d > 0 ? b < k && !HARF.some((_, j) => { const t = (o * 53 + DOGAL[j]); return t > b && t < k; }) && k - b < 9 : true;
+    if (ara && komsu) L.push({ h, o, a: (d > 0 ? '+' : '-') + ara });
+  }
+  // aynı bölgede kalanlar: diyez alttaki, bemol üstteki komşu tam sesten olmalı
+  const dogallar = []; for (let o = 3; o < 8; o++) DOGAL.forEach((t, h) => dogallar.push(o * 53 + t));
+  const alt = Math.max(...dogallar.filter(x => x < k)), ust = Math.min(...dogallar.filter(x => x > k));
+  return L.filter(n => { const b = n.o * 53 + DOGAL[n.h]; return b === alt || b === ust; });
+}
+
+const ARALIK = [['Koma', 'F', '1'], ['Bakiye', 'B', '4'], ['Küçük Mücenneb', 'S', '5'], ['Büyük Mücenneb', 'K', '8'], ['Tanini', 'T', '9'], ['Artık İkili', 'A12 - A13', '12 - 13']]
+  .map(([ad, kod, k]) => ({ ad, kod, k }));
+// Bravura (SMuFL) Arel-Ezgi-Uzdilek işaretleri: [diyez, bemol]
+const ISARET = { 'Koma': [0xE444, 0xE443], 'Bakiye': [0xE445, 0xE442], 'Küçük Mücenneb': [0xE446, 0xE441], 'Büyük Mücenneb': [0xE447, 0xE440], 'Tanini': [0xE263, 0xE264] };
+
+const HK = { T: 9, K: 8, S: 5, B: 4, A: 12 };
+const cesni = {};
+`d-cargah|Çargâh Dörtlüsü|Çargâh|TTB
+d-buselik|Bûselik Dörtlüsü|Dügâh|TBT
+d-kurdi|Kürdi Dörtlüsü|Dügâh|BTT
+d-rast|Rast Dörtlüsü|Rast|TKS
+d-ussak|Uşşak Dörtlüsü|Dügâh|KST
+d-hicaz|Hicaz Dörtlüsü|Dügâh|SAS
+b-cargah|Çargâh Beşlisi|Çargâh|TTBT
+b-buselik|Bûselik Beşlisi|Dügâh|TBTT
+b-kurdi|Kürdi Beşlisi|Dügâh|BTTT
+b-rast|Rast Beşlisi|Rast|TKST
+b-huseyni|Hüseyni Beşlisi|Dügâh|KSTT
+b-hicaz|Hicaz Beşlisi|Dügâh|SAST
+d-segah|Segâh Dörtlüsü|Segâh|STK
+d-mustear|Müstear Dörtlüsü|Segâh|TSK
+d-saba|Saba Dörtlüsü|Dügâh|KSS
+b-segah|Segâh Beşlisi|Segâh|STKT
+b-mustear|Müstear Beşlisi|Segâh|TSKT
+b-huzzam|Hüzzam Beşlisi|Segâh|STSA
+b-nikriz|Nikriz Beşlisi|Rast|TSAS
+b-ferahnak|Ferahnâk Beşlisi|Irak|STTK`.split('\n').forEach(s => { const [id, ad, yer, formul] = s.split('|'); cesni[id] = { id, ad, yer, formul, aralik: formul.split('').map(x => HK[x]) }; });
+
+// makam: ad | alt çeşni@yer | üst çeşni@yer | güçlü | öbür güçlüler | yeden | seyir | dizinin aralıkları | donanım (Türk müziği yazımı)
+const makam = {};
+`cargah|Çargâh|b-cargah@Çargâh|d-cargah@Gerdâniye|Gerdâniye||Bûselik|çıkıcı|TTBTTTB|
+rast|Rast|b-rast@Rast|d-rast@Neva|Neva||Irak|çıkıcı|TKSTTKS|Si-k Fa+bk
+ussak|Uşşak|d-ussak@Dügâh|b-buselik@Neva|Neva||Rast|çıkıcı|KSTTBTT|Si-k
+kurdi|Kürdi|d-kurdi@Dügâh|b-buselik@Neva|Neva||Rast|çıkıcı|BTTTBTT|Si-km
+huseyni|Hüseyni|b-huseyni@Dügâh|d-ussak@Hüseyni|Hüseyni||Rast|inici-çıkıcı|KSTTKST|Si-k Fa+bk
+buselik|Bûselik|b-buselik@Dügâh|d-hicaz@Hüseyni|Hüseyni||Nim Zirgüle|çıkıcı|TBTTSAS|
+hicaz|Hicaz|d-hicaz@Dügâh|b-rast@Neva|Neva||Rast|inici-çıkıcı|SASTKST|Si-bk Do+bk Fa+bk
+humayun|Hümayun|d-hicaz@Dügâh|b-buselik@Neva|Neva||Rast|inici-çıkıcı|SASTBTT|Si-bk Do+bk
+uzzal|Uzzal|b-hicaz@Dügâh|d-ussak@Hüseyni|Hüseyni||Rast|inici-çıkıcı|SASTKST|Si-bk Do+bk Fa+bk
+zirguleli|Zirgüleli Hicaz|b-hicaz@Dügâh|d-hicaz@Hüseyni|Hüseyni||Nim Zirgüle|inici-çıkıcı|SASTSAS|Si-bk Do+bk Fa+k Sol+bk
+karcigar|Karcığar|d-ussak@Dügâh|b-hicaz@Neva|Neva||Rast|inici-çıkıcı|KSTSAST|Si-k Mi-bk Fa+bk
+suzinak|Sûzinâk|b-rast@Rast|d-hicaz@Neva|Neva||Irak|inici-çıkıcı|TKSTSAS|Si-k Mi-bk Fa+bk
+acemasiran|Acemaşiran|b-cargah@Acem Aşiran|d-cargah@Çargâh|Çargâh|Acem,Dügâh|Hüseyni Aşiran|inici|TTBTTTB|Si-km
+muhayyer|Muhayyer|b-huseyni@Dügâh|d-ussak@Hüseyni|Muhayyer|Hüseyni|Rast|inici|KSTTKST|Si-k Fa+bk
+muhayyerkurdi|Muhayyerkürdi|d-kurdi@Dügâh|b-buselik@Neva|Muhayyer|Hüseyni,Neva|Rast|inici|BTTTBTT|Si-k Fa+bk
+acemkurdi|Acemkürdi|d-kurdi@Dügâh|b-buselik@Neva|Acem|Çargâh|Rast|inici|BTTTBTT|Si-km
+saba|Saba|d-saba@Dügâh|d-hicaz@Çargâh|Çargâh||Rast|çıkıcı|KSSAS|Si-k Re-bk
+segah|Segâh|b-segah@Segâh|d-ussak@Neva|Neva||Kürdi|çıkıcı|STKST|Si-k Mi-k Fa+bk
+huzzam|Hüzzam|b-huzzam@Segâh|d-hicaz@Neva|Neva||Kürdi|inici-çıkıcı|STSAS|Si-k Mi-bk Fa+bk
+mahur|Mahur|b-cargah@Rast|d-cargah@Neva|Gerdâniye|Neva|Geveşt|inici|TTBTTTB|Fa+km|cargah
+hicazkar|Hicazkâr|b-hicaz@Rast|d-hicaz@Neva|Gerdâniye|Neva|Irak|inici|SASTSAS|La-bk Si-k Mi-bk Fa+bk|zirguleli
+kurdilihicazkar|Kürdîlihicazkâr|d-kurdi@Rast|b-buselik@Çargâh|Gerdâniye|Çargâh,Neva|Acem Aşiran|inici|BTTTBTT|Si-km Mi-km La-km|kurdi
+nihavend|Nihâvend|b-buselik@Rast|d-kurdi@Neva|Neva||Irak||TBTTBTT|Si-km Mi-km|buselik
+sultaniyegah|Sultânîyegâh|b-buselik@Yegâh|d-hicaz@Dügâh|Neva|Dügâh|Kaba Nim Hicaz||TBTTSAS|Si-bk Do+bk|buselik`.split('\n').forEach(s => {
+  const [id, ad, alt, ust, guclu, g2, yeden, seyir, dizi, donanim, kaynak] = s.split('|');
+  const [ac, ay] = alt.split('@'), [uc, uy] = ust.split('@');
+  const komalar = [perde[ay].k];
+  if (dizi) dizi.split('').forEach(x => komalar.push(komalar[komalar.length - 1] + HK[x]));
+  makam[id] = { id, ad, alt: ac, altYer: ay, ust: uc, ustYer: uy, karar: ay, guclu, gucluler: [guclu].concat(g2 ? g2.split(',') : []), yeden, seyir, formul: dizi, komalar, donanim: donanim ? donanim.split(' ').sort() : [], kaynak: kaynak || null };
+});
+
+// usul: ad | zaman | vuruşlar (ses + zaman) | el | heceler | küçük usuller
+const usul = {};
+`nimsofyan|Nim Sofyan|2|D1 T1|ud|düm tek|
+semai|Semai|3|D1 T1 T1|udd|düm tek tek|
+sofyan|Sofyan|4|D2 T1 K1|uud|düüm te ke|Nim Sofyan + Nim Sofyan
+turkaksagi|Türk Aksağı|5|D2 T2 T1|udd|düüm teek tek|Nim Sofyan + Semai
+yuruksemai|Yürük Semai|6|D1 T1 T1 D1 T2|uddud|düm tek tek düm teek|Semai + Semai
+devrihindi|Devr-i Hindî|7|D1 T1 T1 D2 T2|uddud|düm tek tek düüm teek|Semai + Sofyan
+devrituran|Devr-i Turan|7|D2 T2 T3|udd|düüm teek teeek|Sofyan + Semai
+duyek|Düyek|8|D1 T2 T1 D2 T2|uddud|düm teek tek düüm teek|Sofyan + Sofyan
+musemmen|Müsemmen|8|D3 T2 T3|udd|düüüm teek teeek|Semai + Türk Aksağı
+aksak|Aksak|9|D2 T1 K1 D2 T2 T1|uududd|düüm te ke düüm teek tek|Sofyan + Türk Aksağı
+evfer|Evfer|9|D2 T1 K1 D2 T1 T2|uududd|düüm te ke düüm tek teek|Sofyan + Türk Aksağı
+oynak|Oynak|9|D1 T1 T1 D2 T2 T2|uddudd|düm tek tek düüm teek teek|Semai + Yürük Semai
+raksaksagi|Raks Aksağı|9|D2 T3 D2 T2|udud|düüm teeek düüm teek|Türk Aksağı + Sofyan
+curcuna|Curcuna|10|D2 T1 K2 D2 T2 T1|uududd|düüm te kaa düüm teek tek|
+aksaksemai|Aksak Semai|10|D2 T1 K2 D2 T2 T1|uududd|düüm te kaa düüm teek tek|Türk Aksağı + Türk Aksağı
+mureknimsofyan|Mürekkeb Nim Sofyan|6|D1 T1 T1 D1 T1 T1|uddudd|düm tek tek düm tek tek|Semai + Semai
+mureksemai|Mürekkeb Semai|9|D3 T3 T3|udd|düüüm teeek teeek|Semai + Semai + Semai
+kapalicurcuna|Kapalı Curcuna|10|D5 T2 K3|uud|düüüüm te kââ|Türk Aksağı + Türk Aksağı
+lenkfahte|Lenk Fâhte|10|D2 T3 D1 T2 T1 K1|ududud|düüm teeek düm teek te ke|Yürük Semai + Sofyan
+cengiharbi|Çeng-i Harbî|10|D2 D2 D1 T1 T1 D1 T1 T1|uuuddudd|düüm düüm düm tek tek düm tek tek|Nim Sofyan + Nim Sofyan + Semai + Semai`.split('\n').forEach(s => {
+  const [id, ad, zaman, v, el, hece, birlesim] = s.split('|');
+  usul[id] = { id, ad, zaman: +zaman, vurus: v.split(' ').map((x, i) => ({ s: x[0], z: +x.slice(1), sap: el[i] })), hece, birlesim };
+});
+const MERTEBE_AD = { 'Ağır Düyek': 'Düyek 8/4', 'Ağır Aksak': 'Aksak 9/4', 'Ağır Aksak Semai': 'Aksak Semai 10/4' };
+
+// ahenk: ad | yeni ad | halk arasında | Rast'ın sesi | Bolâhenk'e göre kaç yarım ses pest
+const ahenk = {};
+`bolahenk|Bolâhenk Nısfiye|Yerinden||Re|0
+sipurde|Sipürde (Mehtâbiye) Nısfiyesi|Büyük ikili pestten|1 sesten|Do|2
+mustahsen|Müstahsen Nısfiyesi|Küçük üçlü pestten||Si|3
+kiz|Kız Nısfiyesi|Dörtlü pestten|4 sesten|La|5
+mansur|Mansur Nısfiyesi|Beşli pestten|5 sesten|Sol|7
+sah|Şah Nısfiyesi|Büyük altılı pestten||Fa|9
+davud|Davud Nısfiyesi|Küçük yedili pestten||Mi|10
+bolahenkNey|Bolâhenk Neyi|Sekizli pestten||Re|12
+kizNey|Kız Neyi|Onbirli pestten|4 sesten|La|17
+mansurNey|Mansur Neyi|Onikili pestten|5 sesten|Sol|19`.split('\n').forEach(s => { const [id, ad, yeni, halk, rast, y] = s.split('|'); ahenk[id] = { id, ad, yeni, halk, rast, yarim: +y, ney: /Ney$/.test(id) }; });
+const SEYIR = { 'çıkıcı': /^Karar \(/, 'inici': /^Tiz bölgeden/, 'inici-çıkıcı': /^Güçlü \(/ };
+module.exports = { DOGAL, ARIZA, YARIM, HARF, HK, koma, PERDE, perde, komadan, yazimlar, ARALIK, ISARET, cesni, makam, usul, MERTEBE_AD, ahenk, SEYIR };

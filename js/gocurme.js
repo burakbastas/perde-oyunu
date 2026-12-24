@@ -44,7 +44,7 @@ GOCURME_UNITELER.push(gUnite('gc5', 5, 'Göçürülmüş (şed) makamlar', 'Mahu
   { id: 'gc5-1', tip: 'seviye', ad: 'Hangi makamın göçürülmüşü?', soruSay: 8, uret: sedUretici(['kaynakPorte', 'kaynak', 'perdePorte', 'perde']) },
   { id: 'gc5-2', tip: 'seviye', ad: 'Karar, güçlü ve yeden', soruSay: 8, uret: sedUretici(['kararPorte', 'gucluDokun', 'yedenPorte', 'guclu', 'karar', 'yeden']) },
   { id: 'gc5-3', tip: 'seviye', ad: 'Donanım', soruSay: 8, uret: sedUretici(['donanimMakam', 'makamDonanim']) },
-  { id: 'gc5-4', tip: 'seviye', ad: 'Doğru dizi hangisi?', soruSay: 6, uret: sedUretici(['diziDogru']) },
+  { id: 'gc5-4', tip: 'seviye', ad: 'Doğru dizi hangisi?', soruSay: 8, uret: sedUretici(['diziDogru', 'makamDiziSec']) },
   { id: 'gc5-boss', tip: 'boss', ad: 'Şed makamlar finali', soruSay: 10, uret: sedUretici(['kaynakPorte', 'perdePorte', 'gucluDokun', 'donanimMakam', 'diziDogru', 'benKimim', 'yedenPorte', 'kaynak', 'kararPorte', 'perde']) }
 ]));
 GOCURME_UNITELER[4].ogeler = SEDLER.map(function (m) { return m.oge; });

@@ -252,7 +252,7 @@ let CESNI_BULUNTU = null;
 function cesniBuluntulari() {
   if (CESNI_BULUNTU) return CESNI_BULUNTU;
   CESNI_BULUNTU = [];
-  MAKAMLAR.forEach(function (m) {
+  makamlar(MK_TUM12).forEach(function (m) {   // yedi yeni makam (Makam dalının sonu) burada henüz öğretilmedi
     if (!m.dizi) return;
     const k = m.dizi.map(komaOf);
     CESNILER.forEach(function (c) {
@@ -272,7 +272,8 @@ function cesniDiziSorusu(tip, turFiltre) {
   const tum = cesniBuluntulari().filter(function (b) { return !turFiltre || b.c.tur === turFiltre; });
   if (tip === 'yerBul') {
     // dizide yalnızca bir kez geçen çeşniler
-    const tek = tum.filter(function (b) { return tum.filter(function (x) { return x.m === b.m && x.c === b.c; }).length === 1; });
+    // en az dört başlangıç yeri olanlar (şık sayısı düşmesin)
+    const tek = tum.filter(function (b) { return b.m.dizi.length - b.c.araliklar.length >= 4 && tum.filter(function (x) { return x.m === b.m && x.c === b.c; }).length === 1; });
     const b = rastgele(tek);
     const enSon = b.m.dizi.length - 1 - b.c.araliklar.length;
     const adaylar = karistir(Array.from({ length: enSon + 1 }, function (_, i) { return i; }).filter(function (i) { return i !== b.i; })).slice(0, 3);
@@ -288,12 +289,12 @@ function cesniDiziSorusu(tip, turFiltre) {
   }
   const anlamli = tum.filter(function (b) { return !(b.c === b.m.altC && b.i === 0) && !(b.c === b.m.ustC && b.i === b.m.altC.notalar.length - 1); });
   const b = rastgele(anlamli.length ? anlamli : tum);
-  const ayniUzun = CESNILER.filter(function (x) { return x.tur === b.c.tur && x !== b.c; });
+  const ayniUzun = CESNILER.filter(function (x) { return x.tur === b.c.tur && x.formul !== b.c.formul; });
   const dis = karistir(ayniUzun).slice(0, 3);
   return {
     oge: b.c.oge, tip: 'secim',
     soru: { porte: diziVurguPorte(b.m, b.i, b.c.araliklar.length) },
-    alt: b.m.ad + ' dizisi · Renkli ' + (b.c.araliklar.length + 1) + ' ses hangi ' + b.c.tur.toLowerCase() + '?',
+    alt: b.m.ad + ' dizisi · Renkli ' + (b.c.araliklar.length + 1) + ' ses hangi ' + b.c.tur.toLocaleLowerCase('tr') + '?',
     siklar: [b.c].concat(dis).map(function (x) { return { key: x.id, metin: x.ad }; }), dogru: b.c.id, dogruMetin: b.c.ad,
     ipucu: 'Renkli seslerin aralıklarını sırayla oku.',
     aciklama: cesniAciklama(b.c) + '<br>' + b.m.ad + ' dizisinde ' + KOMADAN_PERDE[komaOf(b.m.dizi[b.i])].ad + ' perdesinden başlar.'
@@ -329,6 +330,5 @@ CESNI_UNITELER[5].ders = function () {
 
 function cesniOgeSorusu(id) {
   const c = CESNILER.find(function (x) { return x.oge === id; });
-  const havuz = CESNILER.slice(0, 12).concat(C_ILERI.indexOf(c.id) >= 0 ? cesniler(C_ILERI) : []);
-  return cesniSoru(rastgele(C_HEPSI.concat(C_URET)), c, havuz.indexOf(c) >= 0 ? havuz : havuz.concat([c]), 4);
+  return cesniSoru(rastgele(C_HEPSI.concat(C_URET)), c, ogrenilenHavuz(CESNILER, id), 4);
 }

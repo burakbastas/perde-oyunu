@@ -57,7 +57,7 @@ function dkIsaretler(M) {
 function dkNota(M, s) { const hh = ((s % 7) + 7) % 7; return { h: hh, o: Math.floor(s / 7), a: (M && M.sis && M.sis.a[hh]) || null }; }
 function dkKoma(M, s) { return komaOf(dkNota(M, s)); }
 function dkAdM(M, s, a) {
-  if (!M || !M.sis) return dkAd(s, a);
+  if (!M || !M.sis) return M && M.ton && typeof bdAd === 'function' ? bdAd(M.ton, s, a) : dkAd(s, a);
   const p = KOMADAN_PERDE[dkKoma(M, s)];
   return p ? p.ad : dkAd(s);
 }

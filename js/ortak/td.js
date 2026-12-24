@@ -7,7 +7,7 @@ ORTAK_DERS({ id: 'td', ad: 'Türk Dili 1', kisa: 'TDİ101', ikon: '✍️', renk
     ['Dilin altı özelliği (Ergin)', '<p><b>1. Tabii (doğal) bir vasıtadır.</b> İnsan müdahalesini ancak belli bir noktaya kadar kabul eder; Ergin bunu <b>at benzetmesi</b>yle açıklar.</p><p><b>2. Kendine mahsus kanunları vardır.</b> Diller üç ana unsur üzerinde yükselir: sesler, ekler ve yapılar, kelimeler. Ses bilgisi = <b>fonoloji</b>, şekil bilgisi = <b>morfoloji</b>, kelimeler = <b>söz varlığı</b>.</p><p><b>3. Canlı bir varlıktır.</b> Kendi kurallarıyla hareket eder, dış müdahaleyi belli yere kadar kabul eder; ama tamamen bağımsız da değildir.</p><p><b>4. Temeli bilinmeyen zamanlarda atılmıştır.</b> İlk dilin ne zaman, nasıl oluştuğu tartışmalıdır.</p><p><b>5. Gizli antlaşmalar sistemidir.</b> Nesnelere neden o adın verildiği bilinmez: biz <i>taş</i>, İngilizler <i>stone</i> deriz.</p><p><b>6. İçtimai (toplumsal) bir müessesedir.</b> Millet oluşun en büyük dayanağı dildir; insanlar dili, dil de insanları şekillendirir.</p>']
   ],
   sorular: [
-    ['Dil ile ilgili en meşhur tanım kime aittir?', 'Muharrem Ergin', ['Doğan Aksan', 'Ahmet Bican Ercilasun', 'Merritt Ruhlen']],
+    ['Derste “dil ile ilgili en meşhur tanım” olarak verilen tanım kime aittir?', 'Muharrem Ergin', ['Doğan Aksan', 'Ahmet Bican Ercilasun', 'Merritt Ruhlen']],
     ['Ergin dilin doğal bir araç oluşunu hangi benzetmeyle açıklar?', 'At benzetmesi', ['Ağaç benzetmesi', 'Nehir benzetmesi', 'Kuş benzetmesi']],
     ['Dilin bütün tanımlarındaki en temel ortaklık nedir?', 'Anlaşma aracı olması', ['Yazıya geçirilmiş olması', 'Kurallarının değişmez olması', 'Tek bir kaynaktan doğması']],
     ['Ses bilgisine ne ad verilir?', 'Fonoloji', ['Morfoloji', 'Sentaks', 'Etimoloji']],
@@ -17,7 +17,7 @@ ORTAK_DERS({ id: 'td', ad: 'Türk Dili 1', kisa: 'TDİ101', ikon: '✍️', renk
     ['“Biz taş deriz, İngilizler stone der.” örneği dilin hangi özelliğini açıklar?', 'Gizli antlaşmalar sistemi oluşunu', ['Canlı bir varlık oluşunu', 'Kendine mahsus kanunları oluşunu', 'Doğal bir vasıta oluşunu']],
     ['“Millet oluşun en büyük dayanağı dildir.” görüşü dilin hangi özelliğiyle ilgilidir?', 'İçtimai (toplumsal) bir müessese oluşu', ['Gizli antlaşmalar sistemi oluşu', 'Temelinin bilinmeyen zamanlarda atılmış oluşu', 'Doğal bir vasıta oluşu']],
     ['Dilin kurallarının kullanıcılar tarafından ihlal edilmeye başlanmasının sonucu nedir?', 'Dilin yapısı bozulur', ['Dil zenginleşir', 'Yeni bir lehçe doğar', 'Dil yazıya geçer']],
-    ['İlk dilin ne zaman ve nasıl oluştuğunun tartışmalı olması dilin hangi özelliğidir?', 'Temelinin bilinmeyen zamanlarda atılmış olması', ['İçtimai bir müessese olması', 'Canlı bir varlık olması', 'Gizli antlaşmalar sistemi olması']],
+    ['İlk dilin ne zaman ve nasıl oluştuğunun tartışmalı olması dilin hangi özelliğidir?', 'Temelinin bilinmeyen zamanlarda atılmış olması', ['İçtimai (toplumsal) bir müessese olması', 'Kendi kanunları olan canlı bir varlık olması', 'Gizli antlaşmalardan örülmüş bir sistem olması']],
     ['Güncel Türkçe Sözlük’teki “dil” tanımında dil için hangi eş anlamlılar verilir?', 'Lisan, zeban', ['Lehçe, şive', 'Söz, kelam', 'Ağız, deyiş']]
   ] },
 { no: 2, ad: 'Dillerin doğuşu',
@@ -33,12 +33,12 @@ ORTAK_DERS({ id: 'td', ad: 'Türk Dili 1', kisa: 'TDİ101', ikon: '✍️', renk
     ['“Hay-hop!” gibi ortak çalışma seslerinden dilin doğduğunu savunan kuram hangisidir?', 'İş kuramı', ['Yansıma kuramı', 'Ünlem kuramı', 'Kültürel senaryo']],
     ['Ruhbilimsel kuramı ortaya atan bilgin kimdir?', 'Wilhelm Wundt', ['Ernst Cassirer', 'Merritt Ruhlen', 'Doğan Aksan']],
     ['Cassirer dilin ortaya çıkışını hangi üç basamakla açıklar?', 'Mimik, benzetme, semboller', ['Ses, hece, kelime', 'Ünlem, yansıma, iş', 'Taklit, tekrar, kural']],
-    ['Yansıma ve ünlem kuramlarına yöneltilen ortak eleştiri nedir?', 'Bu tür kelimelerin dillerde çok az olması', ['19. yüzyılda ortaya atılmaları', 'Dinî kitaplara dayanmaları', 'Tek bir dile dayanmaları']],
+    ['Yansıma ve ünlem kuramlarına yöneltilen ortak eleştiri nedir?', 'Bu tür kelimelerin dilde çok az olması', ['Yalnız dinî kitaplara dayanıyor olmaları', 'Tek bir dilin örnekleriyle sınırlı olmaları', 'İnsanın evrimini hiç hesaba katmamaları']],
     ['İnsanın ürettiği eşyalara ad verdikçe dilin oluştuğunu savunan görüş hangisidir?', 'Kültürel senaryo', ['Biyolojik senaryo', 'İş kuramı', 'Ünlem kuramı']],
     ['Dilin insanın evrimine paralel doğup geliştiğini savunan görüş hangisidir?', 'Biyolojik senaryo', ['Kültürel senaryo', 'Yansıma kuramı', 'Monojenist görüş']],
     ['Tevrat’a göre varlıklara ad veren kimdir?', 'Hz. Âdem', ['Hz. Nuh', 'Hz. İbrahim', 'Hz. Musa']],
     ['Tevrat’taki “ischa” kelimesinden hangi ad meydana gelmiştir?', 'Ayşe', ['Havva', 'Meryem', 'Sara']],
-    ['Dillerin doğuşuyla ilgili kuramlar için hangisi doğrudur?', 'Hiçbiri tek başına doğru değildir, birleşimleri fikir verir', ['Yalnızca yansıma kuramı kabul görür', 'Hepsi kesin olarak kanıtlanmıştır', 'Hepsi dinî kitaplara dayanır']],
+    ['Dillerin doğuşuyla ilgili kuramlar için hangisi doğrudur?', 'Tek başına hiçbiri yetmez, birlikte fikir verirler', ['Yansıma kuramı bugün tek geçerli açıklama sayılır', 'Hepsi yazılı belgelerle kesin olarak kanıtlanmıştır', 'Hepsinin ortak dayanağı dinî kitaplardaki anlatılardır']],
     ['Yansıma ve iş kuramları ne zaman ortaya atılmıştır?', '19. yüzyılın sonlarında', ['15. yüzyılda', '20. yüzyılın sonunda', 'Orta Çağ’da']]
   ] },
 { no: 3, ad: 'Dil-kültür ilişkisi',
@@ -53,16 +53,16 @@ ORTAK_DERS({ id: 'td', ad: 'Türk Dili 1', kisa: 'TDİ101', ikon: '✍️', renk
     ['Dil ile kültür arasındaki ilişki için hangisi doğrudur?', 'Karşılıklıdır; dil de kültürü şekillendirir', ['Dil yalnızca kültürün aktarıcısıdır', 'Kültür dili hiç etkilemez', 'Aralarında bir ilişki yoktur']],
     ['Sutra, nirvana, bodhisatva gibi kelimeler hangi dönemin Türkçesinde görülür?', 'Uygurlar dönemi', ['Göktürkler dönemi', 'Karahanlılar dönemi', 'Osmanlı dönemi']],
     ['Köl Tigin yazıtının yazılış tarihi nedir?', '732', ['552', '840', '1069']],
-    ['Yazıtlardaki “Teŋri” kelimesinde hangi ses kaybolmuştur?', 'Nazal ŋ sesi', ['T sesi', 'R sesi', 'İ sesi']],
+    ['Yazıtlardaki “Teŋri” kelimesinde hangi ses kaybolmuştur?', 'ŋ (nazal n)', ['t', 'r', 'i']],
     ['Geçmişteki eserleri anlamakta zorlanmamızın temel sebebi nedir?', 'Söz varlığının değişmesi', ['Alfabenin değişmesi', 'Yazı malzemesinin farklı olması', 'Noktalama işaretlerinin olmaması']],
     ['Ercilasun’a göre Güneş-Dil teorisi neyi amaçlar?', 'Dilde tasfiyeciliği engellemeyi', ['Bütün yabancı kelimeleri atmayı', 'Yeni bir alfabe oluşturmayı', 'Lehçeleri birleştirmeyi']],
-    ['Atatürk’ün dildeki yabancı kelimelerle ilgili düşüncesi ne zaman değişmiştir?', '1935 yılı ortalarında', ['1928 yılında', '1923 yılında', '1938 yılında']],
+    ['Atatürk’ün dildeki yabancı kelimelerle ilgili düşüncesi ne zaman değişmiştir?', '1935 ortalarında', ['1928 başlarında', '1923 sonlarında', '1938 başlarında']],
     ['Türkçe hangi bakımdan dünya dilleri arasında öne çıkar?', 'En çok akrabalık adına sahip dil olmasıyla', ['En çok yansıma kelimesine sahip olmasıyla', 'En eski yazılı dil olmasıyla', 'En az ek kullanan dil olmasıyla']],
     ['Türkçedeki “hala” ve “teyze” İngilizcede hangi tek kelimeyle karşılanır?', 'Aunt', ['Uncle', 'Cousin', 'Sister-in-law']],
     ['“yaz-” fiilinin kök anlamı nedir?', 'Bir yerden bir yere genişleyerek hareket etmek', ['Bir yüzeyi kazıyarak ya da yırtarak iz bırakmak', 'Bir şeyin üstüne işaret ya da çizgi koymak', 'Sözü sesli olarak başkasına iletmek']],
     ['“Kelimeler çevrilebilir ancak … çevrilemez.” cümlesindeki boşluğa ne gelir?', 'Kültür', ['Ses', 'Ek', 'Alfabe']],
     ['1830’lardan önce hiçbir dilde “bilgisayar” karşılığının olmaması hangi ilişkiye örnektir?', 'Dil-teknoloji', ['Dil-din', 'Dil-siyaset', 'Dil-zaman']],
-    ['Eski Türkçede askerî terimlerin kalabalık olmasının sebebi nedir?', 'Türklerin savaşçı bir toplum olması', ['Yazının erken bulunması', 'Ilıman iklim', 'Dinî inanışlar']]
+    ['Eski Türkçede askerî terimlerin kalabalık olmasının sebebi nedir?', 'Türklerin savaşçı bir toplum olması', ['Yazının çok erken bulunmuş olması', 'Yaşanan bölgenin ılıman iklimi', 'Çin kaynaklarından yapılan çeviriler']]
   ] },
 { no: 4, ad: 'Türkçenin dünya dilleri arasındaki yeri',
   ozet: [
@@ -96,7 +96,7 @@ ORTAK_DERS({ id: 'td', ad: 'Türk Dili 1', kisa: 'TDİ101', ikon: '✍️', renk
     ['Karahanlı eserleri', '<p><b>Kutadgu Bilig:</b> Türk-İslam edebiyatının ilk büyük eseri; “mutluluk veren bilgi”; manzum siyasetname; <b>Yusuf Has Hâcib</b>. Dört alegorik karakter: <b>Kün Togdı</b> (adalet), <b>Ay Toldı</b> (kut, baht), <b>Ögdülmiş</b> (akıl), <b>Odgurmış</b> (akıbet). Türkçenin 11. yy’da bilim dili olduğunu gösterir.</p><p><b>Dîvânü Lûgati’t-Türk:</b> Türkçenin ilk sözlüğü; <b>Kâşgarlı Mahmud</b>; Abbasî halifesine sunuldu; <b>Araplara Türkçe öğretmek</b> için; şiir, gramer ve Türk dünyası haritası içerir.</p><p><b>Atebetü’l-Hakayık:</b> <b>Edib Ahmed Yüknekî</b>; 12. yy; manzum öğüt kitabı; Muhammed Dâd İspehsâlâr Bey’e sunuldu.</p>']
   ],
   sorular: [
-    ['Türk dilinin “karanlık dönemi” hangisidir?', 'Yazılı kaynaklarla takip edilemeyen dönem', ['Karahanlı dönemi', 'Osmanlı Türkçesi dönemi', 'Uygur dönemi']],
+    ['Türk dilinin “karanlık dönemi” hangisidir?', 'Yazılı kaynaklardan önceki dönem', ['Karahanlı Türkçesi dönemi', 'Osmanlı Türkçesi dönemi', 'Uygur Türkçesi dönemi']],
     ['Türk, Moğol, Mançu-Tunguz, Kore ve Japon dillerinin ortak olduğu varsayılan dönem hangisidir?', 'Altay dönemi', ['En Eski Türkçe dönemi', 'İlk Türkçe dönemi', 'Eski Türkçe dönemi']],
     ['Sümerce ile Türkçe arasında 168 ortak kelime tespit eden kimdir?', 'Osman Nedim Tuna', ['Ahmet Bican Ercilasun', 'Talat Tekin', 'Muharrem Ergin']],
     ['Hun, Avar, Bulgar, Sabir, Hazar topluluklarının ortaya çıktığı dönem hangisidir?', 'İlk Türkçe (Ana Bulgarca ve Ana Türkçe) dönemi', ['Altay (Ana Altayca) dönemi', 'Eski Türkçe (Köktürk ve Uygur) dönemi', 'Orta Türkçe (Karahanlı ve Harezm) dönemi']],
@@ -112,7 +112,7 @@ ORTAK_DERS({ id: 'td', ad: 'Türk Dili 1', kisa: 'TDİ101', ikon: '✍️', renk
     ['Kutadgu Bilig’de “Ögdülmiş” neyi temsil eder?', 'Akıl, idrak', ['Adalet', 'Kut, baht', 'Akıbet']],
     ['Dîvânü Lûgati’t-Türk hangi amaçla yazılmıştır?', 'Araplara Türkçe öğretmek', ['Hükümdara öğüt vermek', 'Türk tarihini anlatmak', 'Dinî bilgi vermek']],
     ['Atebetü’l-Hakayık’ın yazarı kimdir?', 'Edib Ahmed Yüknekî', ['Yusuf Has Hâcib', 'Kâşgarlı Mahmud', 'Ahmed Yesevî']],
-    ['Köktürk yazıtları hangi devlet dönemine aittir?', 'II. Köktürk (Kutluk) Kağanlığı', ['I. Köktürk Kağanlığı', 'Uygur Kağanlığı', 'Karahanlı Devleti']]
+    ['Köktürk yazıtları hangi devlet dönemine aittir?', 'II. Köktürk Kağanlığı', ['I. Köktürk Kağanlığı', 'Uygur Kağanlığı', 'Karahanlı Devleti']]
   ] },
 { no: 6, ad: 'Türk dilinin tarihî gelişimi II',
   ozet: [
@@ -125,14 +125,14 @@ ORTAK_DERS({ id: 'td', ad: 'Türk Dili 1', kisa: 'TDİ101', ikon: '✍️', renk
     ['Orta Türkçe döneminin başlangıcı kabul edilen hadise hangisidir?', 'Moğol istilası', ['İstanbul’un fethi', 'Malazgirt Savaşı', 'Uygurların yerleşik hayata geçmesi']],
     ['Anadolu’daki Oğuzlar yaklaşık hangi yıllar arasında Arapça ve Farsçayı kullanmıştır?', '1040-1200', ['1200-1400', '900-1040', '1300-1453']],
     ['Anadolu’da kurulan yeni yazı dili hangi ağza dayanır?', 'Oğuz ağzı', ['Kıpçak ağzı', 'Karluk ağzı', 'Uygur ağzı']],
-    ['Eski Anadolu Türkçesi hangi iki yazı dilinin kaynağıdır?', 'Osmanlı Türkçesi ve Azerbaycan Türkçesi', ['Çağatayca ve Özbekçe', 'Kıpçakça ve Tatarca', 'Türkmence ve Gagavuzca']],
+    ['Eski Anadolu Türkçesi hangi iki yazı dilinin kaynağıdır?', 'Osmanlı Türkçesi ve Azerbaycan Türkçesi', ['Çağatay Türkçesi ve Özbek Türkçesi', 'Kıpçak Türkçesi ve Tatar Türkçesi', 'Harezm Türkçesi ve Karahanlı Türkçesi']],
     ['Hangisi Batı Türkçesinin günümüzdeki temsilcilerinden değildir?', 'Özbek Türkçesi', ['Türkmen Türkçesi', 'Gagavuz Türkçesi', 'Azerbaycan Türkçesi']],
     ['Kuzey-Doğu Türkçesinin Doğu kolu hangisidir?', 'Harezm Türkçesi', ['Kıpçak Türkçesi', 'Oğuz Türkçesi', 'Çağatayca']],
     ['Osmanlı Türkçesinin başlangıcı sayılan olay hangisidir?', 'İstanbul’un fethi', ['Moğol istilası', 'Söğüt’te beyliğin kurulması', 'Tanzimat Fermanı']],
     ['Özbekçenin kaynağı olan tarihî lehçe hangisidir?', 'Çağatayca', ['Harezm Türkçesi', 'Kıpçakça', 'Osmanlı Türkçesi']],
     ['“Yeni Lisân” makalesinin yazarı ve yayımlandığı dergi hangisidir?', 'Ömer Seyfettin, Genç Kalemler', ['Ziya Gökalp, Genç Kalemler', 'İsmail Gaspıralı, Tercüman', 'Ali Canip, Servet-i Fünun']],
     ['Modern Türkçenin başlangıcı kabul edilen tarih hangisidir?', '8 Nisan 1911', ['22 Nisan 1883', '1 Kasım 1928', '12 Temmuz 1932']],
-    ['Yeni Lisân hareketi neyin terk edilmesini savunur?', 'Türkçeye uymayan Arapça-Farsça kuralların', ['Bütün yabancı kelimelerin', 'Arap alfabesinin', 'Halk ağızlarının']],
+    ['Yeni Lisân hareketi neyin terk edilmesini savunur?', 'Arapça ve Farsça dil kurallarının', ['Bütün yabancı kökenli kelimelerin', 'Arap harfli Osmanlı alfabesinin', 'İstanbul ağzına dayanan yazı dilinin']],
     ['“Türkçeleşmiş Türkçedir.” sözü kime aittir?', 'Ziya Gökalp', ['Ömer Seyfettin', 'İsmail Gaspıralı', 'Atatürk']],
     ['“Dilde, fikirde, işte birlik” sloganıyla Tercüman gazetesini çıkaran kimdir?', 'İsmail Gaspıralı', ['Ziya Gökalp', 'Ömer Seyfettin', 'Yusuf Akçura']],
     ['Dede Korkut Hikâyeleri hangi dönemin önemli metnidir?', 'Eski Anadolu Türkçesi', ['Karahanlı Türkçesi', 'Çağatayca', 'Harezm Türkçesi']],
@@ -181,8 +181,8 @@ ORTAK_DERS({ id: 'td', ad: 'Türk Dili 1', kisa: 'TDİ101', ikon: '✍️', renk
     ['“Okumuşum” fiilinde hangi zaman eki vardır?', 'Öğrenilen geçmiş zaman (-mIş)', ['Görülen geçmiş zaman (-DI)', 'Geniş zaman (-r)', 'Şimdiki zaman (-yor)']],
     ['“Okumalıyım” fiilindeki kip hangisidir?', 'Gereklilik (-mAlI)', ['İstek (-A)', 'Şart (-sA)', 'Emir']],
     ['“Okusam” fiilindeki kip hangisidir?', 'Şart (-sA)', ['İstek (-A)', 'Gereklilik (-mAlI)', 'Gelecek zaman (-AcAk)']],
-    ['Emir kipinde 2. teklik şahıs eki nasıldır?', 'Eksizdir (oku!)', ['-sın', '-ayım', '-ınız']],
-    ['Türkçenin soru eki için hangisi doğrudur?', 'Müstakildir; mı, mi, mu, mü biçimlerinde kullanılır', ['Fiile bitişik yazılır', 'Yalnızca -mı biçimi vardır', 'Türkçede soru eki yoktur']]
+    ['Emir kipinde 2. teklik şahıs eki nasıldır?', 'Eksiz (oku!)', ['-sın (okusun!)', '-ayım (okuyayım)', '-ınız (okuyunuz!)']],
+    ['Türkçenin soru eki için hangisi doğrudur?', 'Ayrı yazılır ve ünlü uyumuna uyar', ['Kendinden önceki fiile bitişik yazılır', 'Her kelimeden sonra “mı” biçimindedir', 'Ünlü uyumuna uymaz, tek biçimlidir']]
   ] },
 { no: 9, ad: 'Ses bilgisi: fonolojik özellikler',
   ozet: [
@@ -196,7 +196,7 @@ ORTAK_DERS({ id: 'td', ad: 'Türk Dili 1', kisa: 'TDİ101', ikon: '✍️', renk
     ['İki ünlünün yan yana gelip birbirini takiben sesletilmesine ne ad verilir?', 'Diftong', ['Ünlü uyumu', 'Ünsüz benzeşmesi', 'Hece düşmesi']],
     ['Kalınlık-incelik bakımından uyum hangi kuraldır?', 'Büyük ünlü uyumu', ['Küçük ünlü uyumu', 'Ünsüz uyumu', 'Ses düşmesi']],
     ['Hangisi büyük ünlü uyumuna uymayan eklerden değildir?', '-DI', ['-yor', '-ki', '-ken']],
-    ['Şimdiki zaman eki -yor eskiden neydi?', 'yorı- biçiminde bir fiil', ['Bir zarf-fiil eki', 'Bir isim', 'Bir soru eki']],
+    ['Şimdiki zaman eki -yor eskiden neydi?', 'Bir fiil (yorı-)', ['Bir zarf-fiil eki', 'Bir isim (yor)', 'Bir soru eki']],
     ['Küçük ünlü uyumuna göre yuvarlak ünlüden sonra hangi ünlüler gelebilir?', 'Düz-geniş ya da dar-yuvarlak', ['Yalnızca düz ünlüler', 'Yalnızca geniş-yuvarlak', 'Her ünlü']],
     ['Küçük ünlü uyumu hangi dönemde yoktur?', 'Eski Anadolu Türkçesi', ['Türkiye Türkçesi', 'Osmanlıcanın son dönemi', 'Günümüz yazı dili']],
     ['Ses tellerini titreştirmeden çıkan seslere ne denir?', 'Ötümsüz', ['Ötümlü', 'Sürekli', 'Yuvarlak']],
@@ -220,15 +220,15 @@ ORTAK_DERS({ id: 'td', ad: 'Türk Dili 1', kisa: 'TDİ101', ikon: '✍️', renk
     ['“ög+süz > öksüz” hangi ses olayıdır?', 'Benzetme', ['Göçüşme', 'Erime', 'Daralma']],
     ['“toprak × torpak, köprü × körpü” hangi ses olayıdır?', 'Göçüşme', ['Benzetme', 'Toplaşma', 'Geçişme']],
     ['“ben+ge > bana” hangi ses olayıdır?', 'Ünsüz kaynaşması', ['Erime', 'Geçişme', 'Hece tekleşmesi']],
-    ['“sahlep > salep, yağmur > yamur” hangi ses olayıdır?', 'Erime', ['Ses düşmesi', 'Tekleşme', 'Daralma']],
+    ['“sahlep > salep, yağmur > yamur” hangi ses olayıdır?', 'Erime', ['Geçişme', 'Tekleşme', 'Daralma']],
     ['Yabancı kökenli kelimelerde görülen “maniak > manyak” hangi ses olayıdır?', 'Toplaşma', ['Geçişme', 'Erime', 'Göçüşme']],
     ['“kahve altı > kahvaltı, ne asıl > nasıl” hangi ses olayıdır?', 'Geçişme', ['Hece tekleşmesi', 'Ünsüz kaynaşması', 'Ses düşmesi']],
     ['“pazar ertesi > pazartesi” hangi ses olayıdır?', 'Hece tekleşmesi', ['Geçişme', 'Ses düşmesi', 'Daralma']],
     ['“gel-me-yor > gelmiyor” hangi ses olayıdır?', 'Daralma', ['Erime', 'Ses düşmesi', 'Benzetme']],
     ['“station > istasyon, fikr > fikir” hangi ses olayıdır?', 'Ses türemesi', ['Ses düşmesi', 'Toplaşma', 'Nöbetleşe kullanım']],
     ['“alkolik → işkolik, çaykolik” hangi ses olayıdır?', 'Örnekseme', ['Geçişme', 'Benzetme', 'Ses türemesi']],
-    ['Geçişme olabilmesi için ne gerekir?', 'İlk sözcüğün ünlüyle bitmesi, ikincinin ünlüyle başlaması', ['İki sözcüğün de ünsüzle bitmesi', 'Sözcüklerin yabancı kökenli olması', 'Aynı hecenin tekrar etmesi']],
-    ['Yaman’a göre Türkçenin söz varlığı neleri kapsar?', 'Kökenine bakılmaksızın Türkçe konuşanların anladığı bütün söz ve yapıları', ['Yalnızca Türkçe kökenli kelimeleri', 'Yalnızca yazı dilindeki kelimeleri', 'Yalnızca sözlükteki kelimeleri']],
+    ['Geçişme olabilmesi için ne gerekir?', 'İlk söz ünlüyle bitmeli, ikinci söz ünlüyle başlamalı', ['İlk söz ünsüzle bitmeli, ikinci söz ünsüzle başlamalı', 'İki söz de yabancı kökenli ve tek heceli olmalı', 'İki sözde aynı hece art arda tekrar etmeli']],
+    ['Yaman’a göre Türkçenin söz varlığı neleri kapsar?', 'Kökeni ne olursa olsun Türkçe konuşanın anladığı bütün sözler', ['Kökeni Türkçe olan ve bugün de kullanılan bütün kelimeler', 'Yazı diline girmiş ve sözlüklerde yer alan bütün kelimeler', 'Türk lehçelerinin hepsinde ortak olarak yaşayan kelimeler']],
     ['Türkçenin söz varlığı bakımından zengin olmasının temel sebebi nedir?', 'Sınırsız türetme yeteneği', ['Çok sayıda alıntı kelime', 'Alfabe değişiklikleri', 'Çok sayıda lehçe']]
   ] },
 { no: 11, ad: 'Türkçenin söz varlığı II',
@@ -240,8 +240,8 @@ ORTAK_DERS({ id: 'td', ad: 'Türk Dili 1', kisa: 'TDİ101', ikon: '✍️', renk
   sorular: [
     ['Söz varlığına etkisi daha kalıcı olan ve meselenin bel kemiğini oluşturan iki olgu hangisidir?', 'Kültür ve zaman', ['Din ve siyaset', 'Teknoloji ve siyaset', 'Din ve teknoloji']],
     ['“ağır” kelimesi Orhun yazıtlarında hangi anlamdadır?', 'Değerli', ['Hafif karşıtı', 'Yavaş', 'Yoğun']],
-    ['Dîvânü Lügati’t-Türk’te “agırlık” hangi anlamdadır?', 'İkram, ağırlama', ['Tartı', 'Yük', 'Hastalık']],
-    ['“ağır” kelimesi hangi kökten türemiştir?', 'ag- (yükselmek, değişmek) + -ır', ['ağ (tuzak) + -ır', 'ak (beyaz) + -ır', 'agu (zehir) + -r']],
+    ['Dîvânü Lügati’t-Türk’te “agırlık” hangi anlamdadır?', 'Ağırlama, ikram', ['Tartı, ölçü', 'Yük, külfet', 'Hastalık, sızı']],
+    ['“ağır” kelimesi hangi kökten türemiştir?', 'ag- (yükselmek) + -ır', ['ağ (tuzak) + -ır', 'ak (beyaz) + -ır', 'agu (zehir) + -r']],
     ['Akar’a göre Eski Türklerde hukuki bir sembol olan nesne hangisidir?', 'Ok', ['Yay', 'Kılıç', 'Mühür']],
     ['“oku-” fiilinin Eski Türkçedeki temel anlamı nedir?', 'Davet etmek', ['Yazıyı seslendirmek', 'Öğrenim görmek', 'Dua etmek']],
     ['Oğuz Kağan destanına göre kağan birini davet ederken ne gönderir?', 'Ok', ['Mektup', 'Kılıç', 'At']],
@@ -249,7 +249,7 @@ ORTAK_DERS({ id: 'td', ad: 'Türk Dili 1', kisa: 'TDİ101', ikon: '✍️', renk
     ['“Canavar” kelimesinin geçirdiği değişim hangisidir?', 'Anlam kötüleşmesi', ['Anlam iyileşmesi', 'Ses türemesi', 'Anlam genişlemesi']],
     ['“Canavar” kelimesi hangi dilden alınmıştır ve önceki anlamı nedir?', 'Farsçadan; canlı, hayvan', ['Arapçadan; vahşi', 'Moğolcadan; kurt', 'Farsçadan; korkunç']],
     ['“yabız > yavuz” değişiminde hangi ses değişimi de yaşanmıştır?', 'b > v', ['d > y', 'g > ğ', 'k > h']],
-    ['Kelimelerde zamanla görülen değişim hangi alanlarda olabilir?', 'Morfolojik, fonolojik ya da anlamla ilgili', ['Yalnızca anlamla ilgili', 'Yalnızca yazımla ilgili', 'Yalnızca seslerle ilgili']]
+    ['Kelimelerde zamanla görülen değişim hangi alanlarda olabilir?', 'Seste, biçimde ya da anlamda', ['Yalnızca anlamda', 'Yalnızca yazımda', 'Yalnızca seslerde']]
   ] },
 { no: 12, ad: 'Yazım kuralları',
   ozet: [
@@ -269,14 +269,14 @@ ORTAK_DERS({ id: 'td', ad: 'Türk Dili 1', kisa: 'TDİ101', ikon: '✍️', renk
     ['Hangisinin yazımı doğrudur?', 'Samsun ili', ['Samsun İli', 'samsun ili', 'Samsun-ili']],
     ['Hangisinin yazımı doğrudur?', 'Gül Sokağı', ['Gül sokağı', 'gül sokağı', 'Gül-Sokağı']],
     ['Hangisinin yazımı yanlıştır?', 'Ege denizi', ['Ağrı Dağı', 'Çanakkale Boğazı', 'Tuna Nehri']],
-    ['“Hicaz (Türk müziğinde bir makam)” neden küçük harfle yazılır?', 'Özel ad kendi anlamı dışında yeni bir anlam kazandığı için', ['Makam adları özel ad olmadığı için', 'Arapça kökenli olduğu için', 'Cümle içinde geçtiği için']],
+    ['“hicaz” (Türk müziğinde bir makam) neden küçük harfle yazılır?', 'Özel ad yeni bir anlam kazandığı için', ['Arapça kökenli bir kelime olduğu için', 'Cümlenin içinde geçtiği için', 'Yer adları küçük harfle yazıldığı için']],
     ['Hangisinin yazımı doğrudur?', 'Van kedisi', ['Van Kedisi', 'van kedisi', 'Van-kedisi']],
     ['Para birimleri nasıl yazılır?', 'Küçük harfle (lira, dolar)', ['Büyük harfle (Lira, Dolar)', 'Kesme işaretiyle', 'Tırnak içinde']],
-    ['“Doğu” kelimesi hangi cümlede büyük harfle yazılmalıdır?', 'Doğu mistisizmi üzerine bir kitap okudu.', ['Samsun’un doğusunda yağış var.', 'Güneş doğudan doğar.', 'Evin doğu cephesi güneş alır.']],
+    ['Hangi cümlede “doğu” kelimesi büyük harfle (Doğu) yazılmalıydı?', 'Geçen yıl doğu mistisizmi üzerine bir kitap okudu.', ['Bugün Samsun’un doğusunda yağış var.', 'Güneş her sabah doğudan doğar.', 'Evin doğu cephesi sabahları güneş alır.']],
     ['Hangisinin yazımı doğrudur?', 'Varlık dergisi', ['Varlık Dergisi', 'varlık dergisi', 'Varlık-dergisi']],
     ['Hangisinde akrabalık sözü doğru yazılmıştır?', 'Hasan abim bisikletimi tamir etti.', ['Hasan Abim bisikletimi tamir etti.', 'hasan abim bisikletimi tamir etti.', 'Hasan-abim bisikletimi tamir etti.']],
     ['“Yarın Vali okulumuza gelecek.” cümlesinde “Vali” neden büyük harfle başlar?', 'Makam sözü özel ad yerine kullanıldığı için', ['Cümle başında olduğu için', 'Saygı sözünden sonra geldiği için', 'Unvanlar hep büyük yazıldığı için']],
-    ['Hangisi yanlıştır?', 'Eski Yunan Tanrıları', ['Eski Yunan tanrıları', 'Tanrı’ya dua etti.', 'Müzik dünyasının ilahı']]
+    ['Hangisinin yazımı yanlıştır?', 'Eski Yunan Tanrıları', ['Eski Yunan tanrıları', 'Tanrı’ya dua etti.', 'Müzik dünyasının ilahı']]
   ] },
 { no: 13, ad: 'Yazım kuralları II',
   ozet: [
@@ -287,23 +287,23 @@ ORTAK_DERS({ id: 'td', ad: 'Türk Dili 1', kisa: 'TDİ101', ikon: '✍️', renk
     ['Birleşik kelimeler: bitişik', '<p>Anlam değişikliğiyle yeni bir şey ifade edenler: narçiçeği (renk), suçiçeği (hastalık), keçiboynuzu, kedigözü, vezirparmağı.</p><p>Kalıplaşmışlar: başkent, başbakan, onbaşı, hanımefendi, birtakım, birkaç, herhangi, hiçbir.</p><p>Ses olayı olanlar: nasıl, niçin, kaynata, pazartesi, <b>affetmek, hissetmek, reddetmek, kaybolmak</b>.</p><p>Tasvirî fiiller (-a/-e/-ı… + bilmek, vermek, kalmak, durmak, gelmek, yazmak): sevebilmek, gelivermek, bakakalmak, çıkagelmek, düşeyazmak.</p><p>-dı/-di kalıplaşmış: imambayıldı, mirasyedi. Somut yer bildirmeyen alt/üst/üzeri: bilinçaltı, gözaltı, akşamüstü. Ara yönler: güneydoğu. ev, hane, name, zade, -zede: yayınevi, dershane, beyanname, depremzede.</p>']
   ],
   sorular: [
-    ['Ek-fiil ünsüzle biten kelimeye bitişik yazıldığında ne olur?', 'i ünlüsü düşer, büyük ünlü uyumuna uyar', ['Araya y girer', 'Büyük ünlü uyumu bozulur', 'Kesme işaretiyle ayrılır']],
+    ['Ek-fiil ünsüzle biten kelimeye bitişik yazıldığında ne olur?', 'i ünlüsü düşer, ek ünlü uyumuna uyar', ['Araya y girer, ek olduğu gibi kalır', 'i ünlüsü kalır, ünlü uyumu bozulur', 'Ek kesme işaretiyle kelimeden ayrılır']],
     ['“iken” bitişik yazıldığında hangi kural ihlal edilir?', 'Büyük ünlü uyumu', ['Küçük ünlü uyumu', 'Ünsüz benzeşmesi', 'Hiçbir kural']],
     ['Hangisinin yazımı doğrudur?', 'TDK’den', ['TDK’dan', 'TDK’ten', 'TDK’tan']],
     ['Hangisinin yazımı doğrudur?', 'kg’dan', ['kg’den', 'kg’ten', 'kg’tan']],
-    ['Kelime gibi okunan BOTAŞ’a getirilen ek nasıl belirlenir?', 'Kelimenin okunuşuna göre (BOTAŞ’ın)', ['Son harfin okunuşuna göre', 'Açık hâline göre', 'Ek getirilmez']],
-    ['Hangisi yanlıştır?', 'No.’lu', ['No.lu', 'Prof. Dr.', 'Cad.']],
+    ['Kelime gibi okunan BOTAŞ’a getirilen ek nasıl belirlenir?', 'Kelimenin okunuşuna göre', ['Son harfin okunuşuna göre', 'Açık hâline göre', 'Ek getirilmez']],
+    ['Hangisinin yazımı yanlıştır?', 'No.’lu', ['No.lu', 'Prof. Dr.', 'Cad.']],
     ['Üleştirme sayıları nasıl yazılır?', 'Yalnızca yazıyla (ikişer, onar)', ['Yalnızca rakamla', 'Rakam ve kesmeyle (2’şer)', 'Rakam ve noktayla']],
     ['Hangisinin yazımı doğrudur?', 'üç yüz altmış beş', ['üçyüzaltmışbeş', 'üçyüz altmışbeş', 'üç yüzaltmış beş']],
     ['Hangisi sıra sayısının yanlış yazımıdır?', '2.’nci', ['2.', 'ikinci', '2’nci']],
     ['Dilimize eskiden yerleşmiş Batı kökenli adlar nasıl yazılır?', 'Türkçe söylenişe göre (Viyana, Atina)', ['Özgün biçimiyle (Vienna, Athens)', 'Tırnak içinde', 'Her zaman harf aktarımıyla']],
     ['Hangisi ayrı yazılmalıdır?', 'hamam böceği', ['hanımefendi', 'başkent', 'pazartesi']],
     ['Hangisi bitişik yazılır?', 'affetmek', ['dans etmek', 'kabul etmek', 'yakın olmak']],
-    ['“Tükenmez kalem, çalar saat” neden ayrı yazılır?', 'Sıfat-fiil ekli sıfat tamlaması oldukları için', ['Anlamları değiştiği için', 'Ses olayı olduğu için', 'Yer adı oldukları için']],
+    ['“Tükenmez kalem, çalar saat” neden ayrı yazılır?', 'Sıfat-fiilli sıfat tamlaması oldukları için', ['Birleşirken yeni bir anlam kazandıkları için', 'Birleşirken ses olayına uğradıkları için', 'İki kelimesi de yabancı kökenli olduğu için']],
     ['Hangisi yanlış yazılmıştır?', 'gök delen', ['cankurtaran', 'dalgakıran', 'külyutmaz']],
     ['Hangisi bitişik yazılan tasvirî fiildir?', 'bakakalmak', ['ilan edilmek', 'gününü gün eylemek', 'yakın olmak']],
     ['“Nar çiçeği” ne zaman bitişik yazılır?', 'Bir renk tonunu anlattığında', ['Nar ağacının çiçeği olduğunda', 'Hiçbir zaman', 'Her zaman']],
-    ['Hangisi yanlıştır?', 'deprem zede', ['yayınevi', 'beyanname', 'dayızade']],
+    ['Hangisinin yazımı yanlıştır?', 'deprem zede', ['yayınevi', 'beyanname', 'dayızade']],
     ['Hangisi ayrı yazılır?', 'buz mavisi', ['bilinçaltı', 'güneydoğu', 'akşamüstü']]
   ] },
 { no: 14, ad: 'Noktalama işaretleri',
@@ -315,8 +315,8 @@ ORTAK_DERS({ id: 'td', ad: 'Türk Dili 1', kisa: 'TDİ101', ikon: '✍️', renk
   ],
   sorular: [
     ['Hangi cümlede virgül kullanımı yanlıştır?', 'Seni seviyorsa, geri dönecektir.', ['Hamdım, yandım, piştim.', 'Bugün geleceğim, dedi.', 'Bu gece, kuşu üşümüştü.']],
-    ['“ve, veya, hem…hem” bağlaçlarıyla ilgili hangisi doğrudur?', 'Önlerinde ve arkalarında virgül kullanılmaz', ['Önlerine virgül konur', 'Arkalarına noktalı virgül konur', 'Her zaman iki nokta gelir']],
-    ['“At ölür, meydan kalır; yiğit ölür, şan kalır.” cümlesinde noktalı virgül neden kullanılmıştır?', 'İçinde virgül olan sıralı cümleleri ayırmak için', ['Açıklamadan önce', 'Alıntıyı belirtmek için', 'Hitaptan sonra']],
+    ['“ve, veya, hem…hem” bağlaçlarıyla ilgili hangisi doğrudur?', 'Önlerine de arkalarına da virgül konmaz', ['Yalnızca önlerine virgül konur', 'Yalnızca arkalarına virgül konur', 'Önlerine noktalı virgül konur']],
+    ['“At ölür, meydan kalır; yiğit ölür, şan kalır.” cümlesinde noktalı virgül neden kullanılmıştır?', 'İçinde virgül olan sıralı cümleleri ayırmak için', ['Cümledeki bir açıklamayı göstermek için', 'Alıntı yapılan sözü ayırt etmek için', 'Hitap sözünü cümleden ayırmak için']],
     ['Karşılıklı konuşmalarda konuşan kişiyi belirten sözden sonra hangi işaret konur?', 'İki nokta', ['Virgül', 'Noktalı virgül', 'Kısa çizgi']],
     ['Ünlem ya da soru işaretinden sonra üç nokta yerine ne kullanılır?', 'İki nokta (!..)', ['Üç nokta (!...)', 'Tek nokta', 'Virgül']],
     ['“Hava karardı mı ahırı kontrol etme vakti geldi demektir” cümlesinin sonuna ne konur?', 'Nokta', ['Soru işareti', 'Ünlem', 'Üç nokta']],
