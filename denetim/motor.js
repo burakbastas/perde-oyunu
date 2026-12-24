@@ -188,6 +188,11 @@ sina('ezgi çizgisi okları ve hatalı iki ses şıkları', (o) => {
     dogru(x.I.ust[0] === I.ust[0] && x.I.alt[0] === I.alt[0], 'ilk sütun verilidir'); dogru(x.I.ust.every((u, j) => u - x.I.alt[j] >= 2), 'sesler çakışıyor');
   }
 });
+sina('karma üretici: istenen sayıda soru, her üreticinin payı ve bütün biçimleri', (o) => {
+  const L = o.calistir('var U = (ad, b) => n => Array.from({ length: n }, (_, i) => ad + b[i % b.length]), K = ykKarma([U("a", ["1", "2", "3", "4", "5"]), U("b", ["1"]), U("c", ["1", "2"])]); Array.from({ length: 40 }, () => K(10))');
+  L.forEach(x => esit(['a', 'b', 'c'].map(h => x.filter(y => y[0] === h).length), [4, 3, 3])); esit(new Set(L.flat()).size, 8);
+  esit(o.calistir('[1, 2, 7].map(n => K(n).length)'), [1, 2, 7]);
+});
 sina('göçürme hesabının her adımı doğru toplanır ve doğru işarete varır', (o) => {
   const H = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'], AD = { 4: 'bakiye', 5: 'küçük mücenneb', 8: 'büyük mücenneb', 9: 'tanini', 12: 'artık ikili', 13: 'artık ikili' }, HF = { 4: 'B', 5: 'S', 8: 'K', 9: 'T', 12: 'A', 13: 'A' };
   const EK = { k: 1, bk: 4, km: 5, bm: 8 }, is = a => a ? (a[0] === '+' ? 1 : -1) * EK[a.slice(1)] : 0;

@@ -44,7 +44,11 @@ function ykUretici(f) {
 function ykKarma(ureticiler) {
   return function (n) {
     const L = [];
-    for (let i = 0; i < n; i++) L.push(ureticiler[i % ureticiler.length](1)[0]);
+    // Üreticiler soru biçimlerini sırayla dolaşır; tek tek istenirse hep ilk biçim gelir. Bu yüzden payı toptan istenip içinden seçilir.
+    ureticiler.forEach(function (u, k) {
+      const pay = Math.ceil((n - k) / ureticiler.length);
+      if (pay > 0) L.push.apply(L, karistir(u(Math.max(pay, 8))).slice(0, pay));
+    });
     return karistir(L);
   };
 }
@@ -492,7 +496,7 @@ function ykKopru(birimler, hedefId, mod, ad) {
       ykSeviye('mk6-2', 'Seyir türü ve kimlik', ykKarma([function () { return [mkSeyirTuruSorusu(Y7)]; }, function () { return [mkKimlikYeniSorusu(Y7)]; }]), { soruSay: 8 }),
       ykSeviye('mk6-3', 'Seyri sırala', ykUretici(function () { return mkSeyirSiralaSorusu(Y7); }), { soruSay: 5 }),
       { id: 'mk6-yer', tip: 'yer', ad: 'Diziyi porteye yaz', soruSay: 5, uret: makamUretici({ havuz: MK_YENI7, tipler: ['diziYaz'] }) },
-      { id: 'mk6-boss', tip: 'boss', ad: 'Yeni makamlar finali', soruSay: 10, uret: ykKarma([makamUretici({ havuz: MK_YENI7, tipler: ['kararPorte', 'gucluDokun', 'parcaAd', 'diziYaz', 'makamDiziSec', 'guclu'] }), function () { return [mkKimlikYeniSorusu(Y7)]; }, function () { return [mkSeyirSiralaSorusu(Y7)]; }]) }
+      { id: 'mk6-boss', tip: 'boss', ad: 'Yeni makamlar finali', soruSay: 12, uret: ykKarma([makamUretici({ havuz: MK_YENI7, tipler: ['kararPorte', 'gucluDokun', 'parcaAd', 'diziYaz', 'makamDiziSec', 'guclu'] }), function () { return [mkKimlikYeniSorusu(Y7)]; }, function () { return [mkSeyirSiralaSorusu(Y7)]; }, makamUretici({ havuz: MK_TUM12, tipler: ['guclu', 'donanimMakam', 'parcaAd'] })]) }
     ]
   };
   mk6.ders = mkYeniDersi;
