@@ -502,7 +502,7 @@ function ykKopru(birimler, hedefId, mod, ad) {
       ykSeviye('mk6-2', 'Seyir türü ve kimlik', ykKarma([function () { return [mkSeyirTuruSorusu(Y7)]; }, function () { return [mkKimlikYeniSorusu(Y7)]; }]), { soruSay: 8 }),
       ykSeviye('mk6-3', 'Seyri sırala', ykUretici(function () { return mkSeyirSiralaSorusu(Y7); }), { soruSay: 5 }),
       { id: 'mk6-yer', tip: 'yer', ad: 'Diziyi porteye yaz', soruSay: 5, uret: makamUretici({ havuz: MK_YENI7, tipler: ['diziYaz'] }) },
-      { id: 'mk6-boss', tip: 'boss', ad: 'Yeni makamlar finali', soruSay: 12, uret: ykKarma([makamUretici({ havuz: MK_YENI7, tipler: ['kararPorte', 'gucluDokun', 'parcaAd', 'diziYaz', 'makamDiziSec', 'guclu'] }), function () { return [mkKimlikYeniSorusu(Y7)]; }, function () { return [mkSeyirSiralaSorusu(Y7)]; }, makamUretici({ havuz: MK_TUM12, tipler: ['guclu', 'donanimMakam', 'parcaAd'] })]) }
+      { id: 'mk6-boss', tip: 'boss', ad: 'Yeni makamlar finali', soruSay: 10, uret: ykKarma([makamUretici({ havuz: MK_YENI7, tipler: ['kararPorte', 'gucluDokun', 'parcaAd', 'diziYaz', 'makamDiziSec', 'guclu'] }), function () { return [mkKimlikYeniSorusu(Y7)]; }, function () { return [mkSeyirSiralaSorusu(Y7)]; }, makamUretici({ havuz: MK_TUM12, tipler: ['guclu', 'donanimMakam', 'parcaAd'] })]) }
     ]
   };
   mk6.ders = mkYeniDersi;
