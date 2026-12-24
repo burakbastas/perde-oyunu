@@ -189,7 +189,7 @@ sina('ezgi çizgisi okları ve hatalı iki ses şıkları', (o) => {
   }
 });
 sina('karma üretici: istenen sayıda soru, her üreticinin payı ve bütün biçimleri', (o) => {
-  const L = o.calistir('var U = (ad, b) => n => Array.from({ length: n }, (_, i) => ad + b[i % b.length]), K = ykKarma([U("a", ["1", "2", "3", "4", "5"]), U("b", ["1"]), U("c", ["1", "2"])]); Array.from({ length: 40 }, () => K(10))');
+  const L = o.calistir('var U = (ad, b) => n => Array.from({ length: n }, (_, i) => ad + b[i % b.length]), K = ykKarma([U("a", ["1", "2", "3", "4", "5"]), U("b", ["1"]), () => ["c" + Math.ceil(Math.random() * 2)]]); Array.from({ length: 40 }, () => K(10))');
   L.forEach(x => esit(['a', 'b', 'c'].map(h => x.filter(y => y[0] === h).length), [4, 3, 3])); esit(new Set(L.flat()).size, 8);
   esit(o.calistir('[1, 2, 7].map(n => K(n).length)'), [1, 2, 7]);
 });

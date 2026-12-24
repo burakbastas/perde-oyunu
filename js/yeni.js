@@ -47,7 +47,9 @@ function ykKarma(ureticiler) {
     // Üreticiler soru biçimlerini sırayla dolaşır; tek tek istenirse hep ilk biçim gelir. Bu yüzden payı toptan istenip içinden seçilir.
     ureticiler.forEach(function (u, k) {
       const pay = Math.ceil((n - k) / ureticiler.length);
-      if (pay > 0) L.push.apply(L, karistir(u(Math.max(pay, 8))).slice(0, pay));
+      let P = [];
+      while (P.length < pay) P = P.concat(karistir(u(Math.max(pay, 8))));   // tek soru döndüren üretici de olabilir
+      L.push.apply(L, P.slice(0, Math.max(0, pay)));
     });
     return karistir(L);
   };
