@@ -165,6 +165,29 @@ sina('iki sesli ezgiler kontrpuan kurallarına uyar', (o) => {
     dogru(new Set(U).size >= Math.min(n - 2, 4) && new Set(A).size >= Math.min(n - 2, 3), 'tek düze ' + y);
   }
 });
+sina('sonuç ekranı: doğru, hata ve yıldız sayıları, yönlendirme düğmeleri', () => {
+  const kutu = o => o.calistir('$("kutu").textContent');
+  let o = oyun('i => i !== 0'), t = kutu(o), n = o.calistir('__s.soruSay');
+  dogru(t.includes((n) + ' doğru · 1 hata'), 'sayılar: ' + t.slice(0, 160)); dogru(t.includes('⭐ +2'), 'kazanılan yıldız'); dogru(t.includes('Sonraki: ' + o.calistir('UNITE.u1.seviyeler[1].ad')), 'sonraki seviye'); dogru(!/düzeltme|Yeni ünvan|altınla/i.test(t), 'fazladan satır');
+  o = oyun('i => true', 'DURUM.yildiz[__s.id] = 3;'); dogru(kutu(o).includes('Yıldız rekorunu geçmedin'));
+  o = oyun('i => i === 0'); t = kutu(o); dogru(t.includes('1 doğru cevap verdin') && t.includes('Dersi yeniden gör') && !t.includes('Önce “'), 'ilk seviyede ders önerilir: ' + t.slice(0, 200));
+  o = yukle({}, { tohum: 5 }); o.calistir(OYNA + 'var s = Object.values(SEVIYE).filter(s => s.unite.seviyeler.indexOf(s) > 0 && s.unite.dal === "koma").find(s => { try { return !!__secim(s); } catch (e) { return false; } }); seviyeBaslat(s); TUR.sorular = __secim(s); soruGoster(); __oyna(i => false)');
+  dogru(kutu(o).includes('Önce “' + o.calistir('s.unite.seviyeler[s.unite.seviyeler.indexOf(s) - 1].ad') + '”'), 'önceki seviye önerilir');
+});
+sina('Kulak eğitiminde otomatik zorluk: 9–10 doğru yükseltir, 0–6 indirir, arası aynı kalır', () => {
+  const o = yukle({}, { tohum: 11 });
+  o.calistir('var __tur, __k = { zor: {} }; turBaslat = a => { __tur = a; }; kaKayit = () => __k; var A = kaDurum(), hv = KA_HAVUZ.cesni[0][0], tr = KA_TUR.cesni[0][0], an = "cesni:" + hv + ":" + tr; A.ayar.cesni = { havuz: hv, tur: tr, zor: "oto", gocur: "makam" };');
+  const d = (z, n) => o.calistir(`__k.zor[an] = ${z}; kulakAntrenman('cesni'); __tur.bitince({ dogru: ${n}, toplam: 10 }); [__k.zor[an], (/⬆|⬇/.exec($('kutu').textContent) || [''])[0], $('kutu').textContent.includes('${n} / 10 doğru')]`);
+  esit([d(2, 10), d(2, 9), d(2, 8), d(2, 7), d(2, 6), d(1, 0), d(4, 10)], [[3, '⬆', true], [3, '⬆', true], [2, '', true], [2, '', true], [1, '⬇', true], [1, '', true], [4, '', true]]);
+});
+sina('ezgi çizgisi okları ve hatalı iki ses şıkları', (o) => {
+  esit(o.calistir('bdKonturOk({ notalar: [{ s: 28 }, { s: 30 }, { s: 30 }, { s: 29 }, { s: 29, a: "#" }] })'), '↗→↘↗');
+  for (let i = 0; i < 200; i++) {
+    const [I, x] = o.calistir('var I = bdIkiUret(6), im = I.ust.join(",") + "|" + I.alt.join(","); [I, bdIkiDegistir(I, [im])]'); dogru(x, 'şık üretilemedi');
+    const f = ['ust', 'alt'].flatMap(v => I[v].map((s, j) => x.I[v][j] - s)).filter(Boolean); esit(f.length === 1 && Math.abs(f[0]), 1, 'tek nota bir basamak değişir');
+    dogru(x.I.ust[0] === I.ust[0] && x.I.alt[0] === I.alt[0], 'ilk sütun verilidir'); dogru(x.I.ust.every((u, j) => u - x.I.alt[j] >= 2), 'sesler çakışıyor');
+  }
+});
 sina('göçürme hesabının her adımı doğru toplanır ve doğru işarete varır', (o) => {
   const H = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'], AD = { 4: 'bakiye', 5: 'küçük mücenneb', 8: 'büyük mücenneb', 9: 'tanini', 12: 'artık ikili', 13: 'artık ikili' }, HF = { 4: 'B', 5: 'S', 8: 'K', 9: 'T', 12: 'A', 13: 'A' };
   const EK = { k: 1, bk: 4, km: 5, bm: 8 }, is = a => a ? (a[0] === '+' ? 1 : -1) * EK[a.slice(1)] : 0;
