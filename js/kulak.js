@@ -852,6 +852,12 @@ function kUretici(tipler, o) {
       let x = null;
       if (K.tur !== 'x') {
         for (let d = 0; d < 10; d++) { x = rastgele(yeni.length && Math.random() < (o.yeniOran || 0.6) ? yeni : havuz); if (x !== onceki) break; }
+        // Birleşme yeri çoğunlukla Neva: soruların çoğunda önce yer, sonra makam seçilir ki dinlemeden bilinmesin
+        if (tip === 'birlesme' && Math.random() < 0.7) {
+          const yer = rastgele(benzersiz(havuz.map(function (m) { return m.ust[1]; })));
+          const uygun = havuz.filter(function (m) { return m.ust[1] === yer && m !== onceki; });
+          if (uygun.length) x = rastgele(uygun);
+        }
         onceki = x;
       }
       let q = null;

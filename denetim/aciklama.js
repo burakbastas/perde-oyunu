@@ -87,6 +87,8 @@ function aciklamaDenet(q) {
   const H = []; const t = duz(q.aciklama) + '\n' + duz(q.ipucu);
   for (const r of R) for (const m of t.matchAll(r.re)) { r.n++; let ok = false; try { ok = r.f(m); } catch (e) { ok = false; } if (!ok) H.push('açıklama yanlış: ' + m[0].replace(/\n/g, ' / ')); }
   if (q.cember && /saat yön/.test(t) && /saat yönünde/.test(t) !== (q.cember.hedef > q.cember.verilen)) H.push('çember yönü sorulan tona uymuyor');
+  const ip = duz(q.ipucu), yon = /^(Diyez sırası: Fa Do|Son diyezin)/.test(ip) ? 'diyez' : /^(Bemol sırası: Si Mi|Sondan bir önceki bemol)/.test(ip) ? 'bemol' : null;
+  if (yon && !new RegExp('\\d ' + yon).test(duz(q.aciklama))) H.push('ipucu öbür işaretlerden söz ediyor: ' + ip);
   return H;
 }
 module.exports = { aciklamaDenet, duz, kurallar: () => R.map(r => [r.n, r.ad]) };
