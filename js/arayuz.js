@@ -654,6 +654,8 @@ function hakkinda() {
 }
 function yenilikler() {
   sayfa('🆕 Yenilikler', h('div', { class: 'metinSayfa', html:
+    '<h3>Sürüm 0.38</h3><ul>' +
+    '<li>🪕 <b>THM Bilgisi: final konuları.</b> Öğren → Ortak dersler’de beş yeni ünite, konu kartları ve önem puanlı 50 soru. 10 soruluk final provası da var.</li></ul>' +
     '<h3>Sürüm 0.37</h3><ul>' +
     '<li>🎼 <b>Batı dikte aracı.</b> Öğren → Araçlar’da ya da Kulak eğitimi → Batı müziği’nde. Do–Re ile başlayıp ses ses oktava, sonra La minöre, yarım seslere (♯ ♭ ♮) ve iki sesli dikteye uzanan 17 kademe. Serbest çalışmada ses sayısını, uzunluğu, tartımı ve soru tiplerini sen seçersin.</li>' +
     '<li>🎯 Yeni soru tipleri: kadanstan sonra “Bu ses hangisi?”, ezginin çizgisi, iki ses birlikte hangi aralık.</li></ul>' +
@@ -661,8 +663,6 @@ function yenilikler() {
     '<li>✍️ <b>Yeni dal: Dikte.</b> Türk müziği diktesi: önce dörtlüler (karar ve üstündeki ses, sonra üç ses, sonra tam dörtlü), ardından usul diktesi, beşliler, makam dizisi, makamda ezgi, usullü ezgi, aksak usuller ve şed makamlar. Çeşninin ya da makamın adı ve ilk ses hep verilir.</li>' +
     '<li>🔁 Aynı soru bir turda artık iki kez çıkmıyor, art arda da gelmiyor.</li>' +
     '<li>🏵️ Makam, Ahenk, Koma, Göçürme, Perde, Usul ve Dörtlü-Beşli dallarında yeni görsel sorular: portede karar, güçlü ve yeden; klavye ve ney boyları; koma cetveli; porteli şıklar. Makam sorularında isteğe bağlı 🔊 Dinle.</li></ul>' +
-    '<h3>Sürüm 0.34</h3><ul>' +
-    '<li>🎹 Batı Teorisi’nde majör ve minör ton üniteleri daha görsel: karar sesi klavyede, donanımı porteye kendin yazıyorsun, şıkların çoğu porteli.</li></ul>' +
     '<p class="kucukNot">İlerlemen ve ünvanın her güncellemede korunur.</p>' }));
 }
 

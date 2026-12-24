@@ -36,7 +36,8 @@ function ortakBitenSay(d) {
 function ortakSecimSorusu(u, s) {
   const siklar = [{ key: 'd', metin: s[1] }].concat(s[2].map(function (y, i) { return { key: 'y' + i, metin: y }; }));
   return {
-    tip: 'secim', liste: true, soru: { metin: s[0], kucuk: s[0].length > 34 }, siklar: siklar, dogru: 'd', dogruMetin: s[1],
+    tip: 'secim', liste: true, soru: { metin: s[0], kucuk: s[0].length > 34 }, alt: s[4] ? 'Önem ' + s[4] + '/10' : null, onem: s[4] || 0,   // 0.38: önem puanı (THM final)
+    siklar: siklar, dogru: 'd', dogruMetin: s[1],
     aciklama: '<span class="soluk">' + u.ders.kisa + ' · Ünite ' + u.no + ': ' + kacis(u.ad) + '</span>'
   };
 }
@@ -106,8 +107,8 @@ function ortakTur(d, baslik, sorular, sure, kaydetF) {
       const not = yuzde >= 85 ? 'Harika, bu konu hazır 🎉' : yuzde >= 70 ? 'İyi gidiyor. Yanlışlarına bir göz at.' : yuzde >= 50 ? 'Fena değil; özeti bir kez daha okuyup tekrar dene.' : 'Önce özeti oku, sonra yeniden dene.';
       const liste = yanlis.length ? h('div', { class: 'ortakYanlis' },
         h('h3', null, 'Yanlışların'),
-        yanlis.map(function (v) {
-          return h('div', { class: 'oyRow' }, h('p', null, v.soru.metin), v.tip === 'dizi' ? null : h('b', null, '✓ ' + v.dogruMetin),
+        yanlis.slice().sort(function (a, b) { return (b.onem || 0) - (a.onem || 0); }).map(function (v) {   // 0.38: önemli yanlış önce
+          return h('div', { class: 'oyRow' }, h('p', null, v.soru.metin, v.onem ? h('span', { class: 'soluk' }, ' · önem ' + v.onem + '/10') : null), v.tip === 'dizi' ? null : h('b', null, '✓ ' + v.dogruMetin),
             v.tip === 'dizi' ? h('div', { class: 'soluk', html: v.aciklama }) : null);
         })) : null;
       modalAc(h('div', { class: 'sonuc' },
