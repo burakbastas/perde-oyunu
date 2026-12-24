@@ -8,6 +8,8 @@ const S = [];
 const sina = (ad, f) => S.push([ad, f]);
 function esit(a, b, m) { const x = JSON.stringify(a), y = JSON.stringify(b); if (x !== y) throw new Error((m || 'beklenen') + ': ' + y + ', gelen: ' + x); }
 const benzersizle = L => [...new Set(L)];
+let SEVIYELER = null;   // mutasyon testi: uzun sınamalar yalnız bu seviyelere bakar (değişen fonksiyonu kullananlar)
+const ILG = () => 'var ILG = s => ' + (SEVIYELER ? JSON.stringify(SEVIYELER) + '.includes(s.id)' : 'true') + ';';
 function dogru(x, m) { if (!x) throw new Error(m || 'koşul sağlanmadı'); }
 
 // ---------- Kayıt düzeni ----------
@@ -227,6 +229,7 @@ sina('her öğenin adı, dalı ve geçerli tekrar sorusu var', (o) => {
 
 // ---------- Dengeli seçim ----------
 sina('dengeli seçim: yeni öğelerin hepsi sorulur, aynı soru ve aynı öğe üst üste gelmez', (o) => {
+  if (SEVIYELER) return;   // oranlar bütün seviyelerin toplamına göre
   const r = o.calistir(`(function () { const K = [], T = { tur: 0, eksik: 0, ardisik: 0, soru: 0, yinelenen: 0 }; Object.values(SEVIYE).forEach(function (s) { if (s.tip === 'sonsuz' || s.dal === 'tmd' || s.dal === 'bati' || s.kulak) return;
     for (let t = 0; t < 2; t++) { const L = seviyeSorulari(s); T.tur++; if (L.length !== s.soruSay) K.push(s.id + ' uzunluk ' + L.length); const gor = {}; let on = null;
       L.forEach(q => { T.soru++; const im = soruImza(q); if (gor[im]) T.yinelenen++; gor[im] = 1; const id = q.oge; if (id && id === on) T.ardisik++; on = id; });
@@ -235,7 +238,7 @@ sina('dengeli seçim: yeni öğelerin hepsi sorulur, aynı soru ve aynı öğe �
   dogru(T.yinelenen / T.soru < 0.02, 'yinelenen soru oranı ' + T.yinelenen / T.soru); dogru(T.ardisik / T.soru < 0.06, 'ardışık öğe oranı ' + T.ardisik / T.soru); dogru(T.eksik / T.tur < 0.03, 'eksik öğeli tur ' + T.eksik + '/' + T.tur);
 });
 sina('bir ünite boyunca her yeni öğe en az üç kez, en az iki biçimde sorulur', (o) => {
-  const r = o.calistir(`(function () { const K = []; ['koma', 'perde', 'usul', 'cesni', 'makam'].forEach(d => gercekUniteler(d).forEach(u => { const say = {}, bic = {}; DURUM.tekrar = {};
+  const r = o.calistir(ILG() + `(function () { const K = []; ['koma', 'perde', 'usul', 'cesni', 'makam'].forEach(d => gercekUniteler(d).filter(u => u.seviyeler.some(ILG)).forEach(u => { const say = {}, bic = {}; DURUM.tekrar = {};
     u.seviyeler.filter(s => !s.bonus && !s.kulak).forEach(s => seviyeSorulari(s).forEach(q => { const L = q.oge ? [q.oge] : q.kartPerde ? [PERDE[q.kartPerde].oge] : []; L.forEach(id => { ogeCevap(id, true); say[id] = (say[id] || 0) + 1; (bic[id] = bic[id] || new Set()).add(soruBicimi(q)); }); }));
     (u.ogeler || []).forEach(id => { if ((say[id] || 0) < 3 || !bic[id] || bic[id].size < 2) K.push(u.id + ' ' + id + ' ' + (say[id] || 0) + '/' + (bic[id] ? bic[id].size : 0)); }); })); return K; })()`);
   dogru(r.length === 0, r.join(', '));
@@ -323,7 +326,7 @@ sina('sandık, atlama ve altın', () => {
   esit(dene('altinBaslat(u)', 'i => i > 1').calistir('[!!DURUM.altin.u1, DURUM.bonus]'), [true, 5]); esit(dene('altinBaslat(u)', 'i => i > 2').calistir('[!!DURUM.altin.u1, DURUM.bonus]'), [false, 0]);
 });
 sina('karışık ünite turu: sayı, yinelenmeme, üretim ağırlığı, sessiz kip', (o) => {
-  const r = o.calistir(`(function () { const K = []; DAL_SIRA.forEach(d => gercekUniteler(d).forEach(u => { DURUM.ayar.kulak = true; const L = uniteKarisik(u, 8); if (L.length !== 8) K.push(u.id + ' ' + L.length); if (new Set(L.map(soruImza)).size < 7) K.push(u.id + ' yinelenen');
+  const r = o.calistir(ILG() + `(function () { const K = []; DAL_SIRA.forEach(d => gercekUniteler(d).filter(u => u.seviyeler.some(ILG)).forEach(u => { DURUM.ayar.kulak = true; const L = uniteKarisik(u, 8); if (L.length !== 8) K.push(u.id + ' ' + L.length); if (new Set(L.map(soruImza)).size < 7) K.push(u.id + ' yinelenen');
     const A = uniteKarisik(u, 10, true); const cesit = new Set(u.seviyeler.flatMap(s => s.uret(12)).filter(q => q.tip !== 'secim').map(soruImza)).size; if (cesit >= 12 && A.filter(q => q.tip !== 'secim').length < 8) K.push(u.id + ' üretim az'); DURUM.ayar.kulak = false; if (d !== 'tmd' && uniteKarisik(u, 8).some(q => q.dinle && q.dinle.kulak) && u.seviyeler.some(s => !s.kulak && s.uret(6).some(q => !(q.dinle && q.dinle.kulak)))) K.push(u.id + ' sesli'); })); DURUM.ayar.kulak = true; return K; })()`); esit(r, []);
 });
 sina('Sonsuz Meşk: katlar, puan, ödül kalbi ve havuz', () => {
@@ -339,7 +342,7 @@ sina('Sonsuz Meşk havuzu zorluğa göre; üst katta kolay seviye sorulmaz', (o)
   esit(o.calistir(`(function () { DAL_SEVIYELERI.perde.forEach(s => { if (s.tip !== 'sonsuz') DURUM.yildiz[s.id] = 1; }); const L = sonsuzHavuz('perde'), z = L.map(seviyeZorluk); return [L.length === DAL_SEVIYELERI.perde.length - 1, z.every((x, i) => !i || z[i - 1] <= x), L.indexOf(UNITE.p1.seviyeler[0]) < L.indexOf(UNITE.p7.boss), sonsuzSorulari('perde', 30, 6).length]; })()`), [true, true, true, 6]);
 });
 sina('karışık turlarda seviyenin bütün soru biçimleri çıkar', (o) => {
-  esit(o.calistir(`['p2', 'u3', 'db4', 'mk3', 'gc2'].filter(id => { const u = UNITE[id], s = u.boss, hepsi = new Set(); for (let i = 0; i < 30; i++) s.uret(s.soruSay).forEach(q => hepsi.add(soruBicimi(q))); const g = new Set(); for (let i = 0; i < 400; i++) g.add(soruBicimi(birSoru(s))); return g.size < hepsi.size * 0.7; })`), []);
+  esit(o.calistir(ILG() + `['p2', 'u3', 'db4', 'mk3', 'gc2'].filter(id => ILG(UNITE[id].boss)).filter(id => { const u = UNITE[id], s = u.boss, hepsi = new Set(); for (let i = 0; i < 30; i++) s.uret(s.soruSay).forEach(q => hepsi.add(soruBicimi(q))); const g = new Set(); for (let i = 0; i < 400; i++) g.add(soruBicimi(birSoru(s))); return g.size < hepsi.size * 0.7; })`), []);
 });
 sina('Tekrar turu: en çok 10 soru, zayıflarla tamamlanır', (o) => {
   esit(o.calistir('KM_VERI.concat(Object.values(PERDE)).slice(0, 14).forEach(v => { DURUM.tekrar[v.oge] = { k: 1, t: bugun(), d: 1, y: 0 }; }); tekrarBaslat(); [TUR.tip, TUR.sorular.length, TUR.kalpVar]'), ['tekrar', 10, false]);
@@ -492,13 +495,13 @@ sina('adım adım ünitelerde her ders kartı bir adımda gösterilir', (o) => {
 
 sina('Meşk Yolu sırasında, henüz kartı gösterilmemiş perde, çeşni, usul ya da makam adı sorulmaz', (o) => {
   // u1: iki usul varken şık sayısı dörtte kalsın diye Türk Aksağı yalnız yanlış şık olarak geçer
-  const K = o.calistir(`(function () { const cikti = [], duz = x => String(x || '').replace(/<[^>]+>/g, ' '); let gor = '';
+  const K = o.calistir(ILG() + `(function () { const cikti = [], duz = x => String(x || '').replace(/<[^>]+>/g, ' '); let gor = '';
     const kart = L => L.forEach(k => { gor += ' ' + duz(k.baslik) + ' ' + duz(k.metin); if (typeof k.cizim === 'function') { try { gor += ' ' + (k.cizim().textContent || ''); } catch (e) {} } });
-    const A = benzersiz(Object.keys(PERDE).concat([CESNI, USUL, MAKAM].flatMap(t => Object.values(t).map(x => x.ad)))).sort((a, b) => b.length - a.length);
+    const A = benzersiz(Object.keys(PERDE).concat([CESNI, USUL, MAKAM].flatMap(t => Object.values(t).map(x => x.ad)))).sort((a, b) => b.length - a.length), RE = new RegExp(A.join('|'), 'g');
     MESK_TR.map(i => UNITE[i]).forEach(u => { kart(u.giris ? u.giris() : u.ders());
-      u.seviyeler.forEach(s => { if (s.kartlar) kart(s.kartlar()); if (s.tip === 'sonsuz') return;
-        for (let t = 0; t < 3; t++) seviyeSorulari(s).forEach(q => { let T = [q.soru && q.soru.metin, q.alt].concat((q.siklar || []).map(x => x.metin)).map(duz).join(' | ');
-          A.forEach(a => { if (T.indexOf(a) >= 0) { T = T.split(a).join('#'); if (gor.indexOf(a) < 0 && !(u.id === 'u1' && a === 'Türk Aksağı' && q.dogruMetin !== a)) cikti.push(s.id + ': ' + a); } }); }); }); });
+      u.seviyeler.forEach(s => { if (s.kartlar) kart(s.kartlar()); if (s.tip === 'sonsuz' || !ILG(s)) return;
+        for (let t = 0; t < 3; t++) seviyeSorulari(s).forEach(q => { const T = [q.soru && q.soru.metin, q.alt].concat((q.siklar || []).map(x => x.metin)).map(duz).join(' | ');
+          (T.match(RE) || []).forEach(a => { if (gor.indexOf(a) < 0 && !(u.id === 'u1' && a === 'Türk Aksağı' && q.dogruMetin !== a)) cikti.push(s.id + ': ' + a); }); }); }); });
     return benzersiz(cikti); })()`);
   esit(K, []);
 });
@@ -565,6 +568,10 @@ sina('portede nota adının gösterdiği yerde durur: Mi alt çizgide, Si ortada
     const T = [...g.querySelectorAll('text')], C = [...g.querySelectorAll('line')].map(c => +c.getAttribute('y1')); return [+T[T.length - 1].getAttribute('y'), +T[0].getAttribute('y'), C.slice(0, 5), C.slice(5)]; })`);
   esit(y.map(a => a[0]), [90, 80, 70, 50, 100]); y.forEach(a => { esit(a[1], 80, 'sol anahtarı'); esit(a[2], [50, 60, 70, 80, 90]); }); esit(y.map(a => a[3]), [[], [], [], [], [100]], 'ek çizgi');
 });
+sina('donanım işaretleri portede alışılmış yerlerinde ve sırasında', (o) => {
+  const y = s => o.calistir(`donanimNotalari(${s}).map(n => [notaY(adim(n)), n.a])`);   // sol anahtarı: Fa5 Do5 Sol5 Re5 La4 Mi5 Si4 · Si4 Mi5 La4 Re5 Sol4 Do5 Fa4
+  esit(y(7), [50, 65, 45, 60, 75, 55, 70].map(k => [k, '#'])); esit(y(-7), [70, 55, 75, 60, 80, 65, 85].map(k => [k, 'b'])); esit(y(0), []);
+});
 sina('sayım vuruşları ölçüyü tam doldurur', (o) => {
   esit(o.calistir('Object.keys(OLCULER).filter(k => { const O = OLCULER[k], t = O.g.reduce((a, b) => a + b, 0), [p, b] = k.split("/").map(Number); return O.sayim.vurus * O.sayim.u !== t || t !== p * 48 / b; })'), []);
 });
@@ -583,7 +590,7 @@ sina('aralık kartındaki perde adları notalarla aynı sırada', (o) => {
 
 // Sonuç: [[sınama, hata]]; erken: ilk hatada dur
 function motorDenetle(degisen, erken, secenek) {
-  const K = []; DEGISEN = degisen || {}; secenek = secenek || {};   // secenek.sec: yalnız bu sınamalar; secenek.sonra: her sınamadan sonra
+  const K = []; DEGISEN = degisen || {}; secenek = secenek || {}; SEVIYELER = secenek.seviye || null;   // secenek.sec: yalnız bu sınamalar; secenek.sonra: her sınamadan sonra
   for (const [ad, f] of S) { if (secenek.sec && !secenek.sec.includes(ad)) continue; const z = Date.now(); try { f(f.length ? yukle(degisen, { tohum: 11 }) : null); } catch (e) { K.push([ad, String(e.message || e).slice(0, 300)]); if (erken) break; } if (process.env.SURE && Date.now() - z > 60) console.log(Date.now() - z + ' ms ' + ad); if (secenek.sonra) secenek.sonra(ad); }
   return K;
 }

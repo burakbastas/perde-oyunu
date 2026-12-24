@@ -80,6 +80,8 @@ iddia(`((?:${YN} ){7}${YN})\\nMajör dizinin sırası: tam, tam, yarım, tam, ta
 iddia('dahil (\\d) adım: (.+)\\.', m => m[2] === ({ 1: 'yarım ses', 2: 'tam ses (2 yarım ses)' }[m[1]] || m[1] + ' yarım ses'));
 iddia('Alt parça bir (dörtlü|beşli): .+ ilk ses, (\\d)\\. sesi bul', m => +m[2] === (m[1] === 'beşli' ? 5 : 4));
 iddia('Sıra: tam, tam, (\\S+), tam, tam, tam, (\\S+)', m => m[1] === 'yarım' && m[2] === 'yarım');
+iddia(`→ (?:${P}): (\\d+) koma [^\\n]*\\nAradaki fark (\\d+) koma`, m => m[1] === m[2]);
+iddia(`(${P}) → (${P}):[^\\n]*\\nAynı harf ve aynı işaret, bir oktav (yukarıda|aşağıda)`, m => perde[m[2]].k - perde[m[1]].k === (m[3] === 'yukarıda' ? 53 : -53));
 iddia('ama (Do|Re|Mi|Fa|Sol|La|Si) (\\d) koma (yükseltilmiş|alçaltılmış) → arada (\\d) ([−+]) (\\d) = (\\d+)', m => (m[3] === 'yükseltilmiş') === (m[5] === '−') && m[2] === m[6] && +m[4] + (m[5] === '−' ? -1 : 1) * +m[6] === +m[7]);
 iddia(`nota yazıda (${P}), çalınan (${P}) \\((\\d+) koma (tiz|pest)\\)`, m => perde[m[2]].k - perde[m[1]].k === (m[4] === 'tiz' ? 1 : -1) * +m[3]);
 iddia('(Do|Re|Mi|Fa|Sol|La|Si)(?:[♯♭]| diyez| bemol)?[’\']? \\((Do|Re|Mi|Fa|Sol|La|Si)(?:[♯♭]| diyez| bemol)? (majör|minör), (?:(yükseltilmiş|alçaltılmış) )?(\\d)\\. derece\\)', m => (HARF.indexOf(m[1]) - HARF.indexOf(m[2]) + 7) % 7 + 1 === +m[5]);
@@ -90,6 +92,9 @@ function aciklamaDenet(q) {
   const H = []; const t = duz(q.aciklama) + '\n' + duz(q.ipucu);
   for (const r of R) for (const m of t.matchAll(r.re)) { r.n++; let ok = false; try { ok = r.f(m); } catch (e) { ok = false; } if (!ok) H.push('açıklama yanlış: ' + m[0].replace(/\n/g, ' / ')); }
   if (q.cember && /saat yön/.test(t) && /saat yönünde/.test(t) !== (q.cember.hedef > q.cember.verilen)) H.push('çember yönü sorulan tona uymuyor');
+  const dm = String(q.dogruMetin || '').match(/^(\d) (diyez|bemol): (.+)$/);
+  if (dm && dm[3] !== (dm[2] === 'diyez' ? DIYEZ : DIYEZ.slice().reverse()).slice(0, +dm[1]).map(x => x + (dm[2] === 'diyez' ? '♯' : '♭')).join(' ')) H.push('doğru cevap yazısı yanlış: ' + q.dogruMetin);
+  if (q.ikiI && /Aralıklar: /.test(t)) { const b = q.ikiI.ust.map((u, i) => ({ 2: 'Üçlü', 4: 'Beşli', 5: 'Altılı', 7: 'Sekizli', 9: 'Onlu' })[u - q.ikiI.alt[i]]).join(' · '); if (t.match(/Aralıklar: ([^\n]*)/)[1].trim() !== b) H.push('iki sesin aralıkları yanlış, olmalı: ' + b); }
   const ip = duz(q.ipucu), yon = /^(Diyez sırası: Fa Do|Son diyezin)/.test(ip) ? 'diyez' : /^(Bemol sırası: Si Mi|Sondan bir önceki bemol)/.test(ip) ? 'bemol' : null;
   if (yon && !new RegExp('\\d ' + yon).test(duz(q.aciklama))) H.push('ipucu öbür işaretlerden söz ediyor: ' + ip);
   return H;

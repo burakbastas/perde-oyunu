@@ -114,7 +114,7 @@ function dene(m) {
     if (tam || h.veri) { const v = veriDenetle(deg, { ortak: false, iz: false }); if (v.length) return 'veri: ' + v[0]; }
     if (tam || h.seviye.length) { const s = sorulariCoz(o, tam ? 3 : h.seviye.length > 30 ? 4 : 12, { erken: true, sec: tam ? null : h.seviye }); if (s.hatalar.length) return 'soru: ' + s.hatalar[0].join(': '); }
     if (o.uyarilar.length) return 'soru: uyarı ' + o.uyarilar[0];
-    const k = motorDenetle(deg, true, { sec: tam ? null : h.sinama }); if (k.length) return 'motor: ' + k[0].join(': ');
+    const k = motorDenetle(deg, true, { sec: tam ? null : h.sinama, seviye: tam || h.seviye.length > 120 ? null : h.seviye }); if (k.length) return 'motor: ' + k[0].join(': ');
     if (tam) { const y = veriDenetle(deg, { ortak: false, kuram: false }); if (y.length) return 'yapı izi: ' + y[0]; }
   } catch (e) { return 'çökme: ' + e.message; }
   return null;
