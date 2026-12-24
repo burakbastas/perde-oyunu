@@ -117,6 +117,11 @@ function aciklamaDenet(q) {
   const gy = t.match(/(\S.*) perdesine göçürülmüş\./), ver = alt.match(/ilk ses verildi \((.+?)\)/);
   if (gy && ver && gy[1].toLocaleLowerCase('tr') !== ver[1]) H.push('göçürüldüğü perde yanlış: ' + gy[0]);
   const yr = gy && Object.values(cesni).find(c => t.includes(c.ad)); if (yr && yr.yer === gy[1]) H.push('yerinde çalınan için göçürülmüş diyor: ' + t);
+  const gc = t.match(/Burada (.+) perdesinden göçürülmüş olarak çalındı/), gcC = gc && Object.values(cesni).find(c => t.startsWith(c.ad));
+  if (gc && gcC && gcC.yer === gc[1]) H.push('yerinde çalınan için göçürülmüş diyor: ' + gc[0]);
+  const mn = (q.siklar || []).length && q.siklar.every(x => /^[^·]*minör$/.test(x.metin || '') && !/majör/.test(x.metin)), mj = (q.siklar || []).length && q.siklar.every(x => /majör$/.test(x.metin || ''));
+  if (/^Önce majör tonu bul/.test(ip) && mj) H.push('majör sorusunda minör ipucu: ' + sor);
+  if (/^(Son diyezin|Sondan bir önceki)/.test(ip) && mn) H.push('minör sorusunda majör ipucu: ' + sor);
   const sr = dmt.match(/^(\d+)\. sırada \(tizden peste\)$/), an = sr && Object.values(ahenk).find(x => x.ad === duz(q.soru.metin));
   if (an && !an.ney && Object.values(ahenk).filter(x => !x.ney && x.yarim <= an.yarim).length !== +sr[1]) H.push('ahenk sırası yanlış: ' + sor + ' ' + dmt);
   if (/beşli mü\?|dörtlü mi\?/.test(sor)) H.push('soru eki yanlış: ' + sor);

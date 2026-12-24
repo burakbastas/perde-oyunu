@@ -585,6 +585,17 @@ sina('otomatik geçiş: yalnız doğru cevapta ve ayar açıkken', () => {
   const o = yukle({}, { tohum: 5 }); o.calistir(OYNA + 'var oto = (ayar, d, ek) => { DURUM.ayar.otoGec = ayar; seviyeBaslat(__s); TUR.sorular = __secim(__s).map(q => Object.assign(q, ek || {})); soruGoster(); otoIptal(); let n = 0; const e = otoBaslat; otoBaslat = () => { n++; }; __bas(d); otoBaslat = e; return n; };');
   esit(o.calistir('[oto(true, true), oto(undefined, true), oto(false, true), oto(true, false), oto(true, true, { otoYok: true })]'), [1, 1, 0, 0, 0]);
 });
+sina('tartım kelimeleri: süreler, heceler ve tarif birbirini tutar', (o) => {
+  const AD = { 'noktalı sekizlik': 3, sekizlik: 2, onaltılık: 1, dörtlük: 4 }, SAY = { bir: 1, iki: 2, üç: 3, dört: 4 };
+  esit(o.calistir('TARTIMLAR.map(t => ({ id: t.id, ad: t.ad, u: t.u, grup: t.grup, hece: t.olaylar.map(e => e.hece), tarif: t.tarif }))').filter(t => {
+    const s = t.tarif.replace(/ \(.*\)/, '').split(', ').flatMap(p => { const m = p.match(/^(bir|iki|üç|dört) (.+)$/); return Array(m ? SAY[m[1]] : 1).fill(AD[m ? m[2] : p]); });
+    return s.join() !== t.u.join() || t.hece.some(h => !h) || t.hece.length !== t.u.length || t.hece.join('').toLocaleLowerCase('tr') !== t.ad.toLocaleLowerCase('tr') || t.u.reduce((a, b) => a + b, 0) !== t.grup && t.id !== 'istanbul';
+  }).map(t => t.id), []);
+});
+sina('Sonsuz Meşk: her 15 doğruda bir kalp geri gelir, üst sınırı aşmaz', () => {
+  const o = yukle({}, { tohum: 4 }); o.calistir('TUR = { sonsuz: "usul", dogru: 0, kalpKalan: 1, kalpMax: 3, puan: 0 }; var g = (n, k) => { TUR.dogru = n; TUR.kalpKalan = k; sonsuzDogru({}, false); return TUR.kalpKalan; };');
+  esit(o.calistir('[g(14, 1), g(15, 1), g(16, 1), g(30, 2), g(45, 3), g(15, 2.5)]'), [1, 2, 1, 3, 3, 3]);
+});
 sina('sayım vuruşları ölçüyü tam doldurur', (o) => {
   esit(o.calistir('Object.keys(OLCULER).filter(k => { const O = OLCULER[k], t = O.g.reduce((a, b) => a + b, 0), [p, b] = k.split("/").map(Number); return O.sayim.vurus * O.sayim.u !== t || t !== p * 48 / b; })'), []);
 });
