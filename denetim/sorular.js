@@ -40,6 +40,12 @@ const ARACLAR = `(function () {
   }))));
   return L;
 })()`;
+// "Doğru cevap: …" satırı seçilmesi gereken şıkla aynı şeyi söylemeli
+const sade = x => String(x || '').replace(/<[^>]+>/g, '').toLocaleLowerCase('tr').replace(/[^\p{L}\p{N}♯♭♮+/]/gu, '');
+function dogruMetinTutar(q) {
+  const c = q.siklar.find(x => x.key === q.dogru); if (!c || c.metin == null) return true;
+  const a = sade(c.metin), b = sade(q.dogruMetin); return !!b && (a.includes(b) || b.includes(a) || a.slice(0, 4) === b.slice(0, 4));
+}
 // tur: seviye başına kaç kez üretilsin. Dönüş: { soru, atla, hatalar: [[seviye, mesaj]], kurallar }
 function sorulariCoz(o, tur, secenek) {
   secenek = secenek || {};
@@ -56,15 +62,17 @@ function sorulariCoz(o, tur, secenek) {
         S.soru++;
         if (secenek.erken && S.hatalar.length) return S;
         const yazi = [q.soru && q.soru.metin, q.alt, q.dogruMetin, q.aciklama, q.ipucu, q.formul].concat((q.siklar || []).map(x => x.metin)).join(' ');
+        if (/\?/.test(q.formul || '')) hata(s, q, 'formülde bilinmeyen aralık: ' + q.formul);
         if (/undefined|NaN|\[object|\bnull\b/.test(yazi)) hata(s, q, 'bozuk metin: ' + yazi.slice(0, 80));
         calmaDenet(q).concat(ezgiKurali(q)).forEach(m => hata(s, q, m)); if (ipucuSoyluyor(q)) hata(s, q, 'ipucu cevabı söylüyor: ' + q.ipucu);
-        if (!s.arac && secenek.zarf !== false) zarfDenet(s.id, q).forEach(m => hata(s, q, m));
+        if (secenek.zarf !== false) zarfDenet(s.id, q).forEach(m => hata(s, q, m));
         try {
           aciklamaDenet(q).forEach(m => hata(s, q, m));
           if (q.tip === 'secim') {
             const K = q.siklar.map(x => x.key);
             if (!K.includes(q.dogru)) hata(s, q, 'doğru cevap şıklarda yok');
             if (new Set(K).size !== K.length) hata(s, q, 'yinelenen şık');
+            if (!dogruMetinTutar(q)) hata(s, q, 'doğru cevap yazısı şıkla tutmuyor: ' + q.dogruMetin);
             const met = q.siklar.map(x => x.metin).filter(x => x != null); if (new Set(met).size !== met.length) hata(s, q, 'aynı yazılı şık');
             if (K.length < (s.arac ? 2 : enAzSik(s, q))) hata(s, q, 'az şık: ' + K.length);
             if (K.length < 2 || K.length > (s.arac || /^👂.*farklı\. Hangisi/.test(q.alt || '') ? 16 : 4)) hata(s, q, 'şık sayısı ' + K.length);
@@ -82,4 +90,4 @@ function sorulariCoz(o, tur, secenek) {
   }
   return S;
 }
-module.exports = { sorulariCoz, DALLAR };
+module.exports = { sorulariCoz, DALLAR, ARACLAR };

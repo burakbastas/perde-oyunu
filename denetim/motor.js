@@ -148,6 +148,23 @@ sina('Leitner: doğru günü uzatır, yanlış bugüne döndürür, aynı gün �
   o.calistir('ogeCevap(id, false)'); esit(o.calistir('[DURUM.tekrar[id].k, DURUM.tekrar[id].t, DURUM.tekrar[id].y]'), [0, g(0), 1]);
   esit(o.calistir('ogeCevap("", true); ogeCevap(null, false); Object.keys(DURUM.tekrar).length'), 1);
 });
+sina('iki sesli ezgiler kontrpuan kurallarına uyar', (o) => {
+  for (let i = 0; i < 240; i++) {
+    const n = 4 + i % 5, { ust: U, alt: A } = o.calistir('bdIkiUret(' + n + ')'), y = U.join() + ' / ' + A.join(), d = U.map((u, j) => u - A[j]);
+    esit([U.length, A.length], [n, n]); esit([U[n - 1], A[n - 1], U[n - 2], A[n - 2]], [35, 28, 34, 29], 'bitiş ' + y);
+    dogru(d.every(x => [2, 4, 5, 7, 9].includes(x)) && !d.some((x, j) => x === 4 && A[j] % 7 === 6), 'uyumsuz aralık ' + y);
+    dogru(U.every(x => x >= 30 && x <= 35) && A.every(x => x >= 25 && x <= 31), 'ses alanı ' + y);
+    for (let j = 1; j < n; j++) {
+      const du = U[j] - U[j - 1], da = A[j] - A[j - 1], tam = d[j] === 4 || d[j] === 7;
+      dogru(du || da, 'yinelenen sütun ' + y); dogru(Math.abs(du) <= 2 && Math.abs(da) <= 3, 'büyük atlama ' + y);
+      dogru(!(tam && d[j] === d[j - 1]), 'koşut beşli ya da oktav ' + y); dogru(!(tam && du * da > 0 && Math.abs(du) > 1), 'gizli beşli ya da oktav ' + y);
+      dogru(U[j] > A[j - 1] && A[j] < U[j - 1], 'sesler çaprazlanıyor ' + y);
+      if (U[j - 1] === 34) dogru([33, 35].includes(U[j]), 'üstte Si çözülmüyor ' + y); if (A[j - 1] === 27) dogru(A[j] === 28, 'altta Si çözülmüyor ' + y);
+      if (j > 2) dogru(new Set(d.slice(j - 3, j + 1)).size > 1, 'dört kez aynı aralık ' + y);
+    }
+    dogru(new Set(U).size >= Math.min(n - 2, 4) && new Set(A).size >= Math.min(n - 2, 3), 'tek düze ' + y);
+  }
+});
 sina('göçürme hesabının her adımı doğru toplanır ve doğru işarete varır', (o) => {
   const H = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'], AD = { 4: 'bakiye', 5: 'küçük mücenneb', 8: 'büyük mücenneb', 9: 'tanini', 12: 'artık ikili', 13: 'artık ikili' }, HF = { 4: 'B', 5: 'S', 8: 'K', 9: 'T', 12: 'A', 13: 'A' };
   const EK = { k: 1, bk: 4, km: 5, bm: 8 }, is = a => a ? (a[0] === '+' ? 1 : -1) * EK[a.slice(1)] : 0;

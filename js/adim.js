@@ -347,7 +347,7 @@ function ysCiftAciklama(L) { return L.map(function (c) { return '<b>' + ysCiftAd
 function ysKacSorusu() {
   const n = 1 + Math.floor(Math.random() * 4), y = Math.floor(Math.random() * (17 - n));
   return { oge: 'b:y:kac', tip: 'secim', soru: { svg: function () { return klavye({ sabit: true, verilen: [{ y: y }, { y: y + n }] }).el; } }, alt: 'İki sarı tuş arasında kaç yarım ses var?', sirali: true,
-    siklar: [1, 2, 3, 4].map(function (x) { return { key: 'n' + x, metin: x === 2 ? '2 (tam ses)' : String(x) }; }), dogru: 'n' + n, dogruMetin: ysAralikMetni(n),
+    siklar: [1, 2, 3, 4].map(function (x) { return { key: 'n' + x, metin: x === 2 ? '2 (tam ses)' : String(x) }; }), dogru: 'n' + n, dogruMetin: n === 2 ? '2 (tam ses)' : n + ' yarım ses',
     aciklama: 'Soldaki tuştan sağdakine, siyahlar dahil <b>' + n + '</b> adım: ' + ysAralikMetni(n) + '.', ipucu: 'İlk tuşu sayma; siyah tuşları atlamadan sağa doğru say' };
 }
 // Dört nota çiftinden aranan uzaklıkta olan tek çift
