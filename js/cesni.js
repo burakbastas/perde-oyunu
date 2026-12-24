@@ -282,7 +282,7 @@ function cesniDiziSorusu(tip, turFiltre) {
       oge: b.c.oge, tip: 'secim',
       soru: { porte: { notalar: b.m.dizi, aralik: 34, enAz: 330, etiketler: b.m.dizi.map(function (_, i) { return String(i + 1); }) } },
       alt: b.m.ad + ' dizisinde ' + b.c.ad + ' kaçıncı sesten başlıyor?',
-      siklar: [sik(b.i)].concat(adaylar.map(sik)), dogru: 'i' + b.i, dogruMetin: (b.i + 1) + '. ses (' + KOMADAN_PERDE[komaOf(b.m.dizi[b.i])].ad + ')',
+      siklar: [b.i].concat(adaylar).sort(function (x, y) { return x - y; }).map(sik), sirali: true, dogru: 'i' + b.i, dogruMetin: (b.i + 1) + '. ses (' + KOMADAN_PERDE[komaOf(b.m.dizi[b.i])].ad + ')',
       ipucu: b.c.ad + ': ' + formulGoster(b.c.formul) + '. Komşu sesler arasındaki aralıkları say.',
       aciklama: '<b>' + b.c.ad + '</b> (' + formulGoster(b.c.formul) + ') ' + b.m.ad + ' dizisinin ' + (b.i + 1) + '. sesinden, <b>' + KOMADAN_PERDE[komaOf(b.m.dizi[b.i])].ad + '</b> perdesinden başlar.'
     };

@@ -25,18 +25,19 @@ function kat(Z, id, q) {
   Object.entries(m.k).forEach(([ad, L]) => { const s = z.k[ad] = z.k[ad] || []; L.forEach(x => { if (!s.includes(x)) s.push(x); }); });
   Object.entries(m.a).forEach(([ad, [x, y]]) => { const s = z.a[ad]; z.a[ad] = s ? [Math.min(s[0], x), Math.max(s[1], y)] : [x, y]; });
 }
+const PAY = { alan: 10, atlama: 5 };   // rastgele seçimin ucundaki seyrek ezgiler yanlış alarm vermesin (nota sayısı kesindir)
 let kayit; const oku = () => kayit || (kayit = JSON.parse(fs.readFileSync(DOSYA, 'utf8')));
 function zarfDenet(id, q) {
   const z = oku()[id]; if (!z) return ['zarfta olmayan seviye'];
   const m = olc(q), h = [];
   Object.entries(m.k).forEach(([ad, L]) => L.forEach(x => { if (!(z.k[ad] || []).includes(x)) h.push('seviye zarfının dışında ' + ad + ': ' + x); }));
-  Object.entries(m.a).forEach(([ad, [x, y]]) => { const s = z.a[ad]; if (!s || x < s[0] - 0.01 || y > s[1] + 0.01) h.push('seviye zarfının dışında ' + ad + ': ' + x + '–' + y + ' (olması gereken ' + (s || []).join('–') + ')'); });
+  Object.entries(m.a).forEach(([ad, [x, y]]) => { const s = z.a[ad]; const p = PAY[ad] || 0; if (!s || x < s[0] - p || y > s[1] + p) h.push('seviye zarfının dışında ' + ad + ': ' + x + '–' + y + ' (olması gereken ' + (s || []).join('–') + ')'); });
   return h;
 }
 module.exports = { zarfDenet };
 if (require.main === module && process.argv.includes('--yaz')) {
   const Z = {}, tur = +process.argv[3] || 400;
-  [1, 2].forEach(t => { const o = yukle({}, { tohum: 900 + t }); o.calistir('DAL_SIRA').forEach(d => o.calistir('gercekUniteler')(d).forEach(u => u.seviyeler.forEach(s => { if (s.soruSay) for (let i = 0; i < tur / 2; i++) s.uret(s.soruSay).forEach(q => kat(Z, s.id, q)); }))); });
+  (process.argv[4] || '1,2').split(',').forEach(t => { const o = yukle({}, { tohum: 900 + +t }); o.calistir('DAL_SIRA').forEach(d => o.calistir('gercekUniteler')(d).forEach(u => u.seviyeler.forEach(s => { if (s.soruSay) for (let i = 0; i < tur; i++) s.uret(s.soruSay).forEach(q => kat(Z, s.id, q)); }))); });
   Object.values(Z).forEach(z => Object.values(z.k).forEach(L => L.sort((a, b) => a < b ? -1 : 1)));
   fs.writeFileSync(DOSYA, JSON.stringify(Z)); console.log('zarf yazıldı: ' + Object.keys(Z).length + ' seviye, ' + Math.round(fs.statSync(DOSYA).size / 1024) + ' KB');
 }

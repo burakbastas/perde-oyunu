@@ -68,6 +68,8 @@ function sorulariCoz(o, tur, secenek) {
             const met = q.siklar.map(x => x.metin).filter(x => x != null); if (new Set(met).size !== met.length) hata(s, q, 'aynı yazılı şık');
             if (K.length < (s.arac ? 2 : enAzSik(s, q))) hata(s, q, 'az şık: ' + K.length);
             if (K.length < 2 || K.length > (s.arac || /^👂.*farklı\. Hangisi/.test(q.alt || '') ? 16 : 4)) hata(s, q, 'şık sayısı ' + K.length);
+            const no = met.map(x => (x.match(/^(\d+)\. (?:nota|ses|ölçü|vuruş|çalım)/) || [])[1]);   // sıra numaralı şıklar karıştırılmaz
+            if (no.length > 1 && no.every(Boolean) && (!q.sirali || no.some((x, i) => i && +x <= +no[i - 1]))) hata(s, q, 'numaralı şıklar sırasız: ' + no.join());
             const r = secimCoz(q, cizim);
             if (r.yok) hata(s, q, 'çözücü kuralı yok');
             else if (r.atla) S.atla++;
