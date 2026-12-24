@@ -40,6 +40,17 @@ const ARACLAR = `(function () {
   }))));
   return L;
 })()`;
+// Sesli soru işareti (sessiz kipte çıkmaz, Tekrar'a girmez), çalım düğmelerinin numaraları, ipucu ve kurulan makamın yazısı
+function ekDenet(q) {
+  const H = [], sesli = /👂/.test((q.soru && q.soru.metin || '') + (q.alt || ''));
+  if (sesli && !q.kulak) H.push('sesli soru kulak diye işaretlenmemiş');
+  const no = q.dinle && Object.values(q.dinle).filter(Array.isArray).map(L => L.map(x => x && x.etiket)).find(L => L.length > 1 && L.every(x => /^\d+/.test(x || '')));
+  if (no && no.some((x, i) => parseInt(x, 10) !== i + 1)) H.push('çalım numaraları yanlış: ' + no.join());
+  const m = (q.alt || '').match(/makamın (karar|yeden) perdesi/);
+  if (m && q.ipucu !== (m[1] === 'karar' ? 'Alt parçanın yeri' : 'Kararın hemen altındaki ses')) H.push('ipucu soruya uymuyor: ' + q.ipucu);
+  if (/^Makamı kur: alt çeşni/.test(q.alt || '') && !(q.aciklama || '').includes(q.dogruMetin)) H.push('kurulacak makam yazısı açıklamayla tutmuyor: ' + q.dogruMetin);
+  return H;
+}
 // "Doğru cevap: …" satırı seçilmesi gereken şıkla aynı şeyi söylemeli
 const sade = x => String(x || '').replace(/<[^>]+>/g, '').toLocaleLowerCase('tr').replace(/[^\p{L}\p{N}♯♭♮+/]/gu, '');
 function dogruMetinTutar(q) {
@@ -70,7 +81,7 @@ function sorulariCoz(o, tur, secenek) {
         calmaDenet(q).concat(ezgiKurali(q)).forEach(m => hata(s, q, m)); if (ipucuSoyluyor(q)) hata(s, q, 'ipucu cevabı söylüyor: ' + q.ipucu);
         if (secenek.zarf !== false) zarfDenet(s.id, q).forEach(m => hata(s, q, m));
         try {
-          aciklamaDenet(q).forEach(m => hata(s, q, m));
+          ekDenet(q).concat(aciklamaDenet(q)).forEach(m => hata(s, q, m));
           if (q.tip === 'secim' && q.soru.metin && q.alt && !s.arac) { const c = cevap[u.id + '|' + q.alt] = cevap[u.id + '|' + q.alt] || { s, q, n: 0, soru: new Set(), dogru: new Set() }; c.n++; c.soru.add(q.soru.metin); c.dogru.add(q.dogruMetin); }
           if (q.tip === 'secim') {
             const K = q.siklar.map(x => x.key);

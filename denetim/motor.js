@@ -188,6 +188,9 @@ sina('ezgi çizgisi okları ve hatalı iki ses şıkları', (o) => {
     dogru(x.I.ust[0] === I.ust[0] && x.I.alt[0] === I.alt[0], 'ilk sütun verilidir'); dogru(x.I.ust.every((u, j) => u - x.I.alt[j] >= 2), 'sesler çakışıyor');
   }
 });
+sina('gün anahtarı ve gün ekleme ay ve yıl sınırında', (o) => {
+  esit(o.calistir('[gunAnahtar(new Date(2026, 0, 5)), gunAnahtar(new Date(2026, 11, 31))]'), ['2026-01-05', '2026-12-31']);
+});
 sina('karma üretici: istenen sayıda soru, her üreticinin payı ve bütün biçimleri', (o) => {
   const L = o.calistir('var U = (ad, b) => n => Array.from({ length: n }, (_, i) => ad + b[i % b.length]), K = ykKarma([U("a", ["1", "2", "3", "4", "5"]), U("b", ["1"]), () => ["c" + Math.ceil(Math.random() * 2)]]); Array.from({ length: 40 }, () => K(10))');
   L.forEach(x => esit(['a', 'b', 'c'].map(h => x.filter(y => y[0] === h).length), [4, 3, 3])); esit(new Set(L.flat()).size, 8);
