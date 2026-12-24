@@ -100,6 +100,12 @@ function aciklamaDenet(q) {
   if (/^Sadece 7\. derece$/.test(ip) && !/armonik/i.test(sor)) H.push('ipucu armonik diyor, soru demiyor: ' + sor);
   if (/^6\. ve 7\. dereceler$/.test(ip) && !/melodik/i.test(sor)) H.push('ipucu melodik diyor, soru demiyor: ' + sor);
   if (yon && tn && tn.s && (tn.s > 0) !== (yon === 'diyez')) H.push('ipucu tona uymuyor: ' + sor + ' | ' + ip);
+  const alt = duz(q.alt).toLocaleLowerCase('tr'), dom = /alt dominant/.test(alt) ? -1 : /dominant/.test(alt) ? 1 : 0;
+  if (dom && ((/^(Tam beşli yukarı|Dominant:)/.test(ip) && dom < 0) || (/^(Tam beşli aşağı|Alt dominant:)/.test(ip) && dom > 0))) H.push('ipucu dominantı karıştırıyor: ' + sor + ' | ' + ip);
+  if (/karar sesine klavyede/.test(alt) && /minör/.test(alt) !== /^Önce majör tonu bul/.test(ip)) H.push('ipucu öbür tonu anlatıyor: ' + sor + ' | ' + ip);
+  const dizi = duz((q.soru && q.soru.metin) || '').match(/^(.+ majör) dizisi/), di = dizi && tonAd(dizi[1]);
+  if (di && di.s && /(Diyez|Bemol) sırası/.test(ip) && (di.s > 0) !== /Diyez sırası/.test(ip)) H.push('ipucu öbür işaretlerin sırasını veriyor: ' + sor);
+  if (/Bolâhenk’te Rast = Re/.test(ip) && /Bolâhenk Neyi/.test(sor)) H.push('ipucu öbür ahengi anlatıyor: ' + sor);
   if (/beşli mü\?|dörtlü mi\?/.test(sor)) H.push('soru eki yanlış: ' + sor);
   if (yon && !new RegExp('\\d ' + yon).test(duz(q.aciklama))) H.push('ipucu öbür işaretlerden söz ediyor: ' + ip);
   return H;
