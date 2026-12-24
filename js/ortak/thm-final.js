@@ -6,7 +6,7 @@
   const d = typeof ORTAK !== 'undefined' && ORTAK.thm;
   if (!d) return;
   d.final = { ilk: 7, soru: 10 };
-  d.kaynak += '<br><b>Final (7–11):</b> S. Şenel, “Cumhuriyet Dönemi’nde Türk Halk Müziği Araştırmaları” (<i>Folklor/Edebiyat</i> 17, 1999; eldeki tarama s. 99–118) · C. V. Kaya, “Türk Halk Müziği Derleme Çalışmaları Tarihçesi” (<i>Bir Dünya Müzik</i>) · H. T. Sümbüllü, “Ayak Problemi” (2006) · F. B. Eroğlu, “Yöre, Üslûp ve Tavır” (<i>Türük</i>, 2014). Önem puanları tahmindir, hocanın puanı değildir.';
+  d.final.kaynak = 'Kaynaklar: S. Şenel, “Cumhuriyet Dönemi’nde Türk Halk Müziği Araştırmaları” (<i>Folklor/Edebiyat</i> 17, 1999; eldeki tarama s. 99–118) · C. V. Kaya, “Türk Halk Müziği Derleme Çalışmaları Tarihçesi” (<i>Bir Dünya Müzik</i>) · H. T. Sümbüllü, “Ayak Problemi” (2006) · F. B. Eroğlu, “Yöre, Üslûp ve Tavır” (<i>Türük</i>, 2014). Önem puanları tahmindir, hocanın puanı değildir.';
   const F = [
 // ---------------------------------------------------------------- 7
 { no: 7, ad: 'Halk müziği araştırmalarının doğuşu',
@@ -100,7 +100,7 @@
 // ---------------------------------------------------------------- 10
 { no: 10, ad: 'Ayak problemi: ayak mı, makam mı?',
   ozet: [
-    ['🎯 Bu ünitede asıl mesele', '<p class="pin">“<b>Ayak</b>” halk müziğinde <b>dizi adı</b> olarak kullanılıyor; ama âşıklık geleneğinde <b>kafiye (uyak)</b> demek ve makamı da tam karşılamıyor. Sümbüllü’nün önerisi: ayak yerine <b>“makam dizisi”</b> demek ya da doğrudan <b>makam adını</b> kullanmak (Hicaz türkü, Uşşak türkü).</p><p>4. ünitede ayağın anlamlarını görmüştün; burada konu <b>terim tartışmasıdır</b>.</p>'],
+    ['🎯 Bu ünitede asıl mesele', '<p class="pin">“<b>Ayak</b>” halk müziğinde <b>dizi adı</b> olarak kullanılıyor; ama âşıklık geleneğinde <b>kafiye (uyak)</b> demek ve makamı da tam karşılamıyor. Sümbüllü’nün önerisi: ayak yerine <b>“makam dizisi”</b> demek ya da doğrudan <b>makam adını</b> kullanmak (Hicaz türkü, Uşşak türkü).</p><p>Ayağın anlamlarını vizede (4. ünite) görmüştün; burada konu <b>terim tartışmasıdır</b>.</p>'],
     ['Âşık edebiyatında ayak', '<p class="pin">Âşık edebiyatında ayak <b>söz unsurudur: kafiye</b>. Ezgi unsuru değildir.</p><ul><li>Âşıklar ezgi için <b>“makam”</b> ya da <b>“hava”</b> der. Bu da klasik makam değil, ustadan öğrenilen <b>hazır ezgi kalıbıdır</b>.</li><li><b>Süleyman Şenel</b>, Kastamonu araştırmasında ayağın müzikte de başta, ortada, sonda gelen bir <b>“musiki kafiyesi”</b> gibi kullanıldığını saptar.</li><li>19. yüzyıl <b>İstanbul ve Kastamonu</b> âşık fasıllarında klasik makamlar ağır basar. <b>Doğu Anadolu</b> ve Adana’da halk diliyle âşık tarzı öne çıkar; Doğu’da hikâye anlatma geleneği de önemlidir.</li></ul>'],
     ['Halk müziğinde ayak', '<p>Halk müziğinde belirli karakteristik sesleri taşıyan <b>dizi gruplarına</b> ayak denir (Emnalar): <b>Kerem, Garip, Misket, Müstezat, Bozlak, Kalenderî, Maya, Hüseynî, Azerî</b> ayağı gibi.</p><p><b>Sorun:</b> araştırmacılar anlaşamıyor. Aynı <b>Kerem ayağı</b> için farklı uzmanlar farklı dizi gösteriyor; Hoşsu ile Coşkun’un ayak listeleri de birbirini tutmuyor.</p><p><b>Ümit Kaynar</b> ise ayağı yalnız dizi saymaz: “ağız” ve “tavır” ile birlikte bir <b>ezgisel yapı</b> olarak görür.</p>'],
     ['Makam neden daha geniş?', '<p class="pin">Makam yalnız dizi değildir: <b>karar sesi, güçlü, yeden, asma kalışlar, dizi ve seyir</b> birlikte makamı kurar.</p><p>Ayak bunların hepsini karşılamaz. Bu yüzden Sümbüllü doğrudan “ayak = makam” demez, <b>“makam dizisi”</b> der. Yöresel özellikler için ek açıklamalar da gerekebilir.</p>'],

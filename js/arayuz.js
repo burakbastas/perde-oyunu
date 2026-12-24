@@ -654,8 +654,8 @@ function hakkinda() {
 }
 function yenilikler() {
   sayfa('🆕 Yenilikler', h('div', { class: 'metinSayfa', html:
-    '<h3>Sürüm 0.38</h3><ul>' +
-    '<li>🪕 <b>THM Bilgisi: final konuları.</b> Öğren → Ortak dersler’de beş yeni ünite, konu kartları ve önem puanlı 50 soru. 10 soruluk final provası da var.</li></ul>' +
+    '<h3>Sürüm 0.39</h3><ul>' +
+    '<li>🪕 <b>THM Bilgisi: final konuları.</b> Öğren → Ortak dersler’de beş yeni ünite, konu kartları ve önem puanlı 50 soru. 10 soruluk final provası da var. Vize ve final artık ayrı sekmelerde.</li></ul>' +
     '<h3>Sürüm 0.37</h3><ul>' +
     '<li>🎼 <b>Batı dikte aracı.</b> Öğren → Araçlar’da ya da Kulak eğitimi → Batı müziği’nde. Do–Re ile başlayıp ses ses oktava, sonra La minöre, yarım seslere (♯ ♭ ♮) ve iki sesli dikteye uzanan 17 kademe. Serbest çalışmada ses sayısını, uzunluğu, tartımı ve soru tiplerini sen seçersin.</li>' +
     '<li>🎯 Yeni soru tipleri: kadanstan sonra “Bu ses hangisi?”, ezginin çizgisi, iki ses birlikte hangi aralık.</li></ul>' +
