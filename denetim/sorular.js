@@ -64,6 +64,8 @@ function sorulariCoz(o, tur, secenek) {
         if (secenek.erken && S.hatalar.length) return S;
         const yazi = [q.soru && q.soru.metin, q.alt, q.dogruMetin, q.aciklama, q.ipucu, q.formul].concat((q.siklar || []).map(x => x.metin)).join(' ');
         if (/\?/.test(q.formul || '')) hata(s, q, 'formülde bilinmeyen aralık: ' + q.formul);
+        const et = ((q.soru && q.soru.porte && q.soru.porte.etiketler) || []).filter(x => /^\d+$/.test(x));   // portede sıra numaraları
+        if (et.length > 2 && et.some((x, i) => +x !== i + 1)) hata(s, q, 'sıra numaraları yanlış: ' + et.join());
         if (/undefined|NaN|\[object|\bnull\b/.test(yazi)) hata(s, q, 'bozuk metin: ' + yazi.slice(0, 80));
         calmaDenet(q).concat(ezgiKurali(q)).forEach(m => hata(s, q, m)); if (ipucuSoyluyor(q)) hata(s, q, 'ipucu cevabı söylüyor: ' + q.ipucu);
         if (secenek.zarf !== false) zarfDenet(s.id, q).forEach(m => hata(s, q, m));

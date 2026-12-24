@@ -24,6 +24,8 @@ function kuram(o, H) {
   es(al('USULLER.map(u => [u.id, u.ad, u.zaman, u.olaylar.map(v => [v.s, v.u / u.birim, v.sap]), u.olaylar.map(v => v.hece).join(" "), (u.birlesim || []).map(b => USUL[b].ad).join(" + ")])').sort(), Object.values(B.usul).map(u => [u.id, u.ad, u.zaman, u.vurus.map(v => [v.s, v.z, v.sap]), u.hece, u.birlesim]).sort(), 'usuller');
   es(al('Object.values(MAKAM).filter(m => m.ust2).map(m => [m.id, m.ust2, !!m.donanimYazilmaz])'), [['buselik', ['d-kurdi', 'Hüseyni'], true]], 'ikinci diziler');
   es(al('Object.values(AHENK).map(a => [a.id, AH_YARIM[a.id]])').sort(), Object.values(B.ahenk).map(a => [a.id, a.yarim]).sort(), 'ahenkler');
+  const KOMA7 = { Do: 0, Re: 9, Mi: 18, Fa: 22, Sol: 31, La: 40, Si: 49 };   // Bolâhenk'te Rast Re'den duyulur; öbürleri o kadar koma pest
+  es(al('Object.entries(AH_KOMA)').sort(), Object.values(B.ahenk).filter(a => al('AH_KOMA')[a.id] !== undefined).map(a => [a.id, (KOMA7.Re - KOMA7[a.rast] + 53) % 53]).sort(), 'ahenk örneklerinin koması');
   es(al('HARF_ARALIK_TABLOSU').replace(/<[^>]+>/g, ' ').match(/\d+/g).map(Number), [9, 9, 4, 9, 9, 9, 4], 'harfler arası koma tablosu');
   es(al('HARF_ARALIK_TABLOSU').match(/<b>[^<]+/g).map(x => x.slice(3)), ['Do–Re', 'Re–Mi', 'Mi–Fa', 'Fa–Sol', 'Sol–La', 'La–Si', 'Si–Do'], 'harfler arası koma tablosu adları');
   es(Object.values(B.cesni).every(c => al('CESNI_KARARLAR').includes(c.yer)), true, 'çeşni yerleri şıklarda');

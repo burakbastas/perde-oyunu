@@ -284,6 +284,7 @@ sina('jokerler: bedel, sınır ve etkileri', () => {
   esit(o.calistir('var k0 = TUR.k; J("atla"); [TUR.k - k0, TUR.atlanan, cuzdan(), TUR.jokerSay]'), [1, 1, 13, 3]); esit(o.calistir('J("ipucu"); cuzdan()'), 13, 'dördüncü joker');
   esit(o.calistir('DURUM.harcanan = 0; DURUM.bonus = 1; seviyeBaslat(__s); J("yarim"); [cuzdan(), TUR.jokerSay]'), [1, 0], 'parası yetmeyen');
   esit(o.calistir('DURUM.harcanan = 0; DURUM.bonus = 2; seviyeBaslat(__s); TUR.sorular = __secim(__s).filter(q => q.siklar.length === 4); soruGoster(); J("yarim"); [cuzdan(), TUR.jokerSay]'), [0, 1], 'parası tam yeten');
+  esit(o.calistir('JOKERLER.map(j => [j.id, j.maliyet])'), [['yarim', 2], ['ipucu', 1], ['atla', 2], ['kalp', 3]], 'bedeller');
 });
 sina('jokerli tur en çok 2 yıldız', () => { const o = yukle({}, { tohum: 5 }); o.calistir(OYNA + 'DURUM.bonus = 9; seviyeBaslat(__s); TUR.sorular = __secim(__s); soruGoster(); jokerKullan(JOKERLER[0]); __oyna(i => true)'); esit(o.calistir('yildizOf(__s.id)'), 2); });
 sina('kalp sayısı karar sayısına göre', (o) => {
