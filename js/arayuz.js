@@ -664,8 +664,9 @@ function yenilikler() {
     '<li>〰️ <b>Yeni ünite: Seyir.</b> Makam dalında çıkıcı, inici ve inici-çıkıcı seyir; yarım karar ve tam karar.</li>' +
     '<li>🎹 <b>Yeni ünite: Yarım ses ve tam ses.</b> Batı Teorisi’nde aralıklardan önce: klavyede adımlar, diyez ve bemol, majör dizi.</li>' +
     '<li>🥁 <b>Süreleri say.</b> Tartım ünitelerinde yeni seviye: ölçüyü tamamlayan kalıbı dinlemeden, sayarak bul.</li>' +
+    '<li>📚 <b>Türk Müziği Kültürü ve THM Bilgisi (vize)</b> testlerine 60 yeni soru.</li>' +
     '<li>🔁 <b>Tekrar</b> soruları artık yalnız o ana dek öğrendiklerinden seçilir.</li>' +
-    '<li>🔎 Soruların hepsi yeniden gözden geçirildi; iki doğru cevabı olan ya da konusu gelmeden sorulan sorular düzeltildi. Bitirdiğin üniteler ve ünvanın aynen duruyor.</li></ul>' +
+    '<li>🔎 Soruların hepsi yeniden gözden geçirildi; iki doğru cevabı olan, konusu gelmeden sorulan ya da şıklarından belli olan sorular düzeltildi. Bitirdiğin üniteler ve ünvanın aynen duruyor.</li></ul>' +
     '<h3>Sürüm 0.39</h3><ul>' +
     '<li>🪕 <b>THM Bilgisi: final konuları.</b> Öğren → Ortak dersler’de beş yeni ünite, konu kartları ve önem puanlı 50 soru. 10 soruluk final provası da var. Vize ve final artık ayrı sekmelerde.</li></ul>' +
     '<h3>Sürüm 0.37</h3><ul>' +
