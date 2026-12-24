@@ -131,7 +131,7 @@ function kmDYSorusu() {
 }
 // Tablonun boş hücresi: satırın biri "?"
 function kmEksikHucre() {
-  const v = rastgele(KM5()), alan = rastgele(['koma', 'harf', 'ad']);
+  const v = rastgele(KM5()), alan = rastgele(v.ad === 'Koma' ? ['koma', 'harf'] : ['koma', 'harf', 'ad']);   // "1 koma" yazarken adını sormak cevabı söyler
   const satir = kmSatirMetni(v, alan, '?').replace('? koma', '? koma').replace('harf ?', 'harf ?');
   const tum = alan === 'koma' ? KM5().map(function (x) { return kmKoma(x) + ' koma'; }) : alan === 'harf' ? KM5().map(function (x) { return x.kod; }) : KM5().map(function (x) { return x.ad; });
   const dogru = alan === 'koma' ? kmKoma(v) + ' koma' : alan === 'harf' ? v.kod : v.ad;

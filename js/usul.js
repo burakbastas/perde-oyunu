@@ -232,7 +232,7 @@ function usulAciklama(u) {
 }
 // gerek: sorunun geçtiği usuller; soru ancak bu usuller öğretildikten sonra sorulur
 const USUL_BILGI = [
-  { s: '“Düüm” yazılışındaki uzatma neyi gösterir?', d: 'Vuruşun daha uzun sürdüğünü', y: ['Daha güçlü vurulduğunu', 'Sol elle vurulduğunu', 'Tekrar edildiğini'] },
+  { s: '“Düüm” yazılışındaki uzatma neyi gösterir?', d: 'Vuruşun daha uzun sürdüğünü', y: ['Vuruşun daha güçlü olduğunu', 'Vuruşun sol elle yapıldığını', 'Vuruşun iki kez yapıldığını'] },
   { s: '“Semai 3 zamanlıdır” sözündeki 3 neyi gösterir?', d: 'Bir devirdeki birim sayısını', y: ['Kaç kez tekrarlandığını', 'Kaç düm vurulduğunu', 'Hangi notayla yazıldığını'] },
   { s: 'Bir usulün baştan sona bir kez vurulmasına ne denir?', d: 'Devir', y: ['Zaman', 'Ölçü birimi', 'Mertebe'] },
   { s: 'Usul notasında sapı aşağı olan vuruş nasıl vurulur?', d: 'Sol elle', y: ['Sağ elle', 'İki elle birden', 'Daha kuvvetli'] },
@@ -274,7 +274,7 @@ function usulSoru0(tip, u, havuz) {
     q.dogru = u.id; q.dogruMetin = u.olaylar.map(function (e) { return e.hece; }).join(' ');
   } else if (tip === 'zaman') {
     q.soru = { metin: u.ad }; q.alt = 'Kaç zamanlı bir usul?';
-    const dis = karistir([2, 3, 4, 5, 6, 7, 8, 9, 10].filter(function (x) { return x !== u.zaman; })).slice(0, 3);
+    const dis = karistir([-4, -3, -2, -1, 1, 2, 3, 4].map(function (x) { return u.zaman + x; }).filter(function (x) { return x >= 2; })).slice(0, 3);
     q.siklar = [u.zaman].concat(dis).map(function (x) { return { key: 'z' + x, metin: x + ' zamanlı' }; });
     q.dogru = 'z' + u.zaman; q.dogruMetin = u.zaman + ' zamanlı (' + u.olcu + ')'; q.ipucu = null;
   } else if (tip === 'notaZaman') {

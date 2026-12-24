@@ -177,7 +177,9 @@ function makamSoru(tip, m, havuz) {
     q.soru = { metin: m.altAd + ' + ' + m.ustAd, kucuk: true }; q.alt = 'Bu birleşim hangi makamın dizisi?';
     // 3.5: birleşim portede de görünür; alt parça mavi, üst parça turuncu, birleşme sesi (güçlü) koyu
     q.soru.porte = { notalar: m.dizi.map(function (n, i) { return Object.assign({ renk: i < m.gucluIdx ? 'var(--kobalt)' : i > m.gucluIdx ? 'var(--vurgu)' : null }, n); }), aralik: 33, enAz: 320, kirp: true, ayrac: [] };
-    q.siklar = adSik([m].concat(makamCeldirici(m, havuz, 3, parcaAnahtar)));
+    // Parçanın adını taşıyan makam (Uşşak Dörtlüsü → Uşşak) hep şıklarda: ad benzerliğinden seçmek yetmesin
+    const cel = makamCeldirici(m, havuz, havuz.length, parcaAnahtar), adli = cel.filter(function (x) { return q.soru.metin.indexOf(x.ad + ' ') >= 0; });
+    q.siklar = adSik([m].concat(benzersiz(adli.concat(cel), function (x) { return x.id; }).slice(0, 3)));
     q.dogru = m.id; q.dogruMetin = m.ad;
   } else if (tip === 'karar' || tip === 'guclu' || tip === 'yeden') {
     const ad = { karar: 'karar', guclu: 'güçlü', yeden: 'yeden' }[tip];

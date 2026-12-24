@@ -396,7 +396,8 @@ function ysMajorYerSorusu() {
     { soru: { porte: { notalar: D, aralik: 34, etiketler: D.map(function (x, j) { return String(j + 1); }) } } });
 }
 function ysMajorEksikSorusu() {
-  const D = majorDizi(rastgele(YS_TONLAR)), i = 1 + Math.floor(Math.random() * 6), n = D[i];
+  const D = majorDizi(rastgele(YS_TONLAR)), isaretli = [1, 2, 3, 4, 5, 6].filter(function (j) { return D[j].a; });
+  const i = isaretli.length && Math.random() < 0.6 ? rastgele(isaretli) : 1 + Math.floor(Math.random() * 6), n = D[i];
   const yan = [null, '#', 'b'].filter(function (a) { return a !== (n.a || null); }).map(function (a) { return { h: n.h, o: n.o, a: a }; });
   const komsu = [D[i - 1], D[i + 1]].map(function (x) { return { h: x.h, o: x.o, a: x.a ? null : i % 2 ? 'b' : '#' }; }).filter(function (x) { return (yarimOf(x) - yarimOf(n)) % 12 !== 0; });
   return ykSecim({ oge: 'b:y:major', soru: D.map(function (x, j) { return j === i ? '?' : batiAd(x, true); }).join(' '), alt: batiAd(D[0]) + ' majör dizisinde boş yere hangi nota gelir?', dogru: batiAd(n, true),

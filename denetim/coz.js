@@ -62,7 +62,7 @@ const kural = (yer, re, f) => R.push({ yer, re, f });
 // ---- Koma ----
 const isaretten = c => { for (const ad in B.ISARET) { const i = B.ISARET[ad].indexOf(c); if (i >= 0) return { ar: aralikBul(x => x.ad === ad), yon: i ? '-' : '+' }; } };
 const glif = x => x.glif.codePointAt(0);
-kural('alt', /^Her kutu bir koma\. Boyalı aralık hangisi/, (q, s, m, sp) => aralikBul(x => x.ad === s.key && T(s) === x.ad && esit(sp(q.soru).cetvel, x.k.split(' - ').map(Number))));
+kural('alt', /^Boyalı kutuları say\. Bu hangi aralık/, (q, s, m, sp) => aralikBul(x => x.ad === s.key && T(s) === x.ad && esit(sp(q.soru).cetvel, x.k.split(' - ').map(Number))));
 kural('alt', /^Hangi aralıktır\?$/, (q, s) => aralikBul(x => x.ad === T(s) && x.k + ' koma' === M(q)));
 kural('alt', /^Simgesi \(harfi\)/, (q, s) => aralikBul(x => x.kod === T(s) && x.ad === M(q)));
 kural('alt', /^Bu simge hangi aralığı/, (q, s) => aralikBul(x => x.ad === T(s) && x.kod === M(q)));

@@ -63,10 +63,10 @@ function kmCetvelSVG(v, toplam) {
 }
 function kmCetvelSoru(tip, havuz) {
   const v = rastgele(havuz), toplam = havuz.some(function (x) { return x.koma[0] > 9; }) ? 13 : 9;
-  const q = { oge: v.oge, tip: 'secim', aciklama: kmAciklama(v), ipucu: 'Kutuları say: her kutu bir koma. Simge harfi: ' + v.kod };
+  const q = { oge: v.oge, tip: 'secim', aciklama: kmAciklama(v), ipucu: 'Her kutu bir birimdir. Simge harfi: ' + v.kod };
   const dis = karistir(havuz.filter(function (x) { return x !== v; }).concat(KM_VERI.filter(function (x) { return x !== v && havuz.indexOf(x) < 0 && x.koma[0] <= toplam; }))).slice(0, 3);
   if (tip === 'cetvelAd') {
-    q.soru = { svg: function () { return kmCetvelSVG(v, toplam); } }; q.alt = 'Her kutu bir koma. Boyalı aralık hangisi?';
+    q.soru = { svg: function () { return kmCetvelSVG(v, toplam); } }; q.alt = 'Boyalı kutuları say. Bu hangi aralık?';
     q.siklar = [v].concat(dis).map(function (x) { return { key: x.ad, metin: x.ad }; });
     q.dogru = v.ad; q.dogruMetin = v.ad + ' (' + kmKoma(v) + ' koma)';
   } else {
@@ -112,6 +112,7 @@ function kmSoru0(tip, havuz, agir) {
     return q;
   }
   const o = rastgele(havuz);
+  if (tip === 'komaAd' && o.ad === 'Koma') tip = 'kodAd';   // "1 koma hangi aralıktır?" cevabı kendi söyler; simge harfinden sorulur
   const q = { oge: o.oge, tip: 'secim', aciklama: kmAciklama(o) };
   const adlar = function (v) { return v.ad; };
   if (tip === 'adKoma') {
