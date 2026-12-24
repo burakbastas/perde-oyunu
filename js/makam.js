@@ -274,8 +274,15 @@ function makamUretici(o) {
         m = rastgele(yeni.length && Math.random() < (o.yeniOran || 0.65) ? yeni : havuz);
         if (m !== onceki) break;
       }
-      onceki = m;
       let tip = o.tipler[j % o.tipler.length];
+      // Makamların çoğunda karar Dügâh, güçlü Neva'dır. Hep aynı cevap ezberlenmesin: soruların yarısında önce cevap, sonra makam seçilir
+      const alan = { karar: 'karar', kararPorte: 'karar', guclu: 'guclu', yeden: 'yeden', yedenPorte: 'yeden' }[tip];
+      if (alan && Math.random() < 0.5) {
+        const deger = rastgele(benzersiz(havuz.map(function (x) { return x[alan]; })));
+        const uygun = havuz.filter(function (x) { return x[alan] === deger && x !== onceki; });
+        if (uygun.length) m = rastgele(uygun);
+      }
+      onceki = m;
       if (tip === 'donanimMakam' && m.donanimYazilmaz) tip = 'makamDonanim';
       if (tip === 'makamDonanim' && m.donanimYazilmaz) tip = 'parcaAd';
       L.push(makamSoru(tip, m, havuz));

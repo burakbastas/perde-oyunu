@@ -239,20 +239,20 @@ function usDYSorusu(ids) {
 // DÖRTLÜ-BEŞLİ
 // =====================================================
 function dbFarkSorusu(ids) {
-  const ciftler = [], H = ids ? cesniler(ids) : CESNILER;
+  // Önce fark kümesi (hangi aralıklar), sonra çift seçilir: yoksa neredeyse her soruda cevap "1. ve 2." olur
+  const H = ids ? cesniler(ids) : CESNILER, kume = {};
   H.forEach(function (a) { H.forEach(function (b) {
-    if (a.id < b.id && a.araliklar.length === b.araliklar.length) {
-      const f = a.araliklar.map(function (x, i) { return x !== b.araliklar[i]; });
-      if (f.filter(Boolean).length === 1 || (f.filter(Boolean).length === 2 && f[0] && f[1])) ciftler.push([a, b, f]);
-    }
+    if (a.id >= b.id || a.araliklar.length !== b.araliklar.length) return;
+    const f = a.araliklar.map(function (x, i) { return x !== b.araliklar[i] ? i + 1 : 0; }).filter(Boolean).join('');
+    if (f) (kume[f] = kume[f] || []).push([a, b]);
   }); });
-  const c = rastgele(ciftler), a = c[0], b = c[1], f = c[2];
-  const dogruIdx = f.map(function (x, i) { return x ? i + 1 : 0; }).filter(Boolean);
-  const dogru = dogruIdx.map(function (i) { return i + '.'; }).join(' ve ') + ' aralıkta';
-  const sec = [];
-  for (let i = 1; i <= a.araliklar.length; i++) sec.push(i + '. aralıkta');
-  if (dogruIdx.length === 2) sec.push('1. ve 3. aralıkta', '2. ve 3. aralıkta');
-  const q = ykSecim({ oge: a.oge, soru: a.ad + ' ile ' + b.ad, alt: 'Farkı bul: hangi aralıkta ayrılırlar?', dogru: dogru, yanlislar: ykKaristirAl(sec.filter(function (x) { return x !== dogru; }), 3),
+  const f = rastgele(Object.keys(kume)), c = rastgele(kume[f]), a = c[0], b = c[1], n = a.araliklar.length;
+  const yaz = function (k) { return k.length === n ? 'Bütün aralıklarda' : k.length === 1 ? 'Yalnız ' + k + '. aralıkta' : k.split('').slice(0, -1).join('., ') + '. ve ' + k.slice(-1) + '. aralıkta'; };
+  const dogru = yaz(f), hepsi = '1234'.slice(0, n);
+  const benzer = Object.keys(kume).filter(function (k) { return k !== f && kume[k][0][0].araliklar.length === n; });
+  const ek = ['12', '23', '13', hepsi].filter(function (k) { return k !== f && benzer.indexOf(k) < 0; });
+  const yan = karistir(benzer).concat(karistir(ek)).slice(0, 3);
+  const q = ykSecim({ oge: a.oge, soru: a.ad + ' ile ' + b.ad, alt: 'Farkı bul: hangi aralıkta ayrılırlar?', dogru: dogru, yanlislar: yan.map(yaz),
     aciklama: '<b>' + a.ad + '</b>: ' + a.formul + '<br><b>' + b.ad + '</b>: ' + b.formul });
   q.dinleSecenek = { cesniler: [a.id, b.id] };   // 3.1.1: ikisi aynı perdeden, isteğe bağlı
   return q;
@@ -289,13 +289,17 @@ function dbSinifSorusu(ids) {
 // ids: bu seviyeye kadar öğretilen makamlar
 function mkTemel(ids) { return (ids ? makamlar(ids) : MAKAMLAR).filter(function (m) { return m.dizi; }); }
 function mkFarkSorusu(ids) {
-  const L = mkTemel(ids), ciftler = [];
+  const L = mkTemel(ids), kume = { alt: [], ust: [], iki: [] };
+  const ayni = function (x, y) { return x[0] === y[0] && x[1] === y[1]; };
   L.forEach(function (a) { L.forEach(function (b) {
-    if (a.id < b.id && (a.alt[0] === b.alt[0] && a.alt[1] === b.alt[1]) !== (a.ust[0] === b.ust[0] && a.ust[1] === b.ust[1])) ciftler.push([a, b]);
+    if (a.id >= b.id) return;
+    const al = ayni(a.alt, b.alt), us = ayni(a.ust, b.ust);
+    if (al !== us) kume[al ? 'ust' : 'alt'].push([a, b]);
+    else if (!al && a.karar === b.karar) kume.iki.push([a, b]);   // kararı aynı olduğu hâlde iki parçası da başka
   }); });
-  const c = rastgele(ciftler), a = c[0], b = c[1];
-  const altAyni = a.alt[0] === b.alt[0] && a.alt[1] === b.alt[1];
-  const dogru = altAyni ? 'Üst çeşnide' : 'Alt çeşnide';
+  const nerede = rastgele(['alt', 'ust', 'iki'].filter(function (k) { return kume[k].length; }));
+  const c = rastgele(kume[nerede]), a = c[0], b = c[1];
+  const dogru = { alt: 'Alt çeşnide', ust: 'Üst çeşnide', iki: 'İkisinde de' }[nerede];
   return ykSecim({ oge: a.oge, soru: a.ad + ' ile ' + b.ad, alt: 'Farkı bul: dizileri nerede ayrılır?', dogru: dogru, yanlislar: ['Alt çeşnide', 'Üst çeşnide', 'Hiç ayrılmaz', 'İkisinde de'],
     aciklama: '<b>' + a.ad + '</b>: ' + a.altAd + ' + ' + a.ustAd + '<br><b>' + b.ad + '</b>: ' + b.altAd + ' + ' + b.ustAd });
 }

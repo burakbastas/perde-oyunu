@@ -158,6 +158,12 @@ function cesniUretici(o) {
         c = rastgele(yeni.length && Math.random() < (o.yeniOran || 0.6) ? yeni : havuz);
         if (c !== onceki) break;
       }
+      // Yeri çoğunlukla Dügâh: soruların yarısında önce yer, sonra çeşni seçilir ki cevap hep aynı olmasın
+      if (o.tipler[j % o.tipler.length] === 'adKarar' && Math.random() < 0.5) {
+        const yer = rastgele(benzersiz(havuz.map(function (x) { return x.yer; })));
+        const uygun = havuz.filter(function (x) { return x.yer === yer && x !== onceki; });
+        if (uygun.length) c = rastgele(uygun);
+      }
       onceki = c;
       L.push(cesniSoru(o.tipler[j % o.tipler.length], c, havuz, Math.min(sikSay || 4, havuz.length + (o.tipler[j % o.tipler.length] === 'adFormul' || o.tipler[j % o.tipler.length] === 'adKarar' ? 4 : 0))));
     }

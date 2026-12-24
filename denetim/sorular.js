@@ -53,6 +53,7 @@ function sorulariCoz(o, tur, secenek) {
   const birimler = o.calistir('(' + JSON.stringify(DALLAR) + ').map(d => gercekUniteler(d)).flat()');
   const hata = (s, q, m) => { if (S.hatalar.length < 400) S.hatalar.push([s.id, m + ' | ' + ((q.soru && q.soru.metin) || '(çizim)') + ' | ' + (q.alt || '')]); };
   if (secenek.arac !== false) birimler.push({ seviyeler: o.calistir(ARACLAR) });
+  const cevap = {};   // aynı kalıptaki farklı soruların hepsinin cevabı aynıysa soru bir şey ölçmez
   for (const u of birimler) for (const s of u.seviyeler) {
     if (secenek.seviye && !secenek.seviye.test(s.id) || secenek.sec && !secenek.sec.includes(s.id)) continue;
     for (let t = 0; t < (s.arac ? Math.ceil(tur / 4) : tur); t++) {
@@ -68,6 +69,7 @@ function sorulariCoz(o, tur, secenek) {
         if (secenek.zarf !== false) zarfDenet(s.id, q).forEach(m => hata(s, q, m));
         try {
           aciklamaDenet(q).forEach(m => hata(s, q, m));
+          if (q.tip === 'secim' && q.soru.metin && q.alt && !s.arac) { const c = cevap[u.id + '|' + q.alt] = cevap[u.id + '|' + q.alt] || { s, q, n: 0, soru: new Set(), dogru: new Set() }; c.n++; c.soru.add(q.soru.metin); c.dogru.add(q.dogruMetin); }
           if (q.tip === 'secim') {
             const K = q.siklar.map(x => x.key);
             if (!K.includes(q.dogru)) hata(s, q, 'doğru cevap şıklarda yok');
@@ -88,6 +90,7 @@ function sorulariCoz(o, tur, secenek) {
     }
     if (secenek.sonra) secenek.sonra(s.id);
   }
+  Object.values(cevap).forEach(c => { if (c.n >= 25 && c.soru.size >= 4 && c.dogru.size === 1) hata(c.s, c.q, 'cevap hep aynı: ' + [...c.dogru][0]); });
   return S;
 }
 module.exports = { sorulariCoz, DALLAR, ARACLAR };

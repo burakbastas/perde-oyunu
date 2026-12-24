@@ -164,7 +164,7 @@ kural('soru', /^👂 Hangisi (.+)\?$/, (q, s, m) => {
 });
 kural('soru', /^👂 İkincide kaçıncı ses/, (q, s) => { const [a, b] = q.dinle.parcalar.map(p => sayiKume(sesK(p))), i = +T(s).split('.')[0] - 1; return a[i] !== b[i]; });
 kural('alt', /eksik perde hangisi/, (q, s) => { const t = M(q).split(' · '), k = calinan(q.dinle.parcalar[0]); if (!t.every((x, i) => x === '❓' || perde[x].k === k[i])) throw new Error('görünen perdeler çalınanla tutmuyor'); return perde[T(s)].k === k[t.indexOf('❓')]; });
-kural('alt', /^Farkı bul: hangi aralıkta/, (q, s) => { const [a, b] = M(q).split(' ile ').map(cAd); const L = a.formul.split('').map((x, i) => x !== b.formul[i] ? i + 1 : 0).filter(Boolean); return T(s) === L.map(i => i + '.').join(' ve ') + ' aralıkta'; });
+kural('alt', /^Farkı bul: hangi aralıkta/, (q, s) => { const [a, b] = M(q).split(' ile ').map(cAd); const L = a.formul.split('').map((x, i) => x !== b.formul[i] ? i + 1 : 0).filter(Boolean); return (T(s) === 'Bütün aralıklarda' ? a.formul.split('').map((x, i) => i + 1) : T(s).match(/\d/g).map(Number)).join() === L.join(); });
 const cesniHata = (q, s) => { const c = cAd(M(q)), k = calinan(q.dinle.parcalar[0]), i = +T(s).split('.')[0] - 1; let t = 0; c.aralik.slice(0, i).forEach(x => { t += x; }); return k[i] - k[0] !== t; };
 kural('alt', /yazılandan bir notada farklı/, cesniHata);
 kural('alt', /dizisi · Renkli (\d) ses hangi/, (q, s) => { const L = notalar(q.soru).filter(n => n.renk).map(koma); return cAra(fark(L)) === cAra(cAd(T(s)).aralik); });
