@@ -812,6 +812,7 @@ svg.ritim.tartim2 { max-height: 110px; }
 .hbCizim { overflow-x: auto; margin-bottom: 8px; }
 .hbCizim svg { max-width: 100%; height: auto; }
 .hbTablo { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.hbTablo.hbDar { font-size: 12.5px; }
 .hbTablo th { position: sticky; top: 0; background: var(--kart); text-align: left; font-size: 12px; color: var(--soluk); padding: 6px 4px; border-bottom: 2px solid var(--cizgi); }
 .hbTablo td { padding: 6px 4px; border-bottom: 1px solid var(--cizgi); vertical-align: middle; }
 .hbCal { border: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--safran); color: #1a1a1a; font-weight: 900; cursor: pointer; }

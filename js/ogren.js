@@ -23,12 +23,21 @@ const SOZLUK = [
   { k: 'çeşni', ad: 'Çeşni', t: 'Bir dörtlü ya da beşlinin melodik rengi; makamların yapı taşı.' },
   { k: 'makam', ad: 'Makam', t: 'Bir dizi, karar, güçlü, yeden ve seyir kurallarıyla belirlenen ezgi düzeni.' },
   { k: 'karar', ad: 'Karar', t: 'Makamın durduğu, bittiği perde (durak).' },
-  { k: 'güçlü', ad: 'Güçlü', t: 'Makam dizisinde iki parçanın birleştiği, kararın ardından en önemli perde.' },
+  { k: 'tam karar', ad: 'Tam karar', t: 'Ezginin karar perdesinde bitmesi.' },
+  { k: 'yarım karar', ad: 'Yarım karar', t: 'Ezginin güçlü perdesinde durması. Cümle bitmiş gibi olur ama devamı beklenir.' },
+  { k: 'asma karar', ad: 'Asma karar', t: 'Karar ve güçlü dışındaki bir perdede yapılan kısa kalış. Hangi perdelerde yapılacağı makama göre değişir; makamın rengini bu kalışlar belirginleştirir.' },
+  { k: 'güçlü', ad: 'Güçlü', t: 'Kararın ardından makamın en önemli perdesi. Çoğu makamda dizinin iki parçasının birleştiği yerdedir; Muhayyer gibi inici makamlarda çoğunlukla tiz bölgededir.' },
   { k: 'yeden', ad: 'Yeden', t: 'Kararın hemen altındaki, karara çeken ses.' },
   { k: 'donanım', ad: 'Donanım', t: 'Dizide sürekli kullanılan değiştirme işaretlerinin anahtarın yanına yazılması.' },
   { k: 'seyir', ad: 'Seyir', t: 'Ezginin makam içinde izlediği yol: çıkıcı, inici ya da inici-çıkıcı.' },
   { k: 'göçürme', ad: 'Göçürme', t: 'Bir dörtlüyü, beşliyi ya da makam dizisini aralıklarını bozmadan başka bir perdeye taşımak.' },
   { k: 'şed', ad: 'Şed', t: 'Başka bir perdeye göçürülmüş makam.' },
+  { k: 'geçki', ad: 'Geçki', t: 'Ezginin bir makamdan başka bir makama geçmesi. Kısa sürüp ilk makama dönebilir ya da yeni makamda kalabilir.' },
+  { k: 'genişleme', ad: 'Genişleme', t: 'Ezginin sekiz sesli dizinin altına ya da üstüne taşması. Çıkıcı makamlar daha çok pest tarafa, inici makamlar tiz tarafa genişler.' },
+  { k: 'usul', ad: 'Usul', t: 'Kuvvetli ve hafif vuruşların belli bir düzende sıralanıp tekrar etmesi; eserin ritim kalıbı.' },
+  { k: 'düm', ad: 'Düm ve tek', t: 'Usul vuruşlarının heceleri. Düm kalın sesli, çoğunlukla kuvvetli vuruştur; tek ince sesli, daha hafif vuruştur.' },
+  { k: 'mertebe', ad: 'Mertebe', t: 'Usulün hangi nota birimiyle yazıldığı. 9/8 ile 9/4 aynı usulün iki mertebesidir; birim büyüdükçe usul genellikle ağırlaşır.' },
+  { k: 'ahenk', ad: 'Ahenk', t: 'Yazılan perdenin gerçekte hangi seste çalınacağını belirleyen düzen. Ahenk değişince yazı aynı kalır, duyulan yükseklik değişir.' },
   { k: 'arel-ezgi-uzdilek', ad: 'Arel-Ezgi-Uzdilek (AEU)', t: 'Türk müziği eğitiminde kullanılan, 24 perdelik ses sistemi ve işaretler.' }
 ];
 const SOZLUK_IDX = {};
@@ -165,8 +174,8 @@ const OGREN_MODULLERI = [
   ] },
   { id: 'makam', ikon: '🏵️', ad: 'Makam nedir?', baglanti: 'mk1', kartlar: [
     { baslik: 'Dizi', cizim: function () { return h('div', { class: 'kartPorte' }, porteSVG(makamDiziPorte(MAKAM.rast))); },
-      metin: '<p>Bir makamın <b>dizisi</b>, bir beşli ile bir dörtlünün (ya da tersinin) birleşmesidir. Rast makamı = Rast beşlisi + Neva’da Rast dörtlüsü.</p>' },
-    { baslik: 'Karar, güçlü, yeden', metin: '<p><b>Karar</b>: makamın durduğu perde. <b>Güçlü</b>: iki parçanın birleştiği perde. <b>Yeden</b>: kararın hemen altındaki ses.</p><p><b>Donanım</b>: sürekli kullanılan işaretlerin anahtarın yanına yazılması. <b>Seyir</b>: ezginin makam içindeki yolu.</p>',
+      metin: '<p>Basit makamların <b>dizisi</b>, bir beşli ile bir dörtlünün (ya da tersinin) birleşmesidir. Rast makamı = Rast beşlisi + Neva’da Rast dörtlüsü.</p><p>Her makam böyle kurulmaz: Segâh, Hüzzam ve Saba gibi makamlarda birkaç çeşni iç içe geçer.</p>' },
+    { baslik: 'Karar, güçlü, yeden', metin: '<p><b>Karar</b>: makamın durduğu perde. <b>Güçlü</b>: ikinci önemli perde; çoğu makamda iki parçanın birleştiği yer. <b>Yeden</b>: kararın hemen altındaki ses.</p><p><b>Donanım</b>: sürekli kullanılan işaretlerin anahtarın yanına yazılması. <b>Seyir</b>: ezginin makam içindeki yolu.</p>',
       deneme: { soru: 'Rast makamının güçlüsü hangi perde?', siklar: ['Neva', 'Dügâh', 'Gerdâniye'], dogru: 'Neva', aciklama: 'Rast beşlisi Neva’da biter, Rast dörtlüsü orada başlar.' } }
   ] },
   { id: 'gocurme', ikon: '🔁', ad: 'Göçürme', baglanti: null, kartlar: null }   // kartları göçürme dersinden alır
@@ -196,6 +205,8 @@ function hizliBakis(baslangic) {
     return h('table', { class: 'hbTablo' }, h('thead', null, h('tr', null, basliklar.map(function (b) { return h('th', null, b); }))),
       h('tbody', null, satirlar.map(function (r) { return h('tr', null, r.map(function (x) { return h('td', null, x); })); })));
   }
+  // dar ekranda tabloya sığsın: “Rast Beşlisi” yerine “Rast 5’lisi”
+  function kisaCesni(ad) { return ad.replace(' Beşlisi', ' 5’lisi').replace(' Dörtlüsü', ' 4’lüsü'); }
   function ciz() {
     if (typeof ritimDur === 'function') ritimDur();
     bosalt(cipler);
@@ -218,7 +229,9 @@ function hizliBakis(baslangic) {
       govde.appendChild(tablo(['Dörtlü / beşli', 'Aralıklar', 'Yeri'], CESNILER.map(function (c) { return [c.ad, formulGoster(c.formul), c.yer]; })));
       govde.appendChild(h('p', { class: 'kucukNot' }, 'T tanini · K büyük mücenneb · S küçük mücenneb · B bakiye · A artık ikili'));
     } else if (sekme === 'makam') {
-      govde.appendChild(tablo(['Makam', 'Karar', 'Güçlü', 'Seyir', 'Yapı'], MAKAMLAR.map(function (m) { return [h('b', null, m.ad), m.karar, m.guclu, m.seyir || '', m.altAd + ' + ' + m.ustAd]; })));
+      const mt = tablo(['Makam', 'Karar', 'Güçlü', 'Seyir', 'Yapı'], MAKAMLAR.concat(SEDLER).map(function (m) { return [h('b', null, m.ad.replace(/(Muhayyer|Kürdîli)(?=[a-zçğıöşü])/, '$1\u00AD')), m.karar, m.guclu, m.seyir || '', kisaCesni(m.altC.ad) + ' + ' + kisaCesni(m.ustAd)]; }));
+      mt.classList.add('hbDar');
+      govde.appendChild(mt);
     } else if (sekme === 'usul') {
       govde.appendChild(tablo(['Usul', 'Ölçü', 'Vuruşlar', ''], U_HEPSI.map(function (id) {
         const u = USUL[id];

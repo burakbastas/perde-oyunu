@@ -3,7 +3,7 @@
 // =====================================================
 'use strict';
 
-const SURUM = '0.41';
+const SURUM = '0.42';
 const WHATSAPP_NO = '905307302798';
 const UYGULAMA_ADRESI = 'https://burakbastas.github.io/perde-oyunu/';
 const ANAHTAR = 'perdeMacerasiV2';

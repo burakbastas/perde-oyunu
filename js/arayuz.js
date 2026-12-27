@@ -658,6 +658,11 @@ function hakkinda() {
 }
 function yenilikler() {
   sayfa('🆕 Yenilikler', h('div', { class: 'metinSayfa', html:
+    '<h3>Sürüm 0.42</h3><ul>' +
+    '<li>🏵️ <b>Makam kartları.</b> Çargâh, Uşşak, Kürdi ve Hicaz ailesinin dört makamına açıklama eklendi: nerede kalınır, inerken ne değişir.</li>' +
+    '<li>📏 <b>Beş makam daha.</b> Mahur, Hicazkâr, Kürdîlihicazkâr, Nihâvend ve Sultânîyegâh artık Hızlı bakış, Koma dairesi ve Makam karşılaştır’da da var.</li>' +
+    '<li>📖 <b>Sözlük.</b> Asma karar, yarım karar, geçki, genişleme, usul ve mertebe gibi dokuz yeni terim.</li>' +
+    '<li>▶️ Makam dalı artık Rast ile başlıyor. İlerlemen değişmedi.</li></ul>' +
     '<h3>Sürüm 0.41</h3><ul>' +
     '<li>🥁 <b>Usul düzeltmeleri.</b> Çeng-i Harbî, Kapalı Curcuna ve Mürekkeb Nim Sofyan’ın vuruşları düzeltildi. Bu usulleri daha önce çalıştıysan yeni kalıplara bir daha bak.</li>' +
     '<li>📖 <b>Ders metinleri.</b> Küçük ve büyük usul ayrımı eklendi; Saba, Segâh, Hüzzam, Mahur, Acemaşiran ve Acemkürdi açıklamaları genişletildi.</li>' +
@@ -671,11 +676,6 @@ function yenilikler() {
     '<li>📚 <b>Türk Müziği Kültürü ve THM Bilgisi (vize)</b> testlerine 60 yeni soru.</li>' +
     '<li>🔁 <b>Tekrar</b> soruları artık yalnız o ana dek öğrendiklerinden seçilir.</li>' +
     '<li>🔎 Soruların hepsi yeniden gözden geçirildi; iki doğru cevabı olan, konusu gelmeden sorulan ya da şıklarından belli olan sorular düzeltildi. Bitirdiğin üniteler ve ünvanın aynen duruyor.</li></ul>' +
-    '<h3>Sürüm 0.39</h3><ul>' +
-    '<li>🪕 <b>THM Bilgisi: final konuları.</b> Öğren → Ortak dersler’de beş yeni ünite, konu kartları ve önem puanlı 50 soru. 10 soruluk final provası da var. Vize ve final artık ayrı sekmelerde.</li></ul>' +
-    '<h3>Sürüm 0.37</h3><ul>' +
-    '<li>🎼 <b>Batı dikte aracı.</b> Öğren → Araçlar’da ya da Kulak eğitimi → Batı müziği’nde. Do–Re ile başlayıp ses ses oktava, sonra La minöre, yarım seslere (♯ ♭ ♮) ve iki sesli dikteye uzanan 17 kademe. Serbest çalışmada ses sayısını, uzunluğu, tartımı ve soru tiplerini sen seçersin.</li>' +
-    '<li>🎯 Yeni soru tipleri: kadanstan sonra “Bu ses hangisi?”, ezginin çizgisi, iki ses birlikte hangi aralık.</li></ul>' +
     '<p class="kucukNot">İlerlemen ve ünvanın her güncellemede korunur.</p>' }));
 }
 

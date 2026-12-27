@@ -85,8 +85,8 @@ huzzam|Hüzzam|b-huzzam@Segâh|d-hicaz@Neva|Neva||Kürdi|inici-çıkıcı|STSAS|
 mahur|Mahur|b-cargah@Rast|d-cargah@Neva|Gerdâniye|Neva|Geveşt|inici|TTBTTTB|Fa+km|cargah
 hicazkar|Hicazkâr|b-hicaz@Rast|d-hicaz@Neva|Gerdâniye|Neva|Irak|inici|SASTSAS|La-bk Si-k Mi-bk Fa+bk|zirguleli
 kurdilihicazkar|Kürdîlihicazkâr|d-kurdi@Rast|b-buselik@Çargâh|Gerdâniye|Çargâh,Neva|Acem Aşiran|inici|BTTTBTT|Si-km Mi-km La-km|kurdi
-nihavend|Nihâvend|b-buselik@Rast|d-kurdi@Neva|Neva||Irak||TBTTBTT|Si-km Mi-km|buselik
-sultaniyegah|Sultânîyegâh|b-buselik@Yegâh|d-hicaz@Dügâh|Neva|Dügâh|Kaba Nim Hicaz||TBTTSAS|Si-bk Do+bk|buselik`.split('\n').forEach(s => {
+nihavend|Nihâvend|b-buselik@Rast|d-kurdi@Neva|Neva||Irak|inici-çıkıcı|TBTTBTT|Si-km Mi-km|buselik
+sultaniyegah|Sultânîyegâh|b-buselik@Yegâh|d-hicaz@Dügâh|Neva|Dügâh|Kaba Nim Hicaz|inici|TBTTSAS|Si-bk Do+bk|buselik`.split('\n').forEach(s => {
   const [id, ad, alt, ust, guclu, g2, yeden, seyir, dizi, donanim, kaynak] = s.split('|');
   const [ac, ay] = alt.split('@'), [uc, uy] = ust.split('@');
   const komalar = [perde[ay].k];

@@ -190,8 +190,8 @@ function dbIlkAralikSorusu(ids) {
   const giris = function (id, n) { const u = adimUnite(MAKAM_UNITELER, id), d = u.ders; u.giris = function () { return d().slice(0, n); }; };
   giris('mk1', 1); giris('mk3', 1); giris('mk6', 1);
   ykEkle(MAKAM_UNITELER, 'mk1', [
-    adim('mk1-a', 'Çargâh ve Rast', ['cargah', 'rast'], [], T1),
-    adim('mk1-b', 'Uşşak ve Kürdi', ['ussak', 'kurdi'], ['cargah', 'rast'], T1)
+    adim('mk1-a', 'Rast ve Çargâh', ['rast', 'cargah'], [], T1),
+    adim('mk1-b', 'Uşşak ve Kürdi', ['ussak', 'kurdi'], ['rast', 'cargah'], T1)
   ], 'mk1-1');
   ykEkle(MAKAM_UNITELER, 'mk3', [
     adim('mk3-a', 'Hicaz ve Hümayun', ['hicaz', 'humayun'], M6),

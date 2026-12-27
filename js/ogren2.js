@@ -126,7 +126,7 @@ function komaDairesiKarti() {
       bosalt(kap);
       kap.appendChild(komaDairesiSVG(secili));
       const cip = h('div', { class: 'hbCipler' });
-      [null].concat(MAKAMLAR.filter(function (m) { return m.dizi; })).forEach(function (m) {
+      [null].concat(MAKAMLAR.concat(SEDLER).filter(function (m) { return m.dizi; })).forEach(function (m) {
         cip.appendChild(h('button', { type: 'button', class: 'cip' + (m === secili ? ' aktif' : ''), onclick: function () { secili = m; ciz(); } }, m ? m.ad : 'Boş'));
       });
       kap.appendChild(cip);
@@ -164,7 +164,7 @@ const FORM_KARTLARI = [
   { baslik: 'Şarkı', metin: '<p>Küçük usullerle bestelenen, en yaygın sözlü form. Sık görülen yapısı: <b>zemin</b> (ilk bölüm), <b>nakarat</b> (tekrarlanan bölüm), <b>meyan</b> (makamın farklı bölgesine geçilen bölüm).</p>',
     deneme: { soru: 'Şarkıda makamın başka bir bölgesine geçilen bölüme ne denir?', siklar: ['Meyan', 'Teslim', 'Terennüm'], dogru: 'Meyan', aciklama: 'Zemin, nakarat ve meyan şarkının bölümleridir; meyanda farklı bir bölgeye geçilir.' } },
   { baslik: 'Âyin', metin: '<p>Mevlevî âyini, dört <b>selam</b>dan oluşan büyük dinî formdur. Na’t ve ney taksiminden sonra peşrevle başlar; selamlardan sonra son peşrev ve son yürük semai ile biter.</p>' },
-  { baslik: 'Fasıl sırası', metin: '<p>Klasik fasılda eserler aynı makamda, belli bir sırayla okunur:</p><p>Taksim → Peşrev → Kâr → Beste → Ağır semai → Şarkılar → Yürük semai → Saz semaisi</p>',
+  { baslik: 'Fasıl sırası', metin: '<p>Klasik fasılda eserler aynı makamda, belli bir sırayla okunur:</p><p>Taksim → Peşrev → Kâr → Birinci beste → İkinci beste → Ağır semai → Şarkılar → Yürük semai → Saz semaisi</p><p>Bir bestecinin aynı makamda yazdığı iki beste, ağır semai ve yürük semaiye birlikte <b>takım</b> denir.</p>',
     deneme: { soru: 'Klasik fasıl hangi eserle kapanır?', siklar: ['Saz semaisi', 'Peşrev', 'Beste'], dogru: 'Saz semaisi', aciklama: 'Fasıl peşrevle açılır, saz semaisiyle kapanır.' } }
 ];
 
@@ -203,7 +203,7 @@ function perdeBulAraci() {
   aracModal('🪜 Perde bul', h('div', null, sonuc, h('p', { class: 'kucukNot' }, 'Bir perdeye dokun:'), izgara));
 }
 function makamKarsilastirAraci() {
-  const L = MAKAMLAR.filter(function (m) { return m.dizi; });
+  const L = MAKAMLAR.concat(SEDLER).filter(function (m) { return m.dizi; });
   const sec = function (varsayilan) {
     const s = h('select', { class: 'mkSec' });
     L.forEach(function (m) { const o = h('option', { value: m.id }, m.ad); if (m.id === varsayilan) o.selected = true; s.appendChild(o); });

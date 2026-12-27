@@ -236,7 +236,7 @@ const USUL_BILGI = [
   { s: '“Semai 3 zamanlıdır” sözündeki 3 neyi gösterir?', d: 'Bir devirdeki birim sayısını', y: ['Kaç kez tekrarlandığını', 'Kaç düm vurulduğunu', 'Hangi notayla yazıldığını'] },
   { s: 'Bir usulün baştan sona bir kez vurulmasına ne denir?', d: 'Devir', y: ['Zaman', 'Ölçü birimi', 'Mertebe'] },
   { s: 'Usul notasında sapı aşağı olan vuruş nasıl vurulur?', d: 'Sol elle', y: ['Sağ elle', 'İki elle birden', 'Daha kuvvetli'] },
-  { s: 'Usulün kuvvetli vuruşunun hecesi hangisidir?', d: 'Düm', y: ['Tek', 'Te', 'Ke'] },
+  { s: 'Usulün kuvvetli vuruşu çoğunlukla hangi heceyle söylenir?', d: 'Düm', y: ['Tek', 'Te', 'Ke'] },
   { s: 'Semai 3/4 yerine 3/8 yazılırsa ne değişir?', d: 'Yalnızca nota birimi', y: ['Vuruşların sırası', 'Zaman sayısı', 'Vuran el'], gerek: ['semai'] },
   { s: '“Düüüm” hecesi “düm”ün kaç katı sürer?', d: 'Üç katı', y: ['İki katı', 'Dört katı', 'Aynı süre'], gerek: ['musemmen'] },
   { s: 'Türk Aksağı (5 zaman) hangi iki usulün birleşimidir?', d: 'Nim Sofyan + Semai', y: ['Semai + Semai', 'Sofyan + Nim Sofyan', 'Sofyan + Semai'], gerek: ['turkaksagi'] },
@@ -643,7 +643,7 @@ USUL_UNITELER[0].ders = function () {
       '<p><b>Usul</b>, Türk müziğinde eserin ritmini düzenleyen, kuvvetli ve zayıf vuruşların belli bir sırayla tekrarlandığı kalıptır. Kudüm, bendir ya da dizlere vurularak çalınır.</p>' +
       '<p>Usulün her vuruş birimine <b>zaman</b> denir: Semai 3 zamanlı, Aksak 9 zamanlıdır. Usulün baştan sona bir kez vurulmasına <b>devir</b> denir.</p>' },
     { baslik: 'Düm, tek, te, ke', metin:
-      '<p>Usulün vuruşları hecelerle söylenir: <b>düm</b> kuvvetli vuruş, <b>tek</b> hafif vuruş; <b>te-ke</b> iki hafif vuruş, <b>kâ</b> da hafif bir vuruştur. Usulü önce hecelerini söyleyerek öğren.</p>' +
+      '<p>Usulün vuruşları hecelerle söylenir: <b>düm</b> çoğunlukla kuvvetli vuruş, <b>tek</b> daha hafif vuruş; <b>te-ke</b> iki hafif vuruş, <b>kâ</b> da hafif bir vuruştur. Usulü önce hecelerini söyleyerek öğren.</p>' +
       '<p>Hangi elle vurulacağını notanın <b>sapı</b> gösterir: sap <b>yukarı</b> ise <b>sağ el</b>, <b>aşağı</b> ise <b>sol el</b>. Örneğin Sofyan’da düm sağ, te sağ, ke sol elle vurulur.</p>' },
     { baslik: 'Usul nasıl yazılır?', cizim: function () { return h('div', { class: 'ritimKutu' }, usulSVG(USUL.semai)); }, metin:
       '<p>Usul tek çizgili porteye yazılır. <b>Sapı yukarı</b> olan nota <b>sağ el</b>, <b>sapı aşağı</b> olan nota <b>sol el</b>le vurulur.</p>' +

@@ -44,7 +44,7 @@ const BIRIM_AD = { 2: 'İkilik', 4: 'Dörtlük', 8: 'Sekizlik', 16: 'Onaltılık
 const BILGI = {
   '“Düüm” yazılışındaki uzatma neyi gösterir?': 'Vuruşun daha uzun sürdüğünü',
   '“Semai 3 zamanlıdır” sözündeki 3 neyi gösterir?': 'Bir devirdeki birim sayısını', 'Bir usulün baştan sona bir kez vurulmasına ne denir?': 'Devir', 'Usul notasında sapı aşağı olan vuruş nasıl vurulur?': 'Sol elle',
-  'Usulün kuvvetli vuruşunun hecesi hangisidir?': 'Düm', 'Semai 3/4 yerine 3/8 yazılırsa ne değişir?': 'Yalnızca nota birimi', '“Düüüm” hecesi “düm”ün kaç katı sürer?': 'Üç katı',
+  'Usulün kuvvetli vuruşu çoğunlukla hangi heceyle söylenir?': 'Düm', 'Semai 3/4 yerine 3/8 yazılırsa ne değişir?': 'Yalnızca nota birimi', '“Düüüm” hecesi “düm”ün kaç katı sürer?': 'Üç katı',
   'Türk Aksağı (5 zaman) hangi iki usulün birleşimidir?': 'Nim Sofyan + Semai', 'Yürük Semai (6 zaman) neyden oluşur?': 'İki semai', 'Zamanları eşit gruplanmayan (ör. 2+2+2+3) usullere ne denir?': 'Aksak usuller',
   'Dokuz zamanlı usuller birbirinden neyle ayrılır?': 'Düm ve teklerin yeri ve uzunluğuyla',
   'Ahenkler adını neyden alır?': 'Ney çeşitlerinden', 'İki ahengin arasındaki ahenge ne denir?': 'Mâbeyin', 'Nısfiye ile aynı adlı ney arasındaki fark nedir?': 'Bir oktav',
