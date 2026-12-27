@@ -111,7 +111,7 @@ sina('0.39 kaydı: Hâce Hâce kalır, kartlar yeni kimliğe geçer, yedek alın
   dogru(JSON.parse(o.depo.perdeMacerasiV2).tv === o.calistir('TASIMALAR.length'), 'taşıma kaydedildi');
 });
 sina('0.42 kaydı: yeni ünite (mka) kimseyi düşürmez', () => {
-  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mka" && u.id !== "mk7").map(u => u.boss.id)'); esit(U.length, 37);
+  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mka" && u.id !== "mk7" && u.id !== "mk8").map(u => u.boss.id)'); esit(U.length, 37);
   [[37, 'Hâce'], [22, 'Üstad-ı Kâmil'], [21, 'Muallim']].forEach(([n, ad]) => {
     const y = {}; U.slice(0, n).forEach(id => { y[id] = 1; });
     const o = yukle({}, { depo: kayit({ tv: 4, unvanEn: 0, yildiz: y }) }); o.calistir('durumYukle()'); esit(o.calistir('[unvan().ad, DURUM.tv >= 5]'), [ad, true], n + ' ünite');
@@ -121,10 +121,17 @@ sina('biten her ünitenin ilerleme çubuğu dolu görünür', (o) => {
   esit(o.calistir('DAL_SIRA.forEach(d => gercekUniteler(d).forEach(u => u.seviyeler.forEach(s => { DURUM.yildiz[s.id] = 2; }))); DAL_SIRA.flatMap(d => gercekUniteler(d)).filter(u => { const i = uniteIlerleme(u); return i.bitti !== i.toplam; }).map(u => u.id)'), []);
 });
 sina('0.44 kaydı: yeni ünite (mk7) kimseyi düşürmez', () => {
-  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mk7").map(u => u.boss.id)'); esit(U.length, 38);
+  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mk7" && u.id !== "mk8").map(u => u.boss.id)'); esit(U.length, 38);
   [[38, 'Hâce'], [22, 'Üstad-ı Kâmil'], [19, 'Muallim']].forEach(([n, ad]) => {
     const y = {}; U.slice(0, n).forEach(id => { y[id] = 1; });
-    const o = yukle({}, { depo: kayit({ tv: 6, unvanEn: 0, yildiz: y }) }); o.calistir('durumYukle()'); esit(o.calistir('[unvan().ad, DURUM.tv]'), [ad, 7], n + ' ünite');
+    const o = yukle({}, { depo: kayit({ tv: 6, unvanEn: 0, yildiz: y }) }); o.calistir('durumYukle()'); esit(o.calistir('[unvan().ad, DURUM.tv >= 7]'), [ad, true], n + ' ünite');
+  });
+});
+sina('0.45 kaydı: yeni ünite (mk8) kimseyi düşürmez', () => {
+  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mk8").map(u => u.boss.id)'); esit(U.length, 39);
+  [[39, 'Hâce'], [23, 'Üstad-ı Kâmil'], [19, 'Muallim']].forEach(([n, ad]) => {
+    const y = {}; U.slice(0, n).forEach(id => { y[id] = 1; });
+    const o = yukle({}, { depo: kayit({ tv: 7, unvanEn: 0, yildiz: y }) }); o.calistir('durumYukle()'); esit(o.calistir('[unvan().ad, DURUM.tv]'), [ad, 8], n + ' ünite');
   });
 });
 sina('0.43 kaydı: makamın eski kutusu her yöne kopyalanır, altın ve kart kaybolmaz', (o0) => {

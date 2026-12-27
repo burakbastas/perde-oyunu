@@ -85,6 +85,9 @@ huzzam|Hüzzam|b-huzzam@Segâh|d-hicaz@Neva|Neva||Kürdi|inici-çıkıcı|STSAS|
 beyati|Beyâtî|d-ussak@Dügâh|b-buselik@Neva|Neva||Rast|inici-çıkıcı|KSTTBTT|Si-k
 neva|Neva|d-ussak@Dügâh|b-rast@Neva|Neva||Rast|inici-çıkıcı|KSTTKST|Si-k Fa+bk
 tahir|Tahir|d-ussak@Dügâh|b-rast@Neva|Muhayyer|Neva|Rast|inici|KSTTKST|Si-k Fa+bk
+nikriz|Nikriz|b-nikriz@Rast|d-rast@Neva|Neva||Irak|inici-çıkıcı|TSASTKS|Si-bk Do+bk Fa+bk
+mustear|Müstear|b-mustear@Segâh|d-ussak@Neva|Neva||Kürdi|çıkıcı|TSKST|Si-k Mi-k Fa+bk
+ferahnak|Ferahnâk|b-ferahnak@Irak|b-rast@Dügâh|Neva|Evç|Acem Aşiran|inici|STTKST|Fa+bk Do+bk
 mahur|Mahur|b-cargah@Rast|d-cargah@Neva|Gerdâniye|Neva|Geveşt|inici|TTBTTTB|Fa+km|cargah
 hicazkar|Hicazkâr|b-hicaz@Rast|d-hicaz@Neva|Gerdâniye|Neva|Irak|inici|SASTSAS|La-bk Si-k Mi-bk Fa+bk|zirguleli
 kurdilihicazkar|Kürdîlihicazkâr|d-kurdi@Rast|b-buselik@Çargâh|Gerdâniye|Çargâh,Neva|Acem Aşiran|inici|BTTTBTT|Si-km Mi-km La-km|kurdi
@@ -119,12 +122,15 @@ segah: Çargâh=b-rast, Dügâh=d-ussak, Rast=b-rast
 huzzam: Çargâh=b-nikriz, Dügâh=d-ussak, Rast=b-rast
 beyati: Segâh=b-segah/b-ferahnak, Çargâh=b-nikriz
 neva: Evç=d-segah, Çargâh=b-cargah
-tahir: Neva=b-rast/b-buselik, Evç=d-segah, Segâh=b-segah/b-ferahnak, Çargâh=b-cargah`.split('\n').forEach(s => {
+tahir: Neva=b-rast/b-buselik, Evç=d-segah, Segâh=b-segah/b-ferahnak, Çargâh=b-cargah
+nikriz: Dügâh=d-hicaz, Segâh=b-segah/b-ferahnak, Nim Hicaz=-, Dik Kürdi=-, Hüseyni=d-ussak
+mustear: Çargâh=b-rast, Dügâh=d-ussak, Rast=b-rast
+ferahnak: Dügâh=b-rast, Segâh=b-ferahnak, Yegâh=b-rast`.split('\n').forEach(s => {
   const [id, L] = s.split(': ');
   asma[id] = L.split(', ').map(x => { const [p, c] = x.split('='); return { perde: p, cesni: c === '-' ? [] : c.split('/') }; });
 });
 // Çeşni o perdede makamın sesleriyle kuruluyor mu. Evç yerine Acem alışılmış değişimdir; EK: seyirde kullanılan, dizide olmayan sesler
-const EK = { beyati: ['Dik Hisar', 'Hisar'], tahir: ['Dik Hisar'], rast: ['Dik Hisar'], ussak: ['Dik Hisar'], huseyni: ['Dik Hisar'], muhayyer: ['Dik Hisar'], buselik: ['Hisar', 'Gerdâniye'], zirguleli: ['Gerdâniye'], saba: ['Rast'], segah: ['Dügâh'], huzzam: ['Dügâh'], acemasiran: ['Nim Hisar'], acemkurdi: ['Nim Hisar'], hicaz: ['Dik Acem', 'Nim Şehnaz'], humayun: ['Dik Acem', 'Nim Şehnaz'] };
+const EK = { nikriz: ['Segâh', 'Çargâh', 'Dik Hisar'], mustear: ['Dügâh', 'Çargâh'], ferahnak: ['Segâh', 'Çargâh'], beyati: ['Dik Hisar', 'Hisar'], tahir: ['Dik Hisar'], rast: ['Dik Hisar'], ussak: ['Dik Hisar'], huseyni: ['Dik Hisar'], muhayyer: ['Dik Hisar'], buselik: ['Hisar', 'Gerdâniye'], zirguleli: ['Gerdâniye'], saba: ['Rast'], segah: ['Dügâh'], huzzam: ['Dügâh'], acemasiran: ['Nim Hisar'], acemkurdi: ['Nim Hisar'], hicaz: ['Dik Acem', 'Nim Şehnaz'], humayun: ['Dik Acem', 'Nim Şehnaz'] };
 const mod53 = k => ((k % 53) + 53) % 53;
 function sigar(m, p, c, ek) {
   const S = new Set(m.komalar.concat(['Acem', 'Evç'].concat(ek ? EK[m.id] || [] : []).map(x => perde[x].k)).map(mod53)); let k = perde[p].k;

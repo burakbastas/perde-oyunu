@@ -52,7 +52,14 @@ const MAKAM_HAM = [
   { id: 'neva', ad: 'Neva',              alt: ['d-ussak', 'Dügâh'], ust: ['b-rast', 'Neva'],    karar: 'Dügâh', guclu: 'Neva', yeden: 'Rast', donanim: ['Si4-k', 'Fa5+bk'], seyir: 'inici-çıkıcı',
     not: 'Sesleri Hüseyni ile aynıdır; farkı güçlüsündedir. Yarım karar Hüseyni’de değil Neva’da, Rast çeşnisiyle yapılır. En belirgin asma kararı Evç’te Segâh çeşnisiyledir. İnerken Evç yerine Acem gelince Neva’da Bûselik duyulur. Neva hem perdenin hem makamın adıdır.' },
   { id: 'tahir', ad: 'Tahir',            alt: ['d-ussak', 'Dügâh'], ust: ['b-rast', 'Neva'],    karar: 'Dügâh', guclu: 'Muhayyer', yeden: 'Rast', donanim: ['Si4-k', 'Fa5+bk'], seyir: 'inici', gucluFarkli: true,
-    not: 'Neva makamının inici şeklidir. Tiz durak Muhayyer çevresinden başlar ve Muhayyer’de Uşşak çeşnisiyle yarım karar yapar; ikinci güçlüsü Neva’dır. Muhayyer makamıyla karışmasın diye Hüseyni’de kalmaktan kaçınılır.' }
+    not: 'Neva makamının inici şeklidir. Tiz durak Muhayyer çevresinden başlar ve Muhayyer’de Uşşak çeşnisiyle yarım karar yapar; ikinci güçlüsü Neva’dır. Muhayyer makamıyla karışmasın diye Hüseyni’de kalmaktan kaçınılır.' },
+  // 0.46: adını çeşnisinden alan üç mürekkeb makam; Müstear ve Ferahnâk'ta karardaki dizi gösterilir
+  { id: 'nikriz', ad: 'Nikriz',          alt: ['b-nikriz', 'Rast'], ust: ['d-rast', 'Neva'],    karar: 'Rast', guclu: 'Neva', yeden: 'Irak', donanim: ['Si4-bk', 'Fa5+bk', 'Do5+bk'], seyir: 'inici-çıkıcı',
+    not: 'Nikriz beşlisi, Hicaz dörtlüsünün altına bir tanini eklenerek kurulur. Bu yüzden sesleri Hicaz ile aynıdır, ama karar Dügâh’ta değil Rast’tadır. Neva’nın üstünde çıkarken Rast, inerken Bûselik duyulur (Evç yerine Acem). Ezgi sık sık Segâh’ta da kalır; o sırada Dik Kürdi ve Nim Hicaz’ın yerini Segâh ve Çargâh alır.' },
+  { id: 'mustear', ad: 'Müstear',        alt: ['b-mustear', 'Segâh'], ust: ['d-ussak', 'Neva'], kes: 2, karar: 'Segâh', guclu: 'Neva', yeden: 'Kürdi', donanim: ['Si4-k', 'Mi5-k', 'Fa5+bk'], seyir: 'çıkıcı', donanimFarkli: true,
+    not: 'Segâh makamına zaman zaman Müstear beşlisinin karışmasıyla oluşur: o sırada Çargâh yerine Nim Hicaz basılır. Gösterilen dizi bu haldir; ezgi Segâh ile Müstear arasında gidip gelir. Donanım Segâh’ınki gibidir, Nim Hicaz eserin içinde yazılır. Çoğu zaman Segâh çeşnisiyle, yedenli karar verilir.' },
+  { id: 'ferahnak', ad: 'Ferahnâk',      alt: ['b-ferahnak', 'Irak'], ust: ['b-rast', 'Dügâh'], kes: 2, karar: 'Irak', guclu: 'Neva', yeden: 'Acem Aşiran', donanim: ['Fa5+bk', 'Do5+bk'], seyir: 'inici', gucluFarkli: true,
+    not: 'Şakir Ağa’nın buluşudur. Birkaç çeşninin iç içe geçmesiyle oluşur; burada karara en yakın ikisi gösteriliyor. Tiz bölgeden başlar, Neva’da Rast çeşnisiyle yarım karar yapar; bazı eserlerde güçlü Evç’tir. Dügâh’ta Uşşak değil Rast çeşnisi duyulması ayırt edici yanıdır.' }
 ];
 // 2.12: seyir türleri (TDV ve MEB programı)
 const MAKAM_SEYIR = { cargah: 'çıkıcı', rast: 'çıkıcı', ussak: 'çıkıcı', kurdi: 'çıkıcı', huseyni: 'inici-çıkıcı', buselik: 'çıkıcı', hicaz: 'inici-çıkıcı',
@@ -139,7 +146,7 @@ function makamAciklama(m) {
 function parcaAnahtar(m) { return m.altAd + '+' + m.ustAd; }
 function kimlikAnahtar(m) { return m.karar + '|' + m.guclu + '|' + parcaAnahtar(m); }
 // Kaynakların ikinci güçlü saydığı perdeler: "güçlüsü hangisi?" sorusunda yanlış şık olarak verilmez
-const MAKAM_GUCLU2 = { acemasiran: ['Acem', 'Dügâh'], muhayyer: ['Hüseyni'], muhayyerkurdi: ['Hüseyni', 'Neva'], acemkurdi: ['Çargâh', 'Neva'], hicazkar: ['Neva'], sultaniyegah: ['Dügâh'], mahur: ['Neva'], tahir: ['Neva'], kurdilihicazkar: ['Çargâh', 'Neva'] };
+const MAKAM_GUCLU2 = { acemasiran: ['Acem', 'Dügâh'], muhayyer: ['Hüseyni'], muhayyerkurdi: ['Hüseyni', 'Neva'], acemkurdi: ['Çargâh', 'Neva'], hicazkar: ['Neva'], sultaniyegah: ['Dügâh'], mahur: ['Neva'], tahir: ['Neva'], ferahnak: ['Evç'], kurdilihicazkar: ['Çargâh', 'Neva'] };
 function gucluMu(m, perde) { return m.guclu === perde || (MAKAM_GUCLU2[m.id] || []).indexOf(perde) >= 0; }
 function makamCeldirici(m, havuz, sayi, ayirt) {
   return karistir(havuz.filter(function (x) { return x !== m && (!ayirt || ayirt(x) !== ayirt(m)); })).slice(0, sayi);

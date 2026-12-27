@@ -214,6 +214,11 @@ kural('alt', /^Diziye, güçlüye ve seyre bak/, (q, s) => {
   const r = M(q).match(/^Güçlü (.+?)(?: · ikinci güçlü (.+))? · (\S+) seyir$/), m = mk(T(s));
   return esit(komalari(q.soru), m.komalar) && m.guclu === r[1] && (!r[2] || m.gucluler.includes(r[2])) && m.seyir === r[3];
 });
+kural('alt', /^Hangi perde yalnız (.+) dizisinde var/, (q, s, e) => {
+  const [a, b] = M(q).split(' ile ').map(mk), k = perde[T(s)].k % 53, V = m => m.komalar.some(x => x % 53 === k);
+  if (a.ad !== e[1] || a.karar === undefined) throw new Error('makam uyuşmuyor');
+  return V(a) && !V(b);
+});
 kural('alt', /^Mavi nokta başlangıç/, (q, s, m, sp) => sp(q.soru).seyir === T(s));
 kural('alt', /^Bu anlatıma uyan çizgi/, (q, s, m, sp) => ({ 'Karar civarından başlar, güçlüye ve tize doğru yükselir, sonunda karara iner.': 'çıkıcı', 'Tiz bölgeden başlar, aşağı doğru inerek karara varır.': 'inici', 'Güçlü civarından başlar, iki yana gezinir, sonunda karara iner.': 'inici-çıkıcı' }[M(q)] === sp(s).seyir));
 kural('alt', /^Bu makamın seyrini hangi çizgi/, (q, s, m, sp) => mk(M(q)).seyir === sp(s).seyir);

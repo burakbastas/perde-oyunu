@@ -83,11 +83,11 @@ function hkMakamFark(a, b) {
   return { fark: L.filter(function (x) { return x[1] !== x[2]; }), ayni: L.filter(function (x) { return x[1] === x[2]; }) };
 }
 function hkPorte(o) { const s = porteSVG(o); porteKirp([s]); return h('div', { class: 'hkPorte' }, s); }
-// Dizi portede; öteki makamda bulunmayan sesler renkli
+// Dizi portede; öteki makamda (hiçbir oktavda) bulunmayan sesler renkli
 function hkMakamPorte(m, oteki, renk) {
   const S = {};
-  oteki.dizi.forEach(function (n) { S[komaOf(n)] = true; });
-  return hkPorte({ notalar: m.dizi.map(function (n) { return S[komaOf(n)] ? n : Object.assign({}, n, { renk: renk }); }), aralik: 33, enAz: 320 });
+  oteki.dizi.forEach(function (n) { S[komaOf(n) % 53] = true; });
+  return hkPorte({ notalar: m.dizi.map(function (n) { return S[komaOf(n) % 53] ? n : Object.assign({}, n, { renk: renk }); }), aralik: 33, enAz: 320 });
 }
 // secim: b oyuncunun seçtiği makamsa true; soru iki makamı karşılaştırıyorsa false
 function hkMakamKarti(a, b, secim) {
