@@ -111,7 +111,7 @@ sina('0.39 kaydı: Hâce Hâce kalır, kartlar yeni kimliğe geçer, yedek alın
   dogru(JSON.parse(o.depo.perdeMacerasiV2).tv === o.calistir('TASIMALAR.length'), 'taşıma kaydedildi');
 });
 sina('0.42 kaydı: yeni ünite (mka) kimseyi düşürmez', () => {
-  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mka" && u.id !== "mk7" && u.id !== "mk8" && u.id !== "mk9" && u.id !== "mk10" && u.id !== "u8" && u.id !== "u9").map(u => u.boss.id)'); esit(U.length, 37);
+  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mka" && u.id !== "mk7" && u.id !== "mk8" && u.id !== "mk9" && u.id !== "mk10" && u.id !== "u8" && u.id !== "u9" && u.id !== "mk11").map(u => u.boss.id)'); esit(U.length, 37);
   [[37, 'Hâce'], [22, 'Üstad-ı Kâmil'], [21, 'Muallim']].forEach(([n, ad]) => {
     const y = {}; U.slice(0, n).forEach(id => { y[id] = 1; });
     const o = yukle({}, { depo: kayit({ tv: 4, unvanEn: 0, yildiz: y }) }); o.calistir('durumYukle()'); esit(o.calistir('[unvan().ad, DURUM.tv >= 5]'), [ad, true], n + ' ünite');
@@ -121,38 +121,45 @@ sina('biten her ünitenin ilerleme çubuğu dolu görünür', (o) => {
   esit(o.calistir('DAL_SIRA.forEach(d => gercekUniteler(d).forEach(u => u.seviyeler.forEach(s => { DURUM.yildiz[s.id] = 2; }))); DAL_SIRA.flatMap(d => gercekUniteler(d)).filter(u => { const i = uniteIlerleme(u); return i.bitti !== i.toplam; }).map(u => u.id)'), []);
 });
 sina('0.44 kaydı: yeni ünite (mk7) kimseyi düşürmez', () => {
-  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mk7" && u.id !== "mk8" && u.id !== "mk9" && u.id !== "mk10" && u.id !== "u8" && u.id !== "u9").map(u => u.boss.id)'); esit(U.length, 38);
+  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mk7" && u.id !== "mk8" && u.id !== "mk9" && u.id !== "mk10" && u.id !== "u8" && u.id !== "u9" && u.id !== "mk11").map(u => u.boss.id)'); esit(U.length, 38);
   [[38, 'Hâce'], [22, 'Üstad-ı Kâmil'], [19, 'Muallim']].forEach(([n, ad]) => {
     const y = {}; U.slice(0, n).forEach(id => { y[id] = 1; });
     const o = yukle({}, { depo: kayit({ tv: 6, unvanEn: 0, yildiz: y }) }); o.calistir('durumYukle()'); esit(o.calistir('[unvan().ad, DURUM.tv >= 7]'), [ad, true], n + ' ünite');
   });
 });
 sina('0.45 kaydı: yeni ünite (mk8) kimseyi düşürmez', () => {
-  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mk8" && u.id !== "mk9" && u.id !== "mk10" && u.id !== "u8" && u.id !== "u9").map(u => u.boss.id)'); esit(U.length, 39);
+  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mk8" && u.id !== "mk9" && u.id !== "mk10" && u.id !== "u8" && u.id !== "u9" && u.id !== "mk11").map(u => u.boss.id)'); esit(U.length, 39);
   [[39, 'Hâce'], [23, 'Üstad-ı Kâmil'], [19, 'Muallim']].forEach(([n, ad]) => {
     const y = {}; U.slice(0, n).forEach(id => { y[id] = 1; });
     const o = yukle({}, { depo: kayit({ tv: 7, unvanEn: 0, yildiz: y }) }); o.calistir('durumYukle()'); esit(o.calistir('[unvan().ad, DURUM.tv >= 8]'), [ad, true], n + ' ünite');
   });
 });
 sina('0.46 kaydı: yeni ünite (mk9) kimseyi düşürmez', () => {
-  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mk9" && u.id !== "mk10" && u.id !== "u8" && u.id !== "u9").map(u => u.boss.id)'); esit(U.length, 40);
+  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mk9" && u.id !== "mk10" && u.id !== "u8" && u.id !== "u9" && u.id !== "mk11").map(u => u.boss.id)'); esit(U.length, 40);
   [[40, 'Hâce'], [23, 'Üstad-ı Kâmil'], [20, 'Muallim']].forEach(([n, ad]) => {
     const y = {}; U.slice(0, n).forEach(id => { y[id] = 1; });
     const o = yukle({}, { depo: kayit({ tv: 8, unvanEn: 0, yildiz: y }) }); o.calistir('durumYukle()'); esit(o.calistir('[unvan().ad, DURUM.tv >= 9]'), [ad, true], n + ' ünite');
   });
 });
 sina('0.47 kaydı: yeni ünite (mk10) kimseyi düşürmez', () => {
-  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => !["mk10", "u8", "u9"].includes(u.id)).map(u => u.boss.id)'); esit(U.length, 41);
+  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => !["mk10", "u8", "u9", "mk11"].includes(u.id)).map(u => u.boss.id)'); esit(U.length, 41);
   [[41, 'Hâce'], [24, 'Üstad-ı Kâmil'], [20, 'Muallim']].forEach(([n, ad]) => {
     const y = {}; U.slice(0, n).forEach(id => { y[id] = 1; });
     const o = yukle({}, { depo: kayit({ tv: 9, unvanEn: 0, yildiz: y }) }); o.calistir('durumYukle()'); esit(o.calistir('[unvan().ad, DURUM.tv >= 10]'), [ad, true], n + ' ünite');
   });
 });
 sina('0.49 kaydı: iki yeni ünite (u8, u9) kimseyi düşürmez', () => {
-  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "u8" && u.id !== "u9").map(u => u.boss.id)'); esit(U.length, 42);
+  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "u8" && u.id !== "u9" && u.id !== "mk11").map(u => u.boss.id)'); esit(U.length, 42);
   [[42, 'Hâce'], [25, 'Üstad-ı Kâmil'], [21, 'Muallim']].forEach(([n, ad]) => {
     const y = {}; U.slice(0, n).forEach(id => { y[id] = 1; });
-    const o = yukle({}, { depo: kayit({ tv: 10, unvanEn: 0, yildiz: y }) }); o.calistir('durumYukle()'); esit(o.calistir('[unvan().ad, DURUM.tv]'), [ad, 11], n + ' ünite');
+    const o = yukle({}, { depo: kayit({ tv: 10, unvanEn: 0, yildiz: y }) }); o.calistir('durumYukle()'); esit(o.calistir('[unvan().ad, DURUM.tv >= 11]'), [ad, true], n + ' ünite');
+  });
+});
+sina('0.50 kaydı: yeni ünite (mk11) kimseyi düşürmez', () => {
+  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mk11").map(u => u.boss.id)'); esit(U.length, 44);
+  [[44, 'Hâce'], [26, 'Üstad-ı Kâmil'], [22, 'Muallim']].forEach(([n, ad]) => {
+    const y = {}; U.slice(0, n).forEach(id => { y[id] = 1; });
+    const o = yukle({}, { depo: kayit({ tv: 11, unvanEn: 0, yildiz: y }) }); o.calistir('durumYukle()'); esit(o.calistir('[unvan().ad, DURUM.tv]'), [ad, 12], n + ' ünite');
   });
 });
 sina('0.43 kaydı: makamın eski kutusu her yöne kopyalanır, altın ve kart kaybolmaz', (o0) => {
@@ -583,7 +590,7 @@ sina('Meşk Yolu sırasında, henüz kartı gösterilmemiş perde, çeşni, usul
 
 sina('Tekrar soruları yalnız o ana dek öğretilenlerden kurulur ve doğru çözülür', () => {
   const o = yukle({}, { tohum: 11, kanca: true });
-  const { secimCoz, digerCoz } = require('./coz'); require('./coz-bati'); require('./coz-akor'); require('./coz-usul');
+  const { secimCoz, digerCoz } = require('./coz'); require('./coz-bati'); require('./coz-akor'); require('./coz-usul'); require('./coz-gecki');
   esit(o.calistir('[ogrenilenOgeler(PERDE.Rast.oge).length, ogrenilenOgeler("u:semai").every(x => UNITE.u1.ogeler.concat(UNITE.u2.ogeler).includes(x)), ogrenilenOgeler("m:cargah").includes("m:huseyni"), ogrenilenOgeler("m:cargah").includes("m:hicaz")]'), [15, true, true, false]);
   const K = []; const Q = o.calistir(`DAL_SIRA.flatMap(d => gercekUniteler(d)).flatMap(u => (u.ogeler || []).map(i => [u.id, i])).concat(Object.keys(YS_OGE).map(k => ['bys', 'b:y:' + k]), ['b:a:T5', 'b:a:K3', 'b:t:2', 'b:t:-3'].concat(Object.keys(AK_OGE_AD)).map(k => ['b2', k])).flatMap(x => [0, 1, 2].map(() => [x[1], ogeSorusu(x[1]), ogrenilenOgeler(x[1])]))`);
   const ad = o.calistir('Object.fromEntries([].concat(PERDELER.map(p => [p.id, p.oge]), CESNILER.map(c => [c.id, c.oge]), MAKAMLAR.map(m => [m.id, m.oge]), USULLER.map(u => [u.id, "u:" + u.id])))');
@@ -622,6 +629,20 @@ sina('0.50: u8 ve u9 dalın sonunda, sesli soru yok; eski seviyelerde yeni usull
   const ad = o.calistir('usuller(U_ON2).map(u => u.ad).concat(BUYUK_TUM.map(i => BUYUK[i].ad))');
   esit(o.calistir('DAL_SEVIYELERI.usul.filter(s => !s.tip.startsWith("sonsuz") && !/^u[89]/.test(s.id)).flatMap(s => [1, 2, 3].flatMap(() => s.uret(s.soruSay))).map(q => JSON.stringify([q.soru.metin, q.alt, q.siklar, q.dizi, q.sinif])).join(" ")').split('"').filter(x => ad.includes(x)), []);
   esit(o.calistir('[ogeGecerli("u:zencir"), ogeGecerli("u:fahte"), ogeAdi("u:fahte"), ogeSorusu("u:fahte").oge, ogeAdi("u:raksan")]'), [false, true, 'Fahte', 'u:fahte', 'Raksan']);
+});
+sina('0.51: geçki notasında donanım ve notanın önündeki işaret birlikte doğru perdeyi verir; sesli soru yok', (o) => {
+  // işaret kuralı: donanım o harfin her yerinde, notanın önündeki işaret yalnız o ölçüde ve o yükseklikte geçer
+  esit(o.calistir(`(function () { let kotu = 0, say = 0;
+    GK_KIMLIK_YON.concat(GK_GOREV_YON).forEach(x => { for (let k = 2; k <= 5; k++) for (let t = 0; t < 5; t++) {
+      const M = gkEzgi(x, k), Y = gkYerlesim(M), don = {}; let i = 0; say++;
+      Y.don.forEach(n => { don[n.h] = n.a; });
+      if (Y.kol.some((c, j) => j && c.satir === Y.kol[j - 1].satir && c.x - Y.kol[j - 1].x < 20) || Y.W > 500) kotu++;
+      M.olculer.forEach(O => { const g = {}; O.forEach(e => { const c = Y.kol[i++], yer = e.n.h + '/' + e.n.o; if (c.isaret) g[yer] = c.isaret === 'n' ? null : c.isaret; if ((yer in g ? g[yer] : don[e.n.h] || null) !== (e.n.a || null)) kotu++; }); });
+    } }); return [kotu, say]; })()`), [0, 440]);
+  esit(o.calistir('UNITE.mk11.seviyeler.filter(s => s.kulak || [1, 2, 3].some(() => s.uret(s.soruSay).some(q => q.kulak || q.dinle || q.dinleSecenek))).map(s => s.id)'), []);
+  esit(o.calistir('gercekUniteler("makam").slice(-1)[0].id'), 'mk11');
+  // dokunulan nota: yalnız ilk yabancı ses doğru sayılır
+  esit(o.calistir(`[true, false].map(d => { const q = gkSorusu('dokun', GK_KIMLIK_YON), alan = h('div'), dg = h('button'), Q = {}; let s = null; const es = cevapla; cevapla = x => { s = x; }; q.ozel.ciz(alan, q, Q, dg); const i = gkIlkYeni(q.gecki); Q.dokun.sec(d ? i : i - 1); dg.onclick(); cevapla = es; return s; })`), [true, false]);
 });
 sina('her öğenin adı ve geçerliliği', (o) => {
   const g = ['g:ussak', 'g:' + o.calistir('D_TEMEL[0]'), 'b:a:T5', 'b:t:2', 'b:y:es', 'u:semai'];

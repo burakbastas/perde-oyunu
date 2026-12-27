@@ -693,6 +693,8 @@ svg.cember { width: 100%; max-width: 300px; height: auto; display: block; margin
 /* ---------- 2.5: ritim notası, dinle, vur, sonsuz, bendir, ahenk ---------- */
 .ritimKutu { color: var(--metin); margin: 4px auto; max-width: 420px; }
 .ritimKutu.buyuk { max-width: 560px; background: var(--zemin); border-radius: 14px; padding: 6px 8px; }
+svg.gecki { display: block; width: 100%; height: auto; max-width: 520px; max-height: 300px; margin: 0 auto; color: var(--metin); }
+svg.usulCubuk { display: block; width: 100%; height: auto; max-height: 96px; }
 svg.ritim { display: block; width: 100%; height: auto; max-height: 130px; color: inherit; }
 .sik svg.ritim { max-height: 96px; }
 .ritimNota { transition: color .08s; }
