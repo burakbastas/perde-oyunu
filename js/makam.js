@@ -59,7 +59,17 @@ const MAKAM_HAM = [
   { id: 'mustear', ad: 'Müstear',        alt: ['b-mustear', 'Segâh'], ust: ['d-ussak', 'Neva'], kes: 2, karar: 'Segâh', guclu: 'Neva', yeden: 'Kürdi', donanim: ['Si4-k', 'Mi5-k', 'Fa5+bk'], seyir: 'çıkıcı', donanimFarkli: true,
     not: 'Segâh makamına zaman zaman Müstear beşlisinin karışmasıyla oluşur: o sırada Çargâh yerine Nim Hicaz basılır. Gösterilen dizi bu haldir; ezgi Segâh ile Müstear arasında gidip gelir. Donanım Segâh’ınki gibidir, Nim Hicaz eserin içinde yazılır. Çoğu zaman Segâh çeşnisiyle, yedenli karar verilir.' },
   { id: 'ferahnak', ad: 'Ferahnâk',      alt: ['b-ferahnak', 'Irak'], ust: ['b-rast', 'Dügâh'], kes: 2, karar: 'Irak', guclu: 'Neva', yeden: 'Acem Aşiran', donanim: ['Fa5+bk', 'Do5+bk'], seyir: 'inici', gucluFarkli: true,
-    not: 'Şakir Ağa’nın buluşudur. Birkaç çeşninin iç içe geçmesiyle oluşur; burada karara en yakın ikisi gösteriliyor. Tiz bölgeden başlar, Neva’da Rast çeşnisiyle yarım karar yapar; bazı eserlerde güçlü Evç’tir. Dügâh’ta Uşşak değil Rast çeşnisi duyulması ayırt edici yanıdır.' }
+    not: 'Şakir Ağa’nın buluşudur. Birkaç çeşninin iç içe geçmesiyle oluşur; burada karara en yakın ikisi gösteriliyor. Tiz bölgeden başlar, Neva’da Rast çeşnisiyle yarım karar yapar; bazı eserlerde güçlü Evç’tir. Dügâh’ta Uşşak değil Rast çeşnisi duyulması ayırt edici yanıdır.' },
+  // 0.47: birkaç bölümden kurulan dört makam. Dizi olarak karar bölümü gösterilir; bölümlerin hepsi MAKAM_BOLUM'dadır.
+  // uzat: iki parça sekiz sesi doldurmuyorsa, üst parçanın içinden başlayıp diziyi tamamlayan üçüncü çeşni
+  { id: 'acem', ad: 'Acem',              alt: ['d-ussak', 'Dügâh'], ust: ['b-buselik', 'Neva'], karar: 'Dügâh', guclu: 'Acem', yeden: 'Rast', donanim: ['Si4-k'], seyir: 'inici', gucluFarkli: true,
+    not: 'Beyâtî’ye tizde Acem’deki Çargâh beşlisi eklenir. Gösterilen dizi karar bölümüdür; ezgi onun üstünde Sünbüle’ye ve Tiz Çargâh’a kadar çıkar. Güçlüleri Acem ve Neva’dır; bazı kitaplar önce Neva’yı sayar. Aynı ezgi Kürdi ile karar verirse Acemkürdi, Acem Aşiran’a inerse Acemaşiran olur.' },
+  { id: 'sehnaz', ad: 'Şehnaz',          alt: ['d-hicaz', 'Dügâh'], ust: ['b-rast', 'Neva'],    karar: 'Dügâh', guclu: 'Muhayyer', yeden: 'Rast', donanim: ['Si4-bk', 'Do5+bk'], seyir: 'inici', gucluFarkli: true, donanimFarkli: true,
+    not: 'Tizde, Hüseyni üzerindeki Hümayun dizisiyle başlar; sonra Hicaz ailesine geçer ve Dügâh’ta karar verir. Gösterilen dizi karar bölümüdür, sesleri Hicaz ile aynıdır. Yarım karar Muhayyer’de Bûselik çeşnisiyle yapılır; ikinci güçlüsü Hüseyni’dir. Tizdeki Nim Şehnaz donanıma yazılmaz, eserin içinde gösterilir.' },
+  { id: 'evic', ad: 'Eviç',              alt: ['d-segah', 'Irak'], ust: ['d-ussak', 'Dügâh'], kes: 1, uzat: ['b-rast', 'Neva'], karar: 'Irak', guclu: 'Evç', yeden: 'Acem Aşiran', donanim: ['Si4-k', 'Fa5+bk'], seyir: 'inici', gucluFarkli: true,
+    not: 'Adını tiz durağından alır: Evç perdesinde Segâh çeşnisiyle yarım karar yapar. İkinci güçlüsü Dügâh’tır; oraya Uşşak çeşnisiyle inilir, sonra Irak’ta karar verilir. Dügâh’taki Uşşak iyice duyurulmazsa ezgi Ferahnâk’a benzer.' },
+  { id: 'bestenigar', ad: 'Bestenigâr',  alt: ['d-segah', 'Irak'], ust: ['d-saba', 'Dügâh'], kes: 1, uzat: ['d-hicaz', 'Çargâh'], karar: 'Irak', guclu: 'Çargâh', yeden: 'Acem Aşiran', donanim: ['Si4-k', 'Re5-bk'], seyir: 'inici-çıkıcı', gucluFarkli: true, donanimFarkli: true,
+    not: 'Saba makamı uzunca gösterilir, sonra Irak’taki Segâh dörtlüsüyle biter. Yarım karar, Saba’daki gibi Çargâh’tadır. Dügâh’ta Saba çeşnisiyle durmak, Irak’a inmeden önceki son molaya benzer. Irak ile Hicaz arka arkaya gelince Hicaz biraz dik basılır; yazımı değişmez.' }
 ];
 // 2.12: seyir türleri (TDV ve MEB programı)
 const MAKAM_SEYIR = { cargah: 'çıkıcı', rast: 'çıkıcı', ussak: 'çıkıcı', kurdi: 'çıkıcı', huseyni: 'inici-çıkıcı', buselik: 'çıkıcı', hicaz: 'inici-çıkıcı',
@@ -104,11 +114,18 @@ function gocurPerde(araliklar, perde, smin, smax) {
 
 const MAKAMLAR = MAKAM_HAM.map(function (m) {
   const alt = CESNI[m.alt[0]], ust = CESNI[m.ust[0]], kes = m.kes || 0;
-  const dizi = gocurPerde(alt.araliklar.slice(0, alt.araliklar.length - kes).concat(ust.araliklar), PERDE[m.karar], 20, 50);
+  let ara = alt.araliklar.slice(0, alt.araliklar.length - kes).concat(ust.araliklar);
+  if (m.uzat) {
+    let k = PERDE[m.karar].koma, i = 0;
+    while (k < PERDE[m.uzat[1]].koma) k += ara[i++];
+    ara = ara.slice(0, i).concat(CESNI[m.uzat[0]].araliklar).slice(0, 7);
+  }
+  const dizi = gocurPerde(ara, PERDE[m.karar], 20, 50);
   const o = Object.assign({}, m, {
     oge: 'm:' + m.id,
     altC: alt, ustC: ust,
     altAd: alt.ad + ' (' + m.alt[1] + ')', ustAd: ust.ad + ' (' + m.ust[1] + ')',
+    uzatAd: m.uzat ? CESNI[m.uzat[0]].ad + ' (' + m.uzat[1] + ')' : null,
     dizi: dizi, gucluIdx: alt.notalar.length - 1 - kes,
     donanimNota: m.donanim.map(function (x) { return notaOku(x); })
   });
@@ -126,6 +143,27 @@ const MAKAMLAR = MAKAM_HAM.map(function (m) {
 });
 const MAKAM = {};
 MAKAMLAR.forEach(function (m) { MAKAM[m.id] = m; });
+// 0.47: tek diziye sığmayan makamların bölümleri, tizden karara doğru. 'çeşni@perde' ya da kendi yerindeki makam dizisi
+const MAKAM_BOLUM = {};
+Object.entries({
+  acem: ['b-cargah@Acem', 'beyati'],
+  sehnaz: ['d-hicaz@Hüseyni', 'hicaz'],
+  evic: ['d-segah@Evç', 'b-rast@Neva', 'ussak', 'd-segah@Irak'],
+  bestenigar: ['saba', 'd-segah@Irak'],
+  acemasiran: ['b-cargah@Acem', 'beyati', 'acemasiran'],
+  acemkurdi: ['b-cargah@Acem', 'beyati', 'kurdi'],
+  muhayyerkurdi: ['muhayyer', 'kurdi'],
+  ferahnak: ['b-rast@Neva', 'b-rast@Dügâh', 'b-ferahnak@Irak']
+}).forEach(function (x) {
+  MAKAM_BOLUM[x[0]] = x[1].map(function (b) {
+    const p = b.split('@');
+    // makamın kendi adını taşıyan bölüm cevabı söylerdi
+    if (p[0] === 'acemasiran') return { ad: 'Çargâh dizisi (Acem Aşiran)', notalar: MAKAM.acemasiran.dizi };
+    return p[1] ? { ad: CESNI[p[0]].ad + ' (' + p[1] + ')', notalar: gocurPerde(CESNI[p[0]].araliklar, PERDE[p[1]], 20, 50) } : { ad: MAKAM[b].ad + ' dizisi (' + MAKAM[b].karar + ')', notalar: MAKAM[b].dizi };
+  });
+});
+function bolumMetni(m) { return MAKAM_BOLUM[m.id].map(function (b) { return '<b>' + b.ad + '</b>'; }).join(', sonra '); }
+function makamYapisi(m) { return m.altAd + ' + ' + m.ustAd + (m.uzatAd ? ' + ' + m.uzatAd : ''); }
 function makamlar(idler) { return idler.map(function (i) { return MAKAM[i]; }); }
 
 function donanimAnahtar(m) { return m.donanimNota.map(function (n) { return n.h + n.a; }).sort().join() || '-'; }
@@ -139,14 +177,14 @@ function makamDiziPorte(m) {
   return { notalar: m.dizi.map(function (n, i) { return i === g ? Object.assign({ renk: 'var(--vurgu)' }, n) : n; }), aralik: 34, enAz: 330, etiketler: et };
 }
 function makamAciklama(m) {
-  return '<b>' + m.ad + '</b> = ' + m.altAd + ' + ' + m.ustAd + '<br>Karar: ' + m.karar + ' · Güçlü: ' + m.guclu + ' · Yeden: ' + m.yeden +
+  return '<b>' + m.ad + '</b> = ' + makamYapisi(m) + '<br>Karar: ' + m.karar + ' · Güçlü: ' + m.guclu + ' · Yeden: ' + m.yeden +
     '<br><span class="soluk">Donanım: ' + (m.donanimYazilmaz ? 'yazılmaz' : (m.donanimNota.length ? m.donanimNota.map(function (n) { return HARF_AD[n.h] + ' ' + isaretAdi(n.a); }).join(', ') : 'yok')) + '</span>';
 }
 // Aynı iki parçadan kurulan makamlar (Hüseyni/Muhayyer, Kürdi/Muhayyerkürdi/Acemkürdi) birleşimden ayırt edilemez
 function parcaAnahtar(m) { return m.altAd + '+' + m.ustAd; }
 function kimlikAnahtar(m) { return m.karar + '|' + m.guclu + '|' + parcaAnahtar(m); }
 // Kaynakların ikinci güçlü saydığı perdeler: "güçlüsü hangisi?" sorusunda yanlış şık olarak verilmez
-const MAKAM_GUCLU2 = { acemasiran: ['Acem', 'Dügâh'], muhayyer: ['Hüseyni'], muhayyerkurdi: ['Hüseyni', 'Neva'], acemkurdi: ['Çargâh', 'Neva'], hicazkar: ['Neva'], sultaniyegah: ['Dügâh'], mahur: ['Neva'], tahir: ['Neva'], ferahnak: ['Evç'], kurdilihicazkar: ['Çargâh', 'Neva'] };
+const MAKAM_GUCLU2 = { acemasiran: ['Acem', 'Dügâh'], muhayyer: ['Hüseyni'], muhayyerkurdi: ['Hüseyni', 'Neva'], acemkurdi: ['Çargâh', 'Neva'], hicazkar: ['Neva'], sultaniyegah: ['Dügâh'], mahur: ['Neva'], tahir: ['Neva'], ferahnak: ['Evç'], acem: ['Neva'], sehnaz: ['Hüseyni'], evic: ['Dügâh'], bestenigar: ['Dügâh', 'Segâh'], kurdilihicazkar: ['Çargâh', 'Neva'] };
 function gucluMu(m, perde) { return m.guclu === perde || (MAKAM_GUCLU2[m.id] || []).indexOf(perde) >= 0; }
 function makamCeldirici(m, havuz, sayi, ayirt) {
   return karistir(havuz.filter(function (x) { return x !== m && (!ayirt || ayirt(x) !== ayirt(m)); })).slice(0, sayi);
@@ -358,7 +396,8 @@ function makamKarti(m) {
         h('div', { class: 'kartPorte' }, porteSVG(makamDiziPorte(m))),
         m.donanimNota.length ? h('div', { class: 'kartPorte kucuk' }, porteSVG({ notalar: [], donanim: m.donanimNota, enAz: 150 })) : null);
     },
-    metin: '<p><b>' + kacis(m.altAd) + '</b> + <b>' + kacis(m.ustAd) + '</b></p>' +
+    metin: '<p><b>' + kacis(m.altAd) + '</b> + <b>' + kacis(m.ustAd) + '</b>' + (m.uzatAd ? ' + <b>' + kacis(m.uzatAd) + '</b>' : '') + '</p>' +
+      (MAKAM_BOLUM[m.id] ? '<p>Bölümleri: ' + bolumMetni(m) + '</p>' : '') +
       '<p>Karar: <b>' + m.karar + '</b> · Güçlü: <b>' + m.guclu + '</b> · Yeden: <b>' + m.yeden + '</b></p>' +
       '<p>Donanım: ' + (m.donanimYazilmaz ? 'işaret yazılmaz' : m.donanimNota.length ? m.donanimNota.map(function (n) { return HARF_AD[n.h] + ' ' + isaretAdi(n.a); }).join(', ') : 'yok') + '</p>' +
       (m.not ? '<p class="soluk">' + kacis(m.not) + '</p>' : '')

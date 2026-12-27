@@ -1036,7 +1036,7 @@ function kaMakamCiz(g, A) {
   const p = parcalar.length ? parcalar[A.seyirNo % parcalar.length] : null;
   const kom = kMakamKomalar(m);
   const kart = h('div', { class: 'kaKart' },
-    h('div', { class: 'kaBaslik' }, h('b', null, m.ad), h('span', null, m.altAd + ' + ' + m.ustAd)),
+    h('div', { class: 'kaBaslik' }, h('b', null, m.ad), h('span', null, makamYapisi(m))),
     h('div', { class: 'kartPorte' }, porteSVG(makamDiziPorte(m))),
     h('div', { class: 'kulakSatir' },
       kaDugme('▶ Dizi', function () { return kulakDiziOlay(kom, 'ci', A.yavas ? 0.6 : 0.4); }),

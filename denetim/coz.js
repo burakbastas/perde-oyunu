@@ -219,6 +219,14 @@ kural('alt', /^Hangi perde yalnız (.+) dizisinde var/, (q, s, e) => {
   if (a.ad !== e[1] || a.karar === undefined) throw new Error('makam uyuşmuyor');
   return V(a) && !V(b);
 });
+// Bölümlü makamlar: portedeki bölümün adı, bölümlerden makam
+const bolumler = Object.values(B.bolum).flat();
+kural('alt', /^Portede bu makamın bir bölümü var/, (q, s) => {
+  const k = komalari(q.soru), b = bolumler.find(x => x.ad === T(s));
+  if (!b) throw new Error('bölüm yok: ' + T(s)); if (!B.bolum[M(q)].some(x => esit(x.komalar, k))) throw new Error('porte bu makamın bölümü değil');
+  return esit(b.komalar, k);
+});
+kural('alt', /^Bu bölümler hangi makamı verir/, (q, s) => { mk(T(s)); return (B.bolum[T(s)] || []).map(b => b.ad).join(', sonra ') === M(q); });
 kural('alt', /^Mavi nokta başlangıç/, (q, s, m, sp) => sp(q.soru).seyir === T(s));
 kural('alt', /^Bu anlatıma uyan çizgi/, (q, s, m, sp) => ({ 'Karar civarından başlar, güçlüye ve tize doğru yükselir, sonunda karara iner.': 'çıkıcı', 'Tiz bölgeden başlar, aşağı doğru inerek karara varır.': 'inici', 'Güçlü civarından başlar, iki yana gezinir, sonunda karara iner.': 'inici-çıkıcı' }[M(q)] === sp(s).seyir));
 kural('alt', /^Bu makamın seyrini hangi çizgi/, (q, s, m, sp) => mk(M(q)).seyir === sp(s).seyir);
@@ -351,6 +359,10 @@ function digerCoz(q, sp) {
       if (d.havuz.length !== 6) h.push('yanlış adım eksik');
       if (d.havuz.filter(z => !b.includes(z.key)).some(z => /asma karar/.test(z.metin))) h.push('ikinci asma karar taşı');
       d.havuz.filter(z => !b.includes(z.key)).forEach(z => { if (t.includes(z.metin)) h.push('yanlış adım doğruyla aynı'); });
+    }
+    else if (/^Bölümlerinden kur/.test(alt)) {
+      if (!esit(b.map(metin), B.bolum[m].map(x => x.ad))) h.push('bölümler');
+      if (d.havuz.length < b.length + 2) h.push('yanlış bölüm az'); if (d.havuz.some(z => !bolumler.some(x => x.ad === z.metin))) h.push('tanınmayan bölüm');
     }
     else if (/^En tiz ahenk önce/.test(alt)) { const y = b.map(k => ahenk[k].yarim); if (!y.every((v, i) => !i || v > y[i - 1])) h.push('sıra'); }
     else h.push('tanınmayan dizi sorusu: ' + m + ' | ' + alt);

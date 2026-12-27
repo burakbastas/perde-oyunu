@@ -29,7 +29,11 @@ const ASMA = {
   tahir: [['Neva', 'b-rast', ['b-buselik']], ['Evç', 'd-segah'], ['Segâh', 'b-segah', ['b-ferahnak']], ['Çargâh', 'b-cargah']],
   nikriz: [['Dügâh', 'd-hicaz'], ['Segâh', 'b-segah', ['b-ferahnak']], ['Nim Hicaz', null], ['Dik Kürdi', null], ['Hüseyni', 'd-ussak']],
   mustear: [['Çargâh', 'b-rast'], ['Dügâh', 'd-ussak'], ['Rast', 'b-rast']],
-  ferahnak: [['Dügâh', 'b-rast'], ['Segâh', 'b-ferahnak'], ['Yegâh', 'b-rast']]
+  ferahnak: [['Dügâh', 'b-rast'], ['Segâh', 'b-ferahnak'], ['Yegâh', 'b-rast']],
+  acem: [['Segâh', 'b-segah', ['b-ferahnak']], ['Çargâh', 'b-nikriz']],
+  sehnaz: [['Hüseyni', 'd-hicaz', ['d-ussak']], ['Neva', 'b-nikriz', ['b-rast', 'b-buselik']], ['Rast', 'b-nikriz'], ['Nim Hicaz', null], ['Dik Kürdi', null]],
+  evic: [['Dügâh', 'd-ussak'], ['Neva', 'b-rast', ['b-buselik']], ['Rast', 'b-rast']],
+  bestenigar: [['Dügâh', 'd-saba'], ['Segâh', null], ['Rast', 'd-rast']]
 };
 const AK_1 = ['rast', 'ussak', 'huseyni'], AK_2 = ['kurdi', 'buselik', 'hicaz', 'humayun', 'uzzal', 'zirguleli'], AK_3 = ['karcigar', 'suzinak'];
 const AK_TUM = AK_1.concat(AK_2, AK_3);

@@ -676,6 +676,10 @@ function hakkinda() {
 }
 function yenilikler() {
   sayfa('🆕 Yenilikler', h('div', { class: 'metinSayfa', html:
+    '<h3>Sürüm 0.47</h3><ul>' +
+    '<li>🏵️ <b>Dört makam daha: Acem, Şehnaz, Eviç ve Bestenigâr.</b> Bunlar birkaç bölümden kurulur. Yeni ünitede ezginin hangi bölümde başladığını, hangisinde karar verdiğini öğreniyorsun.</li>' +
+    '<li>🧩 <b>Bölümlerinden kur:</b> makamı, tizden karara doğru bölümlerini dizerek kuruyorsun. Acemkürdi, Acemaşiran, Muhayyerkürdi ve Ferahnâk kartlarında da artık bölümler yazıyor.</li>' +
+    '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
     '<h3>Sürüm 0.46</h3><ul>' +
     '<li>🏵️ <b>Üç makam daha: Nikriz, Müstear ve Ferahnâk.</b> Adını çeşnisinden alan bu makamlar için Makam dalında yeni bir ünite var. “Hangi ses ayırır?” sorularında iki dizinin farkını buluyorsun.</li>' +
     '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
@@ -683,10 +687,6 @@ function yenilikler() {
     '<li>🏵️ <b>Üç yeni makam: Beyâtî, Neva ve Tahir.</b> Makam dalında yeni bir ünite: dizisi tanıdık makamları güçlüsünden ve seyrinden ayırmayı öğreniyorsun.</li>' +
     '<li>📏 Bu makamlar Koleksiyon, Hızlı bakış ve Makam karşılaştır’da da var.</li>' +
     '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
-    '<h3>Sürüm 0.44</h3><ul>' +
-    '<li>⚖️ <b>Makamı karıştırırsan ikisi yan yana.</b> Yanlış makamı seçince doğru makamla dizileri ve ayrıldıkları yerler görünür. Karar ve güçlü sorularında doğru perde ve senin seçimin dizide işaretlenir.</li>' +
-    '<li>🎯 <b>Tekrar daha isabetli.</b> Her makamın karar, güçlü, donanım, dizi ve seyir bilgisi ayrı izleniyor: hangisini karıştırdıysan o yeniden soruluyor.</li>' +
-    '<li>🃏 Koleksiyon’daki makam kartında bu bilgilerin ne kadar oturduğunu görebilirsin. Eski ilerlemen her birine aktarıldı.</li></ul>' +
     '<p class="kucukNot">İlerlemen ve ünvanın her güncellemede korunur.</p>' }));
 }
 

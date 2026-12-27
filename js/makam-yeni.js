@@ -1,10 +1,10 @@
 // =====================================================
 // YENİ MAKAMLAR (0.45 ve sonrası): paket paket eklenen makam üniteleri
-// Kaynak: TDV İslâm Ansiklopedisi (Bayatî, Nevâ, Tâhir, Müstear, Ferahnâk maddeleri). Makam verisi makam.js'te, durakları asma.js'tedir.
+// Kaynak: TDV İslâm Ansiklopedisi (Bayatî, Nevâ, Tâhir, Müstear, Ferahnâk, Acem, Şehnaz, Eviç, Bestenigâr maddeleri). Makam verisi makam.js'te, durakları asma.js'tedir.
 // =====================================================
 'use strict';
 
-const MK_NEVA3 = ['beyati', 'neva', 'tahir'], MK_CESNILI3 = ['nikriz', 'mustear', 'ferahnak'];
+const MK_NEVA3 = ['beyati', 'neva', 'tahir'], MK_CESNILI3 = ['nikriz', 'mustear', 'ferahnak'], MK_BOLUMLU4 = ['acem', 'sehnaz', 'evic', 'bestenigar'];
 
 // Dizisi aynı olan makamları güçlü ve seyir ayırır: portede dizi, yanında ipuçları; şıkların çoğu aynı diziyi kullanır
 function mkIkizSorusu(ids, havuz) {
@@ -35,6 +35,45 @@ function mkSesFarkiSorusu(ciftler) {
     aciklama: '<b>' + a.ad + '</b>: ' + a.dizi.map(ad).join(' – ') + '<br><b>' + b.ad + '</b>: ' + b.dizi.map(ad).join(' – ') });
 }
 
+// ---- Bölümlü makamlar (0.47) ----
+function bolumAciklama(m) { return '<b>' + m.ad + '</b>: ' + bolumMetni(m) + '. Karar ' + m.karar + ', güçlü ' + m.guclu + ', ' + m.seyir + ' seyir.'; }
+function bolumImza(b) { return b.notalar.map(komaOf).join(); }
+// Verilen makamlarınkinden başka bölümler: önce öteki bölümlü makamlardan
+function bolumCeldirici(m, sayi) {
+  const L = benzersiz(Object.keys(MAKAM_BOLUM).reduce(function (a, id) { return a.concat(MAKAM_BOLUM[id]); }, []), bolumImza), kendi = MAKAM_BOLUM[m.id].map(bolumImza);
+  return karistir(L.filter(function (b) { return kendi.indexOf(bolumImza(b)) < 0; })).slice(0, sayi);
+}
+// Makamı bölümlerinden kur: tizden başlar, karar bölümüyle biter
+function mkBolumKurSorusu(ids) {
+  const m = MAKAM[rastgele(ids)], B = MAKAM_BOLUM[m.id], key = function (b) { return b.ad; };
+  return { oge: m.oge, yon: 'dizi', tip: 'dizi', soru: { metin: m.ad }, alt: 'Bölümlerinden kur: tizden başla, karar bölümüyle bitir',
+    dizi: { havuz: karistir(B.concat(bolumCeldirici(m, B.length > 3 ? 2 : 3))).map(function (b) { return { key: key(b), metin: b.ad }; }), uzunluk: B.length, beklenen: B.map(key), genis: true },
+    dogruMetin: B.map(key).join(', sonra '), ipucu: 'Karar perdesi ' + m.karar + ': son bölüm orada biter', aciklama: bolumAciklama(m) };
+}
+// Bölümlerden makam: şıklarda önce öteki bölümlü makamlar, sonra bölümlerde adı geçen makamlar
+function mkBolumMakamSorusu(ids) {
+  const m = MAKAM[rastgele(ids)], metin = MAKAM_BOLUM[m.id].map(function (b) { return b.ad; }).join(', sonra ');
+  const adli = MAKAMLAR.filter(function (x) { return x !== m && !MAKAM_BOLUM[x.id] && metin.indexOf(x.ad + ' dizisi') >= 0; });
+  const bolumlu = karistir(Object.keys(MAKAM_BOLUM).filter(function (id) { return id !== m.id; })).map(function (id) { return MAKAM[id]; });
+  return ykSecim({ oge: m.oge, yon: 'dizi', soru: metin, alt: 'Bu bölümler hangi makamı verir?', dogru: m.ad, yanlislar: karistir(adli).slice(0, 1).concat(bolumlu).slice(0, 3).map(function (x) { return x.ad; }),
+    ipucu: 'Son bölüm kararın yerini, ilk bölüm ezginin nereden başladığını söyler', aciklama: bolumAciklama(m) });
+}
+// Portedeki bölümün adı: çeşniyi ve yerini birlikte okutur
+function mkBolumPorteSorusu(ids) {
+  const m = MAKAM[rastgele(ids)], b = rastgele(MAKAM_BOLUM[m.id]);
+  const dis = karistir(MAKAM_BOLUM[m.id].concat(bolumCeldirici(m, 6)).filter(function (x) { return x !== b && x.notalar.length === b.notalar.length; }));
+  const dolgu = bolumCeldirici(m, 9).concat(MAKAM_BOLUM[m.id]).filter(function (x) { return x !== b && dis.indexOf(x) < 0; });
+  const q = ykSecim({ oge: m.oge, yon: 'dizi', soru: m.ad, alt: 'Portede bu makamın bir bölümü var. Hangisi?', dogru: b.ad, yanlislar: dis.concat(dolgu).slice(0, 3).map(function (x) { return x.ad; }),
+    ipucu: 'Önce ilk sesin perdesini, sonra aralıkları oku', aciklama: bolumAciklama(m) });
+  q.soru.porte = { notalar: b.notalar, aralik: b.notalar.length > 5 ? 33 : 40, enAz: b.notalar.length > 5 ? 320 : 240 };
+  return q;
+}
+function bolumKarti(m) {
+  return { baslik: m.ad + ': bölüm bölüm', cizim: function () {
+    return h('div', null, MAKAM_BOLUM[m.id].map(function (b, i) { return h('div', { class: 'hkMakam' }, h('div', { class: 'hkEtiket' }, (i + 1) + '. ' + b.ad), hkPorte({ notalar: b.notalar, aralik: 33, enAz: 320 })); }));
+  }, metin: '<p>Ezgi ' + (m.seyir === 'inici' ? 'tizden başlar, bu sırayla iner' : 'bu sırayla yürür') + ' ve <b>' + m.karar + '</b>’' + (perdeDe(m.karar).split('’')[1]) + ' karar verir.</p>' };
+}
+
 (function () {
   const oge = function (L) { return L.map(function (i) { return 'm:' + i; }); };
   const kart = function (L) { return function () { return makamlar(L).map(makamSeyirliKart); }; };
@@ -44,9 +83,9 @@ function mkSesFarkiSorusu(ciftler) {
   const sirala = function (Y) { return ykUretici(function () { return mkSeyirSiralaSorusu(makamlar(Y)); }); };
   const durak = function (Y) { return ykKarma([S(akPerdeSorusu, Y), S(akTurSorusu, Y), S(skDurak, Y)]); };
   const yaz = function (Y) { return ykKarma([sirala(Y), makamUretici({ havuz: Y, tipler: ['diziYaz'] })]); };
-  const ekle = function (u, Y, giris) {
+  const ekle = function (u, Y, giris, kartlar) {
     u.dal = 'makam'; u.ogeler = oge(Y); u.giris = giris;
-    u.ders = function () { return giris().concat(kart(Y)()); };
+    u.ders = function () { return giris().concat((kartlar || kart(Y))()); };
     MAKAM_UNITELER.push(u);
   };
 
@@ -87,6 +126,30 @@ function mkSesFarkiSorusu(ciftler) {
     return [{ baslik: 'Adını çeşnisinden alan makamlar', metin: '<p>Nikriz, Müstear ve Ferahnâk beşlilerini Dörtlü-Beşli dalında görmüştün. Şimdi bu çeşnilerin adını taşıyan makamlara bakıyoruz.</p>' +
       '<p>Üçünün kararı başka perdededir: <b>Nikriz</b> Rast’ta, <b>Müstear</b> Segâh’ta, <b>Ferahnâk</b> Irak’ta karar verir.</p>' }];
   });
+
+  // ---- 0.47: bölümlerden kurulan dört makam ----
+  const Y9 = MK_BOLUMLU4, E9 = ['ussak', 'beyati', 'muhayyer', 'hicaz', 'uzzal', 'saba', 'segah', 'rast', 'tahir', 'ferahnak'];
+  const B9 = Y9.concat(['acemkurdi', 'acemasiran', 'muhayyerkurdi', 'ferahnak']);
+  const T9 = ['gucluDokun', 'makamDonanim', 'makamDiziSec', 'kararPorte', 'guclu', 'donanimMakam', 'diziMakam', 'yeden'];
+  const bolumlu = function (L) { return function () { return makamlar(L).reduce(function (a, m) { return a.concat(makamSeyirliKart(m), bolumKarti(m)); }, []); }; };
+  const ikiz9 = ykUretici(function () { return mkIkizSorusu(['acem', 'sehnaz'], ['ussak', 'beyati', 'hicaz', 'uzzal', 'kurdi', 'huseyni']); });
+  const fark9 = ykUretici(function () { return mkSesFarkiSorusu([['evic', 'ferahnak'], ['bestenigar', 'evic'], ['sehnaz', 'muhayyer'], ['acem', 'tahir']]); });
+  ekle({
+    id: 'mk9', ad: 'Acem, Şehnaz, Eviç ve Bestenigâr', kisa: 'Birkaç bölümden kurulan dört makam',
+    seviyeler: [
+      adimSeviye('mk9-a', 'Acem ve Şehnaz', uret(['acem', 'sehnaz'], E9, T9), { yeniOge: oge(['acem', 'sehnaz']), kartlar: bolumlu(['acem', 'sehnaz']) }),
+      adimSeviye('mk9-b', 'Eviç ve Bestenigâr', uret(['evic', 'bestenigar'], E9.concat(['acem', 'sehnaz']), T9), { yeniOge: oge(['evic', 'bestenigar']), kartlar: bolumlu(['evic', 'bestenigar']) }),
+      adimSeviye('mk9-bolum', 'Bölümlerinden tanı ve kur', ykKarma([S(mkBolumPorteSorusu, Y9), S(mkBolumMakamSorusu, B9), S(mkBolumKurSorusu, Y9)]), { soruSay: 9 }),
+      adimSeviye('mk9-ayir', 'Benzerinden ayır', ykKarma([ikiz9, fark9, seyir(Y9), fark9]), {}),
+      adimSeviye('mk9-durak', 'Nerede durur?', durak(Y9), {}),
+      { id: 'mk9-yer', tip: 'yer', yeni: true, ad: 'Seyri sırala, diziyi yaz', soruSay: 6, uret: yaz(Y9) },
+      { id: 'mk9-boss', tip: 'boss', yeni: true, ad: 'Ünite finali', soruSay: 12, uret: ykKarma([S(mkBolumMakamSorusu, B9), uret(Y9, E9, ['gucluDokun', 'makamDonanim', 'kararPorte', 'makamDiziSec']), S(akPerdeSorusu, Y9), S(mkBolumKurSorusu, B9), ikiz9, S(mkBolumPorteSorusu, B9), sirala(Y9), S(skMakamCizgi, Y9)]) }
+    ]
+  }, Y9, function () {
+    return [{ baslik: 'Bölüm bölüm makam', metin: '<p>Bazı makamlar tek diziyle anlatılamaz. Ezgi önce bir bölümde gezinir, sonra başka bir bölüme geçer ve orada karar verir.</p>' +
+      '<p>Bu makamları tanımak için iki şeye bak: ezgi <b>hangi bölümde başlıyor</b>, <b>hangi bölümle bitiyor</b>? Örneğin Bestenigâr, Saba olarak başlar ama Irak’ta biter.</p>' +
+      '<p>Dizi sorularında <b>karardan başlayan</b> sesler gösterilir; tizdeki bölümleri ayrıca göreceksin.</p>' }];
+  }, bolumlu(Y9));
 
   MAKAM_UNITELER.forEach(function (x, j) { x.no = j + 1; });
 })();
