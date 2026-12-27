@@ -115,6 +115,8 @@ function yolCiz(g, kaydir) {
   uniteler.forEach(function (u) {
     const blok = uniteBlok(u);
     g.appendChild(blok);
+    const tadim = !YOL_FILTRE && u.seviyeler.some(function (s) { return s.tadim; }) && tadimKarti(u);
+    if (tadim) g.appendChild(tadim);
     if (HEDEF_UNITE) { if (u.id === HEDEF_UNITE) hedef = blok; }
     else if (!hedef && !u.sonsuz && !uniteBitti(u) && u.seviyeler.some(acikMi)) hedef = blok;
   });
@@ -182,7 +184,7 @@ function uniteBlok(u) {
     } else {
       const s = x.s, ac = acikMi(s), bit = bittiMi(s), ib = istegeBagliMi(s);
       durum = bit ? (DURUM.altin[u.id] ? 'altin' : 'bitti') : ac ? 'acik' : 'kilit';
-      etiket = !ac ? '🔒' : ib ? '✚' : s.tip === 'boss' ? '👑' : s.tip === 'yer' ? '✍️' : String(u.seviyeler.filter(function (z) { return z.tip === 'seviye' && !istegeBagliMi(z); }).indexOf(s) + 1);
+      etiket = !ac ? '🔒' : s.tadim ? '🌹' : ib ? '✚' : s.tip === 'boss' ? '👑' : s.tip === 'yer' ? '✍️' : String(u.seviyeler.filter(function (z) { return z.tip === 'seviye' && !istegeBagliMi(z); }).indexOf(s) + 1);
       if (ib) boyut = 50;
       if (s.tip === 'boss') boyut = 72;
       if (bit) yildiz = yildizOf(s.id);
@@ -326,7 +328,7 @@ function seviyeGiris(s) {
     h('h2', null, (s.tip === 'boss' ? '👑 ' : s.tip === 'yer' ? '✍️ ' : '') + s.ad),
     h('p', null, s.soruSay + ' soru · ' + kalpTahmini(s) + ' kalp' + (s.sure ? ' · ⏱️ her soru için süre var' : '')),
     h('p', { class: 'soluk' }, TIP_ACIKLAMA[s.tip]),
-    istegeBagliMi(s) ? h('p', { class: 'kucukNot' }, s.bonus ? '✚ Köprü seviyesi: isteğe bağlı. Zor bir adımın öncesinde ara basamak; atlarsan sıradaki seviye kilitlenmez.' : uniteBitti(u) ? '✚ Bu üniteyi önceden bitirdiğin için bu yeni seviye isteğe bağlı.' : '✚ İlerisini geçtiğin için bu yeni seviye isteğe bağlı.') : null,
+    istegeBagliMi(s) ? h('p', { class: 'kucukNot' }, s.tadim ? '🌹 Tadımlık: isteğe bağlı. Bildiğin dörtlüden bir makam kurarsın; Makam dalı ileride ayrıntılı anlatır.' : s.bonus ? '✚ Köprü seviyesi: isteğe bağlı. Zor bir adımın öncesinde ara basamak; atlarsan sıradaki seviye kilitlenmez.' : uniteBitti(u) ? '✚ Bu üniteyi önceden bitirdiğin için bu yeni seviye isteğe bağlı.' : '✚ İlerisini geçtiğin için bu yeni seviye isteğe bağlı.') : null,
     yildizOf(s.id) ? h('p', null, 'Rekorun: ' + '★'.repeat(yildizOf(s.id)) + '☆'.repeat(3 - yildizOf(s.id))) : null,
     h('p', { class: 'kucukNot' }, '⭐ Cüzdanın: ' + cuzdan() + ' · Joker kullanırsan bu seviyeden en fazla 2 ⭐ alırsın.'),
     dersUyari ? h('div', { class: 'uyariKutu' }, '📖 Bu ünitenin dersini henüz görmedin. Önce dersi görmek ister misin?',
@@ -676,15 +678,15 @@ function hakkinda() {
 }
 function yenilikler() {
   sayfa('🆕 Yenilikler', h('div', { class: 'metinSayfa', html:
+    '<h3>Sürüm 0.52</h3><ul>' +
+    '<li>🌹 <b>İlk makamın: Rast.</b> Rast ve Uşşak dörtlülerini bitirince Meşk Yolu’nda isteğe bağlı on soruluk bir tadımlık açılır. Bildiğin dörtlüden ilk makamını kurarsın.</li>' +
+    '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
     '<h3>Sürüm 0.51</h3><ul>' +
     '<li>🔀 <b>Geçki:</b> Makam dalında yeni ünite. Ezginin nerede makam değiştirdiğini notadan buluyor, geçkiyi haber veren notaya dokunuyorsun.</li>' +
     '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
     '<h3>Sürüm 0.50</h3><ul>' +
     '<li>🥁 <b>Dört usul daha:</b> Frenkçin (12), Nim Evsat (13), Devr-i Revan (14) ve Raksan (15). Bendir’de de çalabilirsin.</li>' +
     '<li>🧱 <b>Büyük usuller:</b> Çifte Düyek, Fahte, Çember, Devr-i Kebîr, Muhammes, Hafif ve Berefşan’ı küçük usullerden kendin kuruyorsun. Sonunda beş usullük <b>Zencir bulmacası</b> var.</li>' +
-    '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
-    '<h3>Sürüm 0.49</h3><ul>' +
-    '<li>🎹 <b>Batı Teorisi’nde akorlar:</b> beş yeni ünite. Üç sesli akorlar, akor çevrimleri, tonun yedi akoru, dominant yedili ve kadanslar. Akoru porteye kuruyor, kökünü buluyor, bir cümlenin nasıl bittiğini notadan okuyorsun.</li>' +
     '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
     '<p class="kucukNot">İlerlemen ve ünvanın her güncellemede korunur.</p>' }));
 }

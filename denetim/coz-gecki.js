@@ -55,3 +55,19 @@ ekTip.unshift(q => {
   q.yer.slotlar.forEach((s, i) => { if (!!s.sabit === Y.includes(mod(b.komalar[i])) || s.sabit && koma(s.sabit) !== b.komalar[i]) h.push('verilen ses: ' + (i + 1)); });
   return h;
 });
+
+// ---- "İlk makamın: Rast" tadımlığı ----
+const { cesni } = require('./bilgi'), RAST = () => mk('Rast');
+const portesi = q => q.soru.porte.notalar.map(koma), fark = L => L.slice(1).map((x, i) => x - L[i]);
+kural('alt', /^Üstüne bir tanini eklersen/, (q, s) => { const P = portesi(q), c = Object.values(cesni).find(x => x.ad === 'Rast Dörtlüsü'); if (!es(fark(P), c.aralik) || P[0] !== perde.Rast.k) throw new Error('Rast dörtlüsü değil'); return perde[T(s)].k === P[3] + 9; });
+kural('alt', /^Neva’da kurulan bu dörtlü/, (q, s) => { const P = portesi(q), c = Object.values(cesni).find(x => x.ad === T(s).replace('dörtlüsü', 'Dörtlüsü')); if (P[0] !== perde.Neva.k) throw new Error('Neva’da değil'); return es(fark(P), c.aralik); });
+ekTip.unshift(q => {
+  const a = q.alt || '', h = [], k = RAST().komalar;
+  if (/^Perdelerini pestten tize diz/.test(a)) { if (!es(q.dizi.beklenen.map(x => perde[x].k), k.slice(0, 5))) h.push('beşlinin perdeleri'); return h; }
+  if (/^İki parçasını diz/.test(a)) {
+    const P = q.dizi.beklenen.map(t => { const r = t.match(/^(.+) (beşlisi|dörtlüsü) \((.+)\)$/), c = Object.values(cesni).find(x => x.ad === r[1] + ' ' + r[2][0].toLocaleUpperCase('tr') + r[2].slice(1)); return c.aralik.reduce((L, x) => L.concat(L[L.length - 1] + x), [perde[r[3]].k]); });
+    if (!es(P[0].concat(P[1].slice(1)), k)) h.push('parçalar diziyi vermiyor'); return h;
+  }
+  const r = q.tip === 'ozel' && a.match(/(karara|güçlüye) dokun$/); if (!r) return null;
+  const i = q.dokun.hedef; if (!es(q.dokun.notalar.map(koma), k)) h.push('dizi'); if (i.length !== 1 || k[i[0]] !== perde[r[1] === 'karara' ? RAST().karar : RAST().guclu].k || q.dogruMetin !== komadan[k[i[0]]].ad) h.push('hedef'); return h;
+});

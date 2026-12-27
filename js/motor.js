@@ -455,7 +455,7 @@ function dengeliSec(s, n) {
   }
   return sonuc;
 }
-function seviyeSorulari(s, n) { return sorulariTekille(dengeliSec(s, n || s.soruSay), s.uret); }
+function seviyeSorulari(s, n) { return s.sirali ? s.uret(n || s.soruSay) : sorulariTekille(dengeliSec(s, n || s.soruSay), s.uret); }
 function turBaslat(o) {
   if (!o.sorular || !o.sorular.length) { toast('Bu turda soru yok'); return; }
   TUR = Object.assign({ k: 0, hata: 0, dogru: 0, atlanan: 0, ceza: 0, jokerSay: 0, jokerKullandi: false, yeniKart: [], q: null, zaman: null }, o);

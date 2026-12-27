@@ -241,6 +241,12 @@ ol.hesap li { margin: 3px 0; }
 .bos { color: var(--cizgi); }
 .buradasin { position: absolute; width: 90px; background: var(--safran); color: #3b2a00; font-weight: 900; font-size: 11px; letter-spacing: .5px;
   text-align: center; padding: 6px 4px; border-radius: 10px; box-shadow: var(--golge); pointer-events: none; }
+/* 0.52: tadımlık daveti */
+.tadimKart { display: flex; align-items: center; gap: 12px; width: 100%; margin: 6px 0 18px; padding: 12px 14px; border: 2px dashed var(--vurgu); border-radius: 16px; background: var(--kart); color: var(--metin); text-align: left; font: inherit; cursor: pointer; }
+.tadimKart.kilitli { border-color: var(--cizgi); opacity: .75; }
+.tadimIkon { font-size: 28px; line-height: 1; }
+.tadimMetin { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.tadimMetin small { color: var(--soluk); }
 .yolSon { text-align: center; color: var(--soluk); margin: 20px 0 10px; }
 .yolSon span svg { width: 70px; height: 70px; }
 .dalKartlar { display: grid; gap: 10px; }

@@ -644,6 +644,13 @@ sina('0.51: geçki notasında donanım ve notanın önündeki işaret birlikte d
   // dokunulan nota: yalnız ilk yabancı ses doğru sayılır
   esit(o.calistir(`[true, false].map(d => { const q = gkSorusu('dokun', GK_KIMLIK_YON), alan = h('div'), dg = h('button'), Q = {}; let s = null; const es = cevapla; cevapla = x => { s = x; }; q.ozel.ciz(alan, q, Q, dg); const i = gkIlkYeni(q.gecki); Q.dokun.sec(d ? i : i - 1); dg.onclick(); cevapla = es; return s; })`), [true, false]);
 });
+sina('0.52: Rast tadımlığı ünite bitince açılır, yolu kesmez, sırayla gelir, Tekrar’a yazılmaz; Rast’ı öğrenene gösterilmez', (o) => {
+  o.calistir('var U = UNITE.db2, s = SEVIYE["db2-rast"], kart = () => { const k = tadimKarti(U); return k && k.classList.contains("kilitli") ? "kilitli" : k ? k.textContent.includes("Tamamlandı") ? "bitti" : "acik" : null; };');
+  esit(o.calistir('[kart(), acikMi(s), uniteIlerleme(U).toplam === U.seviyeler.filter(x => !x.bonus).length]'), ['kilitli', false, true]);
+  esit(o.calistir('gercekUniteler("cesni").slice(0, 2).forEach(u => u.seviyeler.forEach(x => { if (x !== s) DURUM.yildiz[x.id] = 1; })); [kart(), acikMi(s), acikMi(UNITE.db3.seviyeler[0]), siradakiSeviye("cesni").unite.id, uniteBitti(U)]'), ['acik', true, true, 'db3', true]);
+  esit(o.calistir('const A = seviyeSorulari(s), B = seviyeSorulari(s); [A.length, A.every((q, i) => q.alt === B[i].alt), A.some(q => q.oge || q.dinle || q.kulak || q.dinleSecenek)]'), [10, true, false]);
+  esit(o.calistir('UNITE.mk1.seviyeler.forEach(x => { DURUM.yildiz[x.id] = 1; }); const a = kart(); DURUM.yildiz["db2-rast"] = 2; [a, kart()]'), [null, 'bitti']);
+});
 sina('her öğenin adı ve geçerliliği', (o) => {
   const g = ['g:ussak', 'g:' + o.calistir('D_TEMEL[0]'), 'b:a:T5', 'b:t:2', 'b:y:es', 'u:semai'];
   esit(o.calistir(JSON.stringify(g) + '.map(i => [ogeGecerli(i), ogeAdi(i)])'), [[true, 'Uşşak dizisi göçürme'], [true, o.calistir('CESNI[D_TEMEL[0]].ad') + ' göçürme'], [true, 'Tam Beşli'], [true, 'Re majör / Si minör'], [true, 'Aynı tuşun iki adı'], [true, 'Semai']]);
