@@ -1,7 +1,7 @@
 // Ana yoldaki bütün seviyelerden soru üretir, her birini bağımsız çözücüyle yeniden çözer.
 'use strict';
 const { secimCoz, digerCoz } = require('./coz');
-require('./coz-bati'); require('./coz-akor'); require('./coz-usul'); require('./coz-gecki');
+require('./coz-bati'); require('./coz-akor'); require('./coz-usul'); require('./coz-gecki'); require('./coz-goster');
 const { ezgiKurali } = require('./coz-arac');
 const { aciklamaDenet } = require('./aciklama'), { zarfDenet } = require('./zarf');
 // Dörtten az şıklı soru yalnız cevabı doğası gereği az olan biçimlerde olabilir (iki el, üç seyir türü, üç kez çalan dizi…)

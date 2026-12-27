@@ -1097,6 +1097,24 @@ svg.neyBoy, svg.komaCetvel { display: block; width: 100%; height: auto; color: v
 .kcKutu { fill: none; stroke: color-mix(in srgb, var(--soluk) 60%, transparent); stroke-width: 1.2; }
 .kcKutu.dolu { fill: var(--turkuaz); stroke: var(--turkuaz); }
 .kcKutu.yari { fill: color-mix(in srgb, var(--turkuaz) 35%, transparent); stroke: var(--turkuaz); stroke-dasharray: 3 2; }
+/* 0.53: resmin üstünde gösterme */
+.gosterKutu { touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none; }
+svg.gosterCetvel, svg.neyDokun { display: block; width: 100%; height: auto; max-width: 560px; margin: 0 auto; color: var(--metin); }
+svg.neyDokun { max-height: 46vh; }
+.kcKutu.tamam { fill: var(--dogru); stroke: var(--dogru); stroke-dasharray: none; }
+.kcKutu.tamam.yari { fill: color-mix(in srgb, var(--dogru) 35%, transparent); stroke-dasharray: 3 2; }
+.gosterNota { fill: var(--kobalt); }
+.gosterYanlis { fill: var(--yanlis); }
+.gosterAlt { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; }
+.gosterAlt .yerBilgi { flex: 1; }
+.gosterDugme { width: 48px; height: 44px; border: 2px solid var(--cizgi); border-radius: 14px; background: var(--kart); color: var(--metin); font-size: 16px; cursor: pointer; }
+.gosterDugme:disabled { opacity: .3; cursor: default; }
+.neySatir { fill: color-mix(in srgb, var(--turkuaz) 14%, transparent); }
+.neyCubuk.secili, .neyBaspare.secili { fill: var(--turkuaz); }
+.neySatir.tamam { fill: color-mix(in srgb, var(--dogru) 18%, transparent); }
+.neySatir.yanlis { fill: color-mix(in srgb, var(--yanlis) 14%, transparent); }
+.neyCubuk.tamam, .neyBaspare.tamam { fill: var(--dogru); }
+.neyCubuk.yanlis, .neyBaspare.yanlis { fill: var(--yanlis); }
 .siklar.portler .sik svg.neyBoy, .siklar.portler .sik svg.komaCetvel { margin: 6px 0; }
 .soruKutu .klavyeKap.sabit { margin: 0 auto; }
 /* 3.5: çember, şerit, usul birleşimi */

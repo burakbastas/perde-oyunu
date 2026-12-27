@@ -678,15 +678,15 @@ function hakkinda() {
 }
 function yenilikler() {
   sayfa('🆕 Yenilikler', h('div', { class: 'metinSayfa', html:
+    '<h3>Sürüm 0.53</h3><ul>' +
+    '<li>📏 <b>Koma:</b> Artık aralıkları ve işaretleri cetvelin üstünde kendin gösteriyorsun. İşaret sorusunda notanın tize mi peste mi gittiğini de görüyorsun.</li>' +
+    '<li>🪈 <b>Ahenk:</b> Ahengi boylarına göre dizilmiş neylerin üstünde, dokunarak buluyorsun.</li>' +
+    '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
     '<h3>Sürüm 0.52</h3><ul>' +
     '<li>🌹 <b>İlk makamın: Rast.</b> Rast ve Uşşak dörtlülerini bitirince Meşk Yolu’nda isteğe bağlı on soruluk bir tadımlık açılır. Bildiğin dörtlüden ilk makamını kurarsın.</li>' +
     '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
     '<h3>Sürüm 0.51</h3><ul>' +
     '<li>🔀 <b>Geçki:</b> Makam dalında yeni ünite. Ezginin nerede makam değiştirdiğini notadan buluyor, geçkiyi haber veren notaya dokunuyorsun.</li>' +
-    '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
-    '<h3>Sürüm 0.50</h3><ul>' +
-    '<li>🥁 <b>Dört usul daha:</b> Frenkçin (12), Nim Evsat (13), Devr-i Revan (14) ve Raksan (15). Bendir’de de çalabilirsin.</li>' +
-    '<li>🧱 <b>Büyük usuller:</b> Çifte Düyek, Fahte, Çember, Devr-i Kebîr, Muhammes, Hafif ve Berefşan’ı küçük usullerden kendin kuruyorsun. Sonunda beş usullük <b>Zencir bulmacası</b> var.</li>' +
     '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
     '<p class="kucukNot">İlerlemen ve ünvanın her güncellemede korunur.</p>' }));
 }

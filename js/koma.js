@@ -69,6 +69,10 @@ function kmCetvelSoru(tip, havuz) {
     q.soru = { svg: function () { return kmCetvelSVG(v, toplam); } }; q.alt = 'Boyalı kutuları say. Bu hangi aralık?';
     q.siklar = [v].concat(dis).map(function (x) { return { key: x.ad, metin: x.ad }; });
     q.dogru = v.ad; q.dogruMetin = v.ad + ' (' + kmKoma(v) + ' koma)';
+  } else if (tip === 'cetvelHarf') {   // 0.53
+    q.soru = { svg: function () { return kmCetvelSVG(v, toplam); } }; q.alt = 'Boyalı kutuları say. Simge harfi hangisi?';
+    q.siklar = [v].concat(dis).map(function (x) { return { key: x.kod, metin: x.kod }; });
+    q.dogru = v.kod; q.dogruMetin = v.kod + ' (' + v.ad + ')'; q.ipucu = 'Her kutu bir komadır. Aralığın adı: ' + v.ad;
   } else {
     q.soru = { metin: v.ad }; q.alt = 'Cetvelde hangisi? Her kutu bir koma';
     q.siklar = [v].concat(dis).map(function (x) { return { key: x.ad, svg: function () { return kmCetvelSVG(x, toplam); } }; });
@@ -77,7 +81,8 @@ function kmCetvelSoru(tip, havuz) {
   return q;
 }
 function kmSoru0(tip, havuz, agir) {
-  if (tip === 'cetvelAd' || tip === 'adCetvel') return kmCetvelSoru(tip, havuz);
+  if (tip === 'cetvelAd' || tip === 'adCetvel' || tip === 'cetvelHarf') return kmCetvelSoru(tip, havuz);
+  if (tip === 'adGoster' || tip === 'harfGoster' || tip === 'isaretGoster') return kmGosterSoru(tip, havuz, agir);   // 0.53: goster.js
   if (tip === 'simgeAd' || tip === 'adSimge' || tip === 'simgeKoma' || tip === 'simgeKod') {
     const pool = kmSemboller(havuz);
     const adaylar = [];
@@ -146,12 +151,13 @@ function kmSoru0(tip, havuz, agir) {
 // Yanlış cevaptan sonra gösterilen aralık kartı için: sorunun hangi yüzü sorduğu ve şıkların türü
 const KM_KART_YUZ = {
   simgeAd: ['ad', 'ad'], adSimge: [null, 'sembol'], simgeKoma: ['koma', 'koma'], simgeKod: ['harf', 'kod'],
-  adKoma: ['koma', 'koma'], komaAd: ['ad', 'ad'], adKod: ['harf', 'kod'], kodAd: ['ad', 'ad']
+  adKoma: ['koma', 'koma'], komaAd: ['ad', 'ad'], adKod: ['harf', 'kod'], kodAd: ['ad', 'ad'],
+  adGoster: ['koma', 'koma'], harfGoster: ['koma', 'koma'], isaretGoster: [null, 'sembol'], cetvelHarf: ['harf', 'kod']
 };
 function kmSoru(tip, havuz, agir) {
   const q = kmSoru0(tip, havuz, agir);
   const y = KM_KART_YUZ[tip];
-  if (y) q.kmKart = { yuz: y[0] || (String(q.dogru).slice(-1) === '+' ? 'diyez' : 'bemol'), tur: y[1] };
+  if (y) q.kmKart = { yuz: y[0] || ((q.cetvel ? q.cetvel.yon : String(q.dogru).slice(-1)) === '+' ? 'diyez' : 'bemol'), tur: y[1] };
   return q;
 }
 // Şık anahtarından aralığı bul (yanlış seçilen aralığın kartı için)
@@ -232,8 +238,10 @@ function kmUretici(h_, tipler, agir) {
   };
 }
 const KM_TUM = ['adKoma', 'komaAd', 'adKod', 'kodAd'];
-const KM_TUM_G = ['adKoma', 'cetvelAd', 'adKod', 'adCetvel', 'komaAd', 'cetvelAd', 'kodAd', 'adCetvel'];   // 3.5: Koma 1'e cetvel soruları
-const KM_SEMBOL = ['simgeAd', 'adSimge', 'simgeKoma', 'simgeKod'];
+const KM_TUM_G = ['adGoster', 'cetvelAd', 'adKod', 'harfGoster', 'kodAd', 'adGoster', 'cetvelHarf', 'adCetvel'];   // 3.5: Koma 1'e cetvel soruları; 0.53: çoğu cetvel üstünde
+const KM_SEMBOL = ['simgeAd', 'adSimge', 'simgeKoma', 'simgeKod', 'isaretGoster'];
+// Büyük final: 12 sorunun 8'i buradan, 4'ü perde adından işaret
+const KM_FINAL = ['adGoster', 'komaAd', 'adKod', 'kodAd', 'simgeAd', 'adSimge', 'simgeKod', 'isaretGoster'];
 
 function komaCetveliSVG() {
   const W = 300, x0 = 20, x1 = 280;
@@ -284,11 +292,11 @@ const KOMA_UNITELER = [
     kisa: 'AEU’nun 8 işareti: diyezler ve bemoller',
     ogeler: KM_VERI.slice(0, 5).map(function (v) { return v.oge; }),
     seviyeler: [
-      { id: 'km6', tip: 'seviye', ad: 'Diyez ve bemol: Koma, Bakiye', soruSay: 8, uret: kmUretici([0, 1], ['simgeAd', 'adSimge', 'simgeKoma'], 2) },
-      { id: 'km7', tip: 'seviye', ad: 'Diyez ve bemol: dört aralık', soruSay: 10, uret: kmUretici([0, 1, 2, 3], ['simgeAd', 'simgeKoma', 'adSimge', 'simgeKod'], 3) },
-      { id: 'km8', tip: 'seviye', ad: 'Diyez ve bemol: Tanini dahil', soruSay: 10, uret: kmUretici([0, 1, 2, 3, 4], ['simgeAd', 'simgeKoma', 'adSimge', 'simgeKod'], 3) },
+      { id: 'km6', tip: 'seviye', ad: 'Diyez ve bemol: Koma, Bakiye', soruSay: 8, uret: kmUretici([0, 1], ['simgeAd', 'adSimge', 'isaretGoster', 'simgeKoma'], 2) },
+      { id: 'km7', tip: 'seviye', ad: 'Diyez ve bemol: dört aralık', soruSay: 10, uret: kmUretici([0, 1, 2, 3], ['simgeAd', 'simgeKoma', 'adSimge', 'isaretGoster', 'simgeKod'], 3) },
+      { id: 'km8', tip: 'seviye', ad: 'Diyez ve bemol: Tanini dahil', soruSay: 10, uret: kmUretici([0, 1, 2, 3, 4], ['simgeAd', 'simgeKoma', 'adSimge', 'isaretGoster', 'simgeKod'], 3) },
       { id: 'km-yer', tip: 'yer', ad: 'Perde adından işareti koy', soruSay: 8, uret: kmPerdeUretici(KM_PERDE_SIK, [0, 1, 2, 3]) },
-      { id: 'km9', tip: 'boss', ad: 'Büyük final: her şey karışık', soruSay: 12, uret: kmKarmaUretici([0, 1, 2, 3, 4, 5], KM_TUM.concat(KM_SEMBOL), 1, KM_PERDE_SIK, 0.33) }
+      { id: 'km9', tip: 'boss', ad: 'Büyük final: her şey karışık', soruSay: 12, uret: kmKarmaUretici([0, 1, 2, 3, 4, 5], KM_FINAL, 1, KM_PERDE_SIK, 0.33) }
     ]
   },
   {
@@ -296,11 +304,11 @@ const KOMA_UNITELER = [
     kisa: 'Simgeden koma ve harfe, bakiye–küçük mücenneb ayrımı',
     ogeler: KM_VERI.slice(0, 5).map(function (v) { return v.oge; }),
     seviyeler: [
-      { id: 'km10', tip: 'seviye', ad: 'Simge → koma değeri', soruSay: 10, uret: kmUretici([0, 1, 2, 3, 4], ['simgeKoma', 'simgeAd'], 3) },
+      { id: 'km10', tip: 'seviye', ad: 'Simge → koma değeri', soruSay: 10, uret: kmUretici([0, 1, 2, 3, 4], ['simgeKoma', 'isaretGoster', 'simgeAd'], 3) },
       { id: 'km11', tip: 'seviye', ad: 'Simge → harf (F, B, S, K, T)', soruSay: 10, uret: kmUretici([0, 1, 2, 3, 4], ['simgeKod', 'simgeKoma'], 3) },
-      { id: 'km12', tip: 'seviye', ad: 'Bakiye ve küçük mücenneb odağı', soruSay: 12, uret: kmUretici([0, 1, 2, 3, 4], ['simgeAd', 'simgeKoma', 'simgeKod', 'adSimge'], 6) },
+      { id: 'km12', tip: 'seviye', ad: 'Bakiye ve küçük mücenneb odağı', soruSay: 12, uret: kmUretici([0, 1, 2, 3, 4], ['simgeAd', 'simgeKoma', 'isaretGoster', 'simgeKod', 'adSimge'], 6) },
       { id: 'km-yer2', tip: 'yer', ad: 'Perde adından işaret: bütün perdeler', soruSay: 10, uret: kmPerdeUretici(KM_PERDE_HEPSI) },
-      { id: 'km13', tip: 'boss', ad: 'Sembol finali: k, bk, km, bm, T', soruSay: 14, uret: kmKarmaUretici([0, 1, 2, 3, 4], ['simgeAd', 'simgeKoma', 'simgeKod', 'adSimge'], 4, KM_PERDE_HEPSI, 0.4) }
+      { id: 'km13', tip: 'boss', ad: 'Sembol finali: k, bk, km, bm, T', soruSay: 14, uret: kmKarmaUretici([0, 1, 2, 3, 4], ['simgeAd', 'simgeKoma', 'simgeKod', 'adSimge', 'isaretGoster'], 4, KM_PERDE_HEPSI, 0.4) }
     ]
   }
 ];
@@ -352,7 +360,7 @@ function komaOgeSorusu(id) {
     let q = null;
     for (let d = 0; d < 12; d++) { q = kmSoru(rastgele(KM_SEMBOL), havuz, 1); if (q.oge === id) return q; }
   }
-  const tip = rastgele(KM_TUM);
+  const tip = rastgele(KM_TUM.concat(['adGoster', 'harfGoster', 'cetvelHarf']));
   for (let d = 0; d < 20; d++) { const q = kmSoru(tip, [v].concat(havuz.filter(function (x) { return x !== v; })), 1); if (q.oge === id) return q; }
   return kmSoru('adKoma', [v], 1);
 }

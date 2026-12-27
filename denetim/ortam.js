@@ -52,6 +52,7 @@ const KANCA = `(function () {
   bag('usulCubukSVG', function (P, o) { return { cubuk: P, gizli: o && o.gizli, yazi: o && o.yazi }; });
   bag('gkCiz', function (M, o) { return { gecki: M, no: o && o.no }; });
   bag('kmCetvelSVG', function (v, t) { return { cetvel: v.koma, toplam: t }; });
+  bag('kmAdliCetvelSVG', function (ad, n) { return { adli: { ad: ad, n: n } }; });
   bag('cesniSeritSVG', function (f) { return { serit: f }; });
   bag('seyirCizgisiSVG', function (t) { return { seyir: t }; });
   bag('neyBoylariSVG', function (L, v) { return { ney: { liste: L, vurgu: v } }; });

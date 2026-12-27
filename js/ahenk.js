@@ -91,17 +91,10 @@ function ahenkGorselSoru(tip, a, havuz, q) {
     q.ozel = { karar: 1, ciz: klavyeSoruCiz };
     q.dogruMetin = a.rast;
     if (a.sira) q.ipucu = a.id === 'bolahenkNey' ? 'Ney, aynı adlı nısfiyeden bir oktav pesttir; oktavda sesin adı değişmez.' : 'Bolâhenk’te Rast = Re. Oradan ' + a.aralik.toLocaleLowerCase('tr') + ' pest.';
-  } else if (tip === 'boyAd' || tip === 'adBoy') {
+  } else if (tip === 'boyAd') {
     const kume = havuz.length >= 4 ? havuz : AHENKLER;
-    if (tip === 'boyAd') {
-      q.soru = { svg: function () { return neyBoylariSVG(kume, a.id); } }; q.alt = 'Neyler tizden peste dizili. İşaretli olan hangi ahenk?';
-      q.siklar = ahenkSiklari(a, kume, 'ad'); q.dogru = a.id; q.dogruMetin = a.ad;
-    } else {
-      q.soru = { metin: a.ad, kucuk: a.ad.length > 18 }; q.alt = 'Neyler tizden peste dizili. Bu ahengin neyi hangisi?';
-      const dis = karistir(kume.filter(function (x) { return x !== a; })).slice(0, 3);
-      q.siklar = [a].concat(dis).map(function (x) { return { key: x.id, svg: function () { return neyBoylariSVG(kume, x.id); } }; });
-      q.dogru = a.id; q.dogruMetin = (a.sira + 1) + '. sırada (tizden peste)';
-    }
+    q.soru = { svg: function () { return neyBoylariSVG(kume, a.id); } }; q.alt = 'Neyler tizden peste dizili. İşaretli olan hangi ahenk?';
+    q.siklar = ahenkSiklari(a, kume, 'ad'); q.dogru = a.id; q.dogruMetin = a.ad;
     q.ipucu = 'Tizden peste: Bolâhenk, Sipürde, Müstahsen, Kız, Mansur, Şah, Davud; neyler bunlardan bir oktav pest.';
   } else if (tip === 'dinle') {
     // Aynı ezgi önce Bolâhenk'te, sonra sorulan ahenkte çalınır (yalnız nısfiyeler)
@@ -123,7 +116,8 @@ function ahenkGorselSoru(tip, a, havuz, q) {
 }
 function ahenkSoru(tip, a, havuz) {
   const q = { oge: null, tip: 'secim', aciklama: ahenkAciklama(a), ipucu: a.sira ? 'Bolâhenk’ten ' + a.aralik.toLocaleLowerCase('tr') + ' pest.' : 'Bu ahenkte Neva, La’dan duyulur; Rast ondan bir beşli pesttir.' };
-  if (['klavyeAd', 'adKlavye', 'boyAd', 'adBoy', 'dinle'].indexOf(tip) >= 0) return ahenkGorselSoru(tip, a, havuz, q);
+  if (['adNey', 'yeniNey', 'rastNey'].indexOf(tip) >= 0) return ahenkNeySoru(tip, a, havuz, q);   // 0.53: goster.js
+  if (['klavyeAd', 'adKlavye', 'boyAd', 'dinle'].indexOf(tip) >= 0) return ahenkGorselSoru(tip, a, havuz, q);
   if (tip === 'adYeni') {
     q.soru = { metin: a.ad, kucuk: a.ad.length > 18 }; q.alt = 'Yeni adı (Bolâhenk’e göre) hangisi?';
     q.siklar = ahenkSiklari(a, havuz, 'yeniTam'); q.dogru = a.id; q.dogruMetin = a.yeniTam;
@@ -185,17 +179,17 @@ function ahenkTablosu(L) {
 const AHENK_UNITELER = [
   { id: 'a1', dal: 'ahenk', no: 1, ad: 'Nısfiye ahenkleri', kisa: 'Bolâhenk, Sipürde, Müstahsen, Kız, Mansur, Şah, Davud', ogeler: [],
     seviyeler: [
-      { id: 'a1-1', tip: 'seviye', ad: 'Eski ad, yeni ad', soruSay: 8, uret: ahenkUretici(AH_NISFIYE, ['adYeni', 'klavyeAd', 'yeniAd', 'boyAd']) },
-      { id: 'a1-2', tip: 'seviye', ad: 'Rast hangi sesten?', soruSay: 8, uret: ahenkUretici(AH_NISFIYE, ['adKlavye', 'rastAd', 'klavyeAd', 'adRast']) },
-      { id: 'a1-yer', tip: 'yer', ad: 'Tizden peste diz', soruSay: 5, uret: ahenkUretici(AH_NISFIYE, ['sirala', 'adKlavye', 'adBoy', 'sirala', 'adKlavye']) },
+      { id: 'a1-1', tip: 'seviye', ad: 'Eski ad, yeni ad', soruSay: 8, uret: ahenkUretici(AH_NISFIYE, ['adYeni', 'yeniNey', 'yeniAd', 'boyAd']) },
+      { id: 'a1-2', tip: 'seviye', ad: 'Rast hangi sesten?', soruSay: 8, uret: ahenkUretici(AH_NISFIYE, ['adKlavye', 'rastNey', 'klavyeAd', 'rastAd']) },
+      { id: 'a1-yer', tip: 'yer', ad: 'Tizden peste diz', soruSay: 5, uret: ahenkUretici(AH_NISFIYE, ['sirala', 'adNey', 'rastNey', 'sirala', 'yeniNey']) },
       { id: 'a1-kulak', tip: 'seviye', ad: '👂 Aynı ezgi, iki ahenk', soruSay: 6, yeni: true, kulak: true, uret: ahenkUretici(AH_NISFIYE.filter(function (a) { return a.id !== 'bolahenk'; }), ['dinle']) },
-      { id: 'a1-boss', tip: 'boss', ad: 'Nısfiyeler finali', soruSay: 10, uret: ahenkUretici(AH_NISFIYE, ['adYeni', 'klavyeAd', 'adKlavye', 'boyAd', 'halk', 'sirala', 'rastAd', 'adBoy', 'yeniAd', 'adRast']) }
+      { id: 'a1-boss', tip: 'boss', ad: 'Nısfiyeler finali', soruSay: 10, uret: ahenkUretici(AH_NISFIYE, ['adYeni', 'klavyeAd', 'adKlavye', 'boyAd', 'halk', 'sirala', 'rastNey', 'adNey', 'yeniNey', 'adRast']) }
     ] },
   { id: 'a2', dal: 'ahenk', no: 2, ad: 'Neyler ve ahenk bilgisi', kisa: 'Bolâhenk, Kız ve Mansur neyleri; mâbeyin', ogeler: [],
     seviyeler: [
-      { id: 'a2-1', tip: 'seviye', ad: 'Ney ahenkleri', soruSay: 8, uret: ahenkUretici(AH_NEY.concat(AH_NISFIYE), ['adYeni', 'boyAd', 'yeniAd', 'adBoy', 'halk', 'boyAd', 'adYeni', 'adBoy']) },
-      { id: 'a2-2', tip: 'seviye', ad: 'Ahenk bilgisi', soruSay: 10, uret: ahenkUretici(AHENKLER, ['bilgi', 'adKlavye', 'bilgi', 'boyAd', 'bilgi', 'bilgi', 'klavyeAd', 'bilgi', 'adBoy', 'bilgi']) },
-      { id: 'a2-boss', tip: 'boss', ad: 'Ahenk büyük finali', soruSay: 12, uret: ahenkUretici(AHENKLER, ['adYeni', 'boyAd', 'klavyeAd', 'bilgi', 'adKlavye', 'halk', 'adBoy', 'yeniAd', 'rastAd', 'adRast', 'boyAd', 'bilgi']) }
+      { id: 'a2-1', tip: 'seviye', ad: 'Ney ahenkleri', soruSay: 8, uret: ahenkUretici(AH_NEY.concat(AH_NISFIYE), ['adYeni', 'boyAd', 'yeniNey', 'adNey', 'halk', 'boyAd', 'yeniAd', 'adNey']) },
+      { id: 'a2-2', tip: 'seviye', ad: 'Ahenk bilgisi', soruSay: 10, uret: ahenkUretici(AHENKLER, ['bilgi', 'adKlavye', 'bilgi', 'boyAd', 'bilgi', 'bilgi', 'klavyeAd', 'bilgi', 'adNey', 'bilgi']) },
+      { id: 'a2-boss', tip: 'boss', ad: 'Ahenk büyük finali', soruSay: 12, uret: ahenkUretici(AHENKLER, ['adYeni', 'boyAd', 'klavyeAd', 'bilgi', 'adKlavye', 'halk', 'adNey', 'yeniNey', 'rastNey', 'adRast', 'boyAd', 'bilgi']) }
     ] }
 ];
 AHENK_UNITELER[0].ders = function () {

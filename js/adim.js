@@ -322,8 +322,8 @@ function skBolge(ids) {
   const kart = function (baslik, X, ek) { return function () { return [{ baslik: baslik, metin: ahenkTablosu(X) + (ek || '') }]; }; };
   const k2 = kart('Kalan üç ahenk', B);
   ykEkle(AHENK_UNITELER, 'a1', [
-    adimSeviye('a1-a', 'En çok kullanılan dört ahenk', ahenkUretici(A, ['adYeni', 'adKlavye', 'yeniAd', 'boyAd', 'adRast', 'klavyeAd', 'adBoy', 'adKlavye']), { kartlar: kart('Bolâhenk, Sipürde, Kız, Mansur', A, '<p class="soluk">Halk arasında Kız’a “4 sesten”, Mansur’a “5 sesten”, Sipürde’ye “1 sesten” de denir.</p>') }),
-    adimSeviye('a1-b', 'Müstahsen, Şah, Davud', ahenkUretici(A.concat(B), ['adYeni', 'adKlavye', 'yeniAd', 'boyAd', 'rastAd', 'klavyeAd', 'adBoy', 'adKlavye'], B), { kartlar: function () { return k2().concat([d1()[3]]); } })
+    adimSeviye('a1-a', 'En çok kullanılan dört ahenk', ahenkUretici(A, ['adYeni', 'adKlavye', 'yeniNey', 'boyAd', 'yeniAd', 'klavyeAd', 'adNey', 'adKlavye']), { kartlar: kart('Bolâhenk, Sipürde, Kız, Mansur', A, '<p class="soluk">Halk arasında Kız’a “4 sesten”, Mansur’a “5 sesten”, Sipürde’ye “1 sesten” de denir.</p>') }),
+    adimSeviye('a1-b', 'Müstahsen, Şah, Davud', ahenkUretici(A.concat(B), ['adYeni', 'adKlavye', 'yeniNey', 'boyAd', 'yeniAd', 'klavyeAd', 'adNey', 'rastNey'], B), { kartlar: function () { return k2().concat([d1()[3]]); } })
   ], 'a1-1');
 })();
 

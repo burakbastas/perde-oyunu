@@ -267,7 +267,6 @@ kural('alt', /^Bu ahenkte Rast perdesi/, (q, s) => ah(M(q)).rast === T(s));
 kural('alt', /^Rast perdesi (.+) sesinden duyuluyor/, (q, s, m) => ah(T(s)).rast === m[1] && !ah(T(s)).ney);
 kural('alt', /^Sarı tuş yazılan Rast/, (q, s, m, sp) => { const v = sp(q.soru).tuslar; if (v[0].y !== 7) throw new Error('yazılan tuş Sol değil'); return !ah(T(s)).ney && 2 - ah(T(s)).yarim === v[1].y; });
 kural('alt', /İşaretli olan hangi ahenk/, (q, s, m, sp) => { const n = sp(q.soru).ney; return ahenk[n.vurgu] === ah(T(s)) && neySira(n); });
-kural('alt', /Bu ahengin neyi hangisi/, (q, s, m, sp) => { const n = sp(s).ney; return ahenk[n.vurgu] === ah(M(q)) && neySira(n); });
 function neySira(n) { const y = n.liste.slice().sort((a, b) => a.sira - b.sira).map(x => ahenk[x.id].yarim); if (!y.every((v, i) => !i || v > y[i - 1])) throw new Error('ney sırası'); return true; }
 kural('alt', /^Halk arasında böyle anılan (ney|nısfiye)/, (q, s, m) => { const a = ah(T(s)); return a.halk && '“' + a.halk + '”' === M(q) && a.ney === (m[1] === 'ney'); });
 kural('alt', /^Önce Bolâhenk’te/, (q, s) => { const [a, b] = q.dinle.parcalar.map(p => sesK(p)[0]); return Math.abs((a - b) * 12 / 53 - ah(T(s)).yarim) < 0.35; });

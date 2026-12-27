@@ -341,7 +341,7 @@ sina('sorulariTekille ve ardisikAyir', (o) => {
 
 // ---------- Turlar (gerçek düğmelerle) ----------
 // Bir seviyeyi oynar: hangi sıralarda yanlış yapılacağı verilir. Yalnız şık soruları kullanılır.
-const OYNA = `function __secim(s) { for (let i = 0; i < 40; i++) { const L = s.uret(s.soruSay); if (L.every(q => q.tip === 'secim')) return L; } throw new Error('şıklı tur yok: ' + s.id); }
+const OYNA = `function __secim(s) { for (let i = 0; i < 40; i++) { const L = s.uret(s.soruSay); if (L.every(q => q.tip === 'secim')) return L; } const K = s.uret(200).filter(q => q.tip === 'secim').slice(0, s.soruSay); if (K.length === s.soruSay) return K; throw new Error('şıklı tur yok: ' + s.id); }
 function __bas(dogru) { const q = TUR.q, b = q.butonlar.find(x => x.dogru === dogru); b.b.click(); }
 function __oyna(plan) { let i = 0; while (TUR && TUR.q && !TUR.q.cevaplandi && i < 80) { const t = TUR; __bas(plan(i)); i++; devamEt(); if (TUR.q && TUR.q.cevaplandi) break; } return i; }
 var __s = SEVIYE['u1-1'] || UNITE.u1.seviyeler[0];`;
@@ -590,7 +590,7 @@ sina('Meşk Yolu sırasında, henüz kartı gösterilmemiş perde, çeşni, usul
 
 sina('Tekrar soruları yalnız o ana dek öğretilenlerden kurulur ve doğru çözülür', () => {
   const o = yukle({}, { tohum: 11, kanca: true });
-  const { secimCoz, digerCoz } = require('./coz'); require('./coz-bati'); require('./coz-akor'); require('./coz-usul'); require('./coz-gecki');
+  const { secimCoz, digerCoz } = require('./coz'); require('./coz-bati'); require('./coz-akor'); require('./coz-usul'); require('./coz-gecki'); require('./coz-goster');
   esit(o.calistir('[ogrenilenOgeler(PERDE.Rast.oge).length, ogrenilenOgeler("u:semai").every(x => UNITE.u1.ogeler.concat(UNITE.u2.ogeler).includes(x)), ogrenilenOgeler("m:cargah").includes("m:huseyni"), ogrenilenOgeler("m:cargah").includes("m:hicaz")]'), [15, true, true, false]);
   const K = []; const Q = o.calistir(`DAL_SIRA.flatMap(d => gercekUniteler(d)).flatMap(u => (u.ogeler || []).map(i => [u.id, i])).concat(Object.keys(YS_OGE).map(k => ['bys', 'b:y:' + k]), ['b:a:T5', 'b:a:K3', 'b:t:2', 'b:t:-3'].concat(Object.keys(AK_OGE_AD)).map(k => ['b2', k])).flatMap(x => [0, 1, 2].map(() => [x[1], ogeSorusu(x[1]), ogrenilenOgeler(x[1])]))`);
   const ad = o.calistir('Object.fromEntries([].concat(PERDELER.map(p => [p.id, p.oge]), CESNILER.map(c => [c.id, c.oge]), MAKAMLAR.map(m => [m.id, m.oge]), USULLER.map(u => [u.id, "u:" + u.id])))');
@@ -643,6 +643,18 @@ sina('0.51: geçki notasında donanım ve notanın önündeki işaret birlikte d
   esit(o.calistir('gercekUniteler("makam").slice(-1)[0].id'), 'mk11');
   // dokunulan nota: yalnız ilk yabancı ses doğru sayılır
   esit(o.calistir(`[true, false].map(d => { const q = gkSorusu('dokun', GK_KIMLIK_YON), alan = h('div'), dg = h('button'), Q = {}; let s = null; const es = cevapla; cevapla = x => { s = x; }; q.ozel.ciz(alan, q, Q, dg); const i = gkIlkYeni(q.gecki); Q.dokun.sec(d ? i : i - 1); dg.onclick(); cevapla = es; return s; })`), [true, false]);
+});
+sina('0.53: cetvelde ve neylerde gösterme: doğru yer doğru sayılır, komşusu sayılmaz; sayfa düğmeleri çalışır, sınır aşılmaz', (o) => {
+  o.calistir(`var dene = (q, s) => { const alan = h('div'), dg = h('button'), Q = {}; let r = null; const es = cevapla; cevapla = x => { r = x; }; q.ozel.ciz(alan, q, Q, dg); const kapali = dg.disabled; Q.dokun.sec(s); dg.onclick(); cevapla = es; return [kapali, r, Q.secilen]; };
+    var ol = (tip, i) => { const q = kmGosterSoru(tip, [KM_VERI[i]], 1); return q; }`);
+  esit(o.calistir('[dene(ol("adGoster", 1), 4), dene(ol("adGoster", 1), 5), dene(ol("harfGoster", 4), 9), dene(ol("adGoster", 0), 2)]'), [[true, true, '4'], [true, false, '5'], [true, true, '9'], [true, false, null]].map(x => x.map(y => y === null ? undefined : y)));
+  // Artık İkili: 12 de 13 de doğru; harfi sayıyı söylediği için addan sorulur
+  esit(o.calistir('[12, 13, 11].map(s => dene(ol("adGoster", 5), s)[1]).concat(ol("harfGoster", 5).soru.metin)'), [true, true, false, 'Artık İkili']);
+  // yönlü: aynı sayı ters yönde yanlıştır
+  esit(o.calistir('(() => { const L = []; for (let i = 0; i < 40; i++) { const q = ol("isaretGoster", 2), y = q.cetvel.yon === "+" ? 1 : -1; L.push(dene(q, 5 * y)[1] && !dene(q, -5 * y)[1] && !dene(q, 4 * y)[1]); } return L.every(x => x); })()'), true);
+  esit(o.calistir('(() => { const q = ahenkSoru("adNey", AHENK.kiz, AHENKLER); return [dene(q, "kiz")[1], dene(q, "kizNey")[1], q.neyler.liste.map(x => x.sira).join()]; })()'), [true, false, '0,1,2,3,4,5,6,7,8,9']);
+  esit(o.calistir('(() => { const alan = h("div"), dg = h("button"), Q = {}, q = ol("isaretGoster", 0); q.ozel.ciz(alan, q, Q, dg); const D = alan.querySelectorAll("button"), L = []; D[0].click(); L.push(Q.dokun.secili()[0]); D[1].click(); L.push(Q.dokun.secili()[0]); for (let i = 0; i < 20; i++) D[1].click(); L.push(Q.dokun.secili()[0]); return L; })()'), [-1, 1, 9]);
+  esit(o.calistir('["koma", "ahenk"].flatMap(d => gercekUniteler(d)).flatMap(u => u.seviyeler).filter(s => !s.kulak && [1, 2, 3].some(() => s.uret(s.soruSay).some(q => q.kulak || q.dinle))).map(s => s.id)'), []);
 });
 sina('0.52: Rast tadımlığı ünite bitince açılır, yolu kesmez, sırayla gelir, Tekrar’a yazılmaz; Rast’ı öğrenene gösterilmez', (o) => {
   o.calistir('var U = UNITE.db2, s = SEVIYE["db2-rast"], kart = () => { const k = tadimKarti(U); return k && k.classList.contains("kilitli") ? "kilitli" : k ? k.textContent.includes("Tamamlandı") ? "bitti" : "acik" : null; };');

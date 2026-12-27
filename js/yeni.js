@@ -440,10 +440,10 @@ function ykKopru(birimler, hedefId, mod, ad) {
 
 (function () {
   // ---- Koma ----
-  ykEkle(KOMA_UNITELER, 'km1', [ykSeviye('km-dy', 'Boş hücre, hatalı satır, doğru mu?', ykKarma([ykUretici(kmEksikHucre), ykUretici(kmHataSorusu), ykUretici(kmEksikHucre), ykUretici(kmDYSorusu)]), { yeni: true, soruSay: 8 })]);
+  ykEkle(KOMA_UNITELER, 'km1', [ykSeviye('km-dy', 'Boş hücre, hatalı satır, doğru mu?', ykKarma([ykUretici(kmEksikHucre), ykUretici(kmHataCetvel), ykUretici(kmDYSorusu), ykUretici(kmHataSorusu)]), { yeni: true, soruSay: 8 })]);
   ykEkle(KOMA_UNITELER, 'km3', [
     ykSeviye('km-esle', 'Eşleştir: işaret, ad, koma, harf', ykUretici(kmEsleSorusu), { yeni: true, soruSay: 5 }),
-    ykSeviye('km-tablo', 'Koma tablosu: boş hücre ve hata', ykKarma([ykUretici(kmEksikHucre), ykUretici(kmHataSorusu)]), { yeni: true, soruSay: 10 })
+    ykSeviye('km-tablo', 'Koma tablosu: boş hücre ve hata', ykKarma([ykUretici(kmEksikHucre), ykUretici(kmHataCetvel), ykUretici(kmHataSorusu)]), { yeni: true, soruSay: 10 })
   ]);
   ykKopru(KOMA_UNITELER, 'km-yer', 'tek', 'Köprü: tek yazımın işareti');
   ykKopru(KOMA_UNITELER, 'km-yer2', 'tek', 'Köprü: tek yazımın işareti');
