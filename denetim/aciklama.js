@@ -16,8 +16,11 @@ const BIRIM = { ikilik: 2, dörtlük: 4, sekizlik: 8, onaltılık: 16 };
 const arizaSay = t => { if (t === 'arızasız') return 0; const m = t.match(/^(\d) (diyez|bemol)/); return m && (m[2] === 'diyez' ? 1 : -1) * +m[1]; };
 const tonAd = ad => TON[ad] || Object.values(TON).find(t => t.ad === ad);
 const R = [];
+const { kurulu, kisa } = require('./coz-akor');
 const iddia = (kalip, f) => R.push({ re: new RegExp(kalip, 'gu'), f, n: 0, ad: kalip.slice(0, 60) });
 
+// Akorların sesleri: “Do minör akoru: Do – Mi♭ – Sol”
+iddia('((?:Do|Re|Mi|Fa|Sol|La|Si)(?: diyez| bemol)?) (majör|minör|eksik|artık|dominant yedili) akoru(?:: | \\()([A-Z][a-z]+[♯♭]?(?: – [A-Z][a-z]+[♯♭]?)+)', m => kurulu(m[1], m[2]).map(kisa).join(' – ') === m[3]);
 iddia(`(${AR}) = ([\\d– -]+) koma(?: ·|,) simge harfi ([A-Z0-9 -]+)`, m => { const a = adla(B.ARALIK, m[1]); return bosluksuz(a.k) === bosluksuz(m[2]) && bosluksuz(a.kod).startsWith(bosluksuz(m[3])); });
 iddia(`(${AR}) (Diyez|Bemol): sesi ([\\d– -]+) koma (tizleştirir|pestleştirir)`, m => bosluksuz(adla(B.ARALIK, m[1]).k) === bosluksuz(m[3]) && (m[2] === 'Diyez') === (m[4] === 'tizleştirir'));
 iddia(`(?:(${P})(?: = |: )[^+−\\n]*\\n?)?(${P}) \\+ (?:(${kucuk(AR)}) )?\\(?(\\d+) koma\\)?(?: · (${P}) − (?:(${kucuk(AR)}) )?\\(?(\\d+) koma\\)?)?`, m => {

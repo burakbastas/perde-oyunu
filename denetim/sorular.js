@@ -1,12 +1,12 @@
 // Ana yoldaki bütün seviyelerden soru üretir, her birini bağımsız çözücüyle yeniden çözer.
 'use strict';
 const { secimCoz, digerCoz } = require('./coz');
-require('./coz-bati');
+require('./coz-bati'); require('./coz-akor');
 const { ezgiKurali } = require('./coz-arac');
 const { aciklamaDenet } = require('./aciklama'), { zarfDenet } = require('./zarf');
 // Dörtten az şıklı soru yalnız cevabı doğası gereği az olan biçimlerde olabilir (iki el, üç seyir türü, üç kez çalan dizi…)
 const AZ_SIK = [[2, /Doğru mu, yanlış mı|hangi elle|yazılan bu dizi mi|pestten tize mi|Kaç ses duydun|Dinle ve adını seç|İkisi aynı perdeden başlıyor|İkincisi başka bir perdeden|İki kez: önce karar|aynı perdeden çalıyor; yalnız|dizileri aynı perdeden|farklı\. (Hangisi|Kaçıncı|Hangi ölçü)|^İlk ses |Tek çalım/],
-  [3, /kaç zamanlı|Soru işaretli vuruş|portesini seç|aynı perdeden sırayla çalıyor|yalnız bir|çalıyor; ikisi aynı|eksik perde hangisi|hangi dizinin göçürülmüşü|makamın dizisi hangisi|Mavi nokta|Bu hangi karar|Bu anlatıma|seyrini hangi çizgi|Seyri nasıldır|başka bir ahenkte|İki ses çalıyor|hangi minör türü|yükseltilen ses|Duyduğun ritim|Aynı adlı/]];
+  [3, /akor hangi durumda|kaç zamanlı|Soru işaretli vuruş|portesini seç|aynı perdeden sırayla çalıyor|yalnız bir|çalıyor; ikisi aynı|eksik perde hangisi|hangi dizinin göçürülmüşü|makamın dizisi hangisi|Mavi nokta|Bu hangi karar|Bu anlatıma|seyrini hangi çizgi|Seyri nasıldır|başka bir ahenkte|İki ses çalıyor|hangi minör türü|yükseltilen ses|Duyduğun ritim|Aynı adlı/]];
 const enAzSik = (s, q) => { const a = q.alt || (q.soru && q.soru.metin) || ''; for (const [n, re] of AZ_SIK) if (re.test(a)) return n; return /^db1|^u1/.test(s.id) ? 3 : s.kulak ? 3 : 4; };
 // Çalınan her şey duyulabilir hızda ve ses alanında mı, olaylar sırayla mı ilerliyor
 function calmaDenet(q) {

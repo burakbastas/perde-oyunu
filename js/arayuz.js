@@ -663,7 +663,7 @@ function nasilOynanir() {
     '<p>🎖️ <b>Ünvanlar</b> biten Türk müziği ünitelerine göre verilir: Mübtedî, Heveskâr, Mutavassıt, Mûsikişinas, Müntehî, Muallim, Üstad-ı Kâmil ve Hâce. Yol’un üstündeki şeride dokunursan bütün basamakları görürsün.</p>' +
     '<p>♾️ <b>Sonsuz Meşk</b>: bir dalın bütün ünitelerini bitirince o dalın sonunda bitmeyen bir ünite açılır. Meydan okuma modudur: zor sorular, Kalfa, Usta ve Pîr katları, puanlı rekor. Tekrar sekmesinde de var.</p>' +
     '<p>🥁 <b>Usul</b> ve 🎹 tartım ünitelerinde ses var: 🔊 ile dinler, ✍️ seviyelerinde usulü ekrana vurursun (sapı yukarı olan notalar sağ el, aşağı olanlar sol el; bilgisayarda J ve F tuşları). Öğren sekmesindeki <b>Bendir</b> aracı, çalışırken arkada istediğin usulü istediğin hızda çalar.</p>' +
-    '<p>🎹 <b>Batı Teorisi</b> ayrı bir dal: tartım ve ritim diktesi, aralıklar, tonlar, donanım ve minör türleri. Dallar’dan oynayabilir, istersen Ayarlar’dan Meşk Yolu’na ekleyebilirsin.</p>' }));
+    '<p>🎹 <b>Batı Teorisi</b> ayrı bir dal: tartım ve ritim diktesi, aralıklar, tonlar, donanım, minör türleri, akorlar ve kadanslar. Dallar’dan oynayabilir, istersen Ayarlar’dan Meşk Yolu’na ekleyebilirsin.</p>' }));
 }
 function hakkinda() {
   sayfa('ℹ️ Hakkında', h('div', { class: 'metinSayfa', html:
@@ -676,15 +676,15 @@ function hakkinda() {
 }
 function yenilikler() {
   sayfa('🆕 Yenilikler', h('div', { class: 'metinSayfa', html:
+    '<h3>Sürüm 0.49</h3><ul>' +
+    '<li>🎹 <b>Batı Teorisi’nde akorlar:</b> beş yeni ünite. Üç sesli akorlar, akor çevrimleri, tonun yedi akoru, dominant yedili ve kadanslar. Akoru porteye kuruyor, kökünü buluyor, bir cümlenin nasıl bittiğini notadan okuyorsun.</li>' +
+    '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
     '<h3>Sürüm 0.48</h3><ul>' +
     '<li>🏵️ <b>Dört makam daha: Zirgüleli Sûzinâk, Şedarabân, Sûzidil ve Evcârâ.</b> Hepsi Zirgüleli Hicaz dizisinin başka bir perdeye göçürülmüşü. Yeni ünitede aynı dizinin beş ayrı perdede hangi makama dönüştüğünü öğreniyorsun.</li>' +
     '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
     '<h3>Sürüm 0.47</h3><ul>' +
     '<li>🏵️ <b>Dört makam daha: Acem, Şehnaz, Eviç ve Bestenigâr.</b> Bunlar birkaç bölümden kurulur. Yeni ünitede ezginin hangi bölümde başladığını, hangisinde karar verdiğini öğreniyorsun.</li>' +
     '<li>🧩 <b>Bölümlerinden kur:</b> makamı, tizden karara doğru bölümlerini dizerek kuruyorsun. Acemkürdi, Acemaşiran, Muhayyerkürdi ve Ferahnâk kartlarında da artık bölümler yazıyor.</li>' +
-    '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
-    '<h3>Sürüm 0.46</h3><ul>' +
-    '<li>🏵️ <b>Üç makam daha: Nikriz, Müstear ve Ferahnâk.</b> Adını çeşnisinden alan bu makamlar için Makam dalında yeni bir ünite var. “Hangi ses ayırır?” sorularında iki dizinin farkını buluyorsun.</li>' +
     '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
     '<p class="kucukNot">İlerlemen ve ünvanın her güncellemede korunur.</p>' }));
 }

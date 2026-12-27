@@ -448,9 +448,9 @@ const BATI_UNITELER = [
     { id: 'b9-2', tip: 'seviye', ad: 'Yükseltilen sesler', soruSay: 8, uret: minorUretici(['degisenDokun', 'degisen', 'turKur', 'degisenDokun'], araliktan(-5, 4)) },
     { id: 'b9-boss', tip: 'boss', ad: 'Minör türleri finali', soruSay: 10, uret: minorUretici(['tur', 'degisenDokun', 'turKur', 'degisen', 'degisenDokun'], araliktan(-7, 4)) }
   ]),
-  bUnite('b10', 10, 'Beşliler çemberi ve büyük final', 'Dominant, alt dominant, her şey', [
+  bUnite('b10', 10, 'Beşliler çemberi ve ton finali', 'Dominant, alt dominant, bütün tonlar', [
     { id: 'b10-1', tip: 'seviye', ad: 'Dominant ve alt dominant', soruSay: 10, uret: tonUretici(['cemberDominant', 'dominant', 'cemberAlt', 'altdominant', 'cemberDominant', 'cemberAlt'], araliktan(-7, 7)) },
-    { id: 'b10-boss', tip: 'boss', ad: 'Batı Teorisi büyük finali', soruSay: 14, uret: function (n) {
+    { id: 'b10-boss', tip: 'boss', ad: 'Aralık ve ton finali', soruSay: 14, uret: function (n) {
         const parca = [
           batiAralikUretici(['ad', 'kur', 'cevrim'], TUM_KODLAR, 0.5)(Math.ceil(n * 0.45)),
           tonUretici(['donanimMajor', 'donanimMinor', 'ilgili', 'ayniAd', 'dominant'], araliktan(-7, 7))(Math.ceil(n * 0.4)),
@@ -535,6 +535,7 @@ BATI_UNITELER[9].ders = function () {
 function batiOgeSorusu(id) {
   const p = id.split(':');
   if (p[1] === 'y') return ysOgeSorusu(p[2]);
+  if (AK_OGE[p[1]]) return AK_OGE[p[1]](p[2]);   // akorlar: akor.js
   if (p[1] === 'a') {
     const kod = p[2];
     const tip = rastgele(['ad', 'ad', 'kur', uniteBaslamadi(UNITE.b5) ? 'kur' : 'cevrim']);   // çevrim b5'te öğrenilir

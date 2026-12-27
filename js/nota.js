@@ -84,9 +84,24 @@ function batiAd(n, kisa) {
   return HARF_AD[n.h] + ek;
 }
 
+// 0.49: üst üste yazılan sesler (akor). İşaretler birbirine binmesin: her işaret, yakınında işaret olmayan ilk sütuna konur
+function akorCiz(svg, L, nx, renk) {
+  const sutun = [];
+  L.slice().sort(function (a, b) { return adim(b) - adim(a); }).forEach(function (n) {
+    const y = notaY(adim(n));
+    ekCizgiler(svg, nx, y, renk);
+    svgGlif(svg, GLIF_BAS, nx, y, renk);
+    if (!n.a) return;
+    let k = 0;
+    while (sutun[k] !== undefined && sutun[k] - adim(n) < 6) k++;
+    sutun[k] = adim(n);
+    svgGlif(svg, ARIZA_GLIF[n.a], nx - 17 - k * 11, y, renk);
+  });
+}
+
 // =====================================================
 // PORTE ÇİZİMİ
-// spec: { notalar:[nota|{...nota, renk}], donanim:[nota], ayrac:[i...], enAz: genişlik, aralik: 40 }
+// spec: { notalar:[nota|{...nota, renk}|{akor:[nota], renk}], donanim:[nota], ayrac:[i...], enAz: genişlik, aralik: 40 }
 // =====================================================
 const ALT_CIZGI_Y = 90;            // Mi4 (alt çizgi)
 function notaY(s) { return ALT_CIZGI_Y - (s - 30) * 5; }
@@ -149,7 +164,7 @@ function porteSVG(spec) {
   if (spec.donanim) donanimCiz(svg, spec.donanim, 46);
   notalar.forEach(function (n, i) {
     const nx = basla + kay + i * aralik;
-    notaCiz(svg, n, nx, n.renk);
+    if (n.akor) akorCiz(svg, n.akor, nx, n.renk); else notaCiz(svg, n, nx, n.renk);
     if (spec.ayrac && spec.ayrac.indexOf(i) >= 0) {
       svg.appendChild(svgEl('line', { x1: nx + aralik / 2, x2: nx + aralik / 2, y1: 50, y2: 90, stroke: 'currentColor', 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: .6 }));
     }

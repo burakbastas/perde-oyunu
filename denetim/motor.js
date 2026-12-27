@@ -576,9 +576,9 @@ sina('Meşk Yolu sırasında, henüz kartı gösterilmemiş perde, çeşni, usul
 
 sina('Tekrar soruları yalnız o ana dek öğretilenlerden kurulur ve doğru çözülür', () => {
   const o = yukle({}, { tohum: 11, kanca: true });
-  const { secimCoz, digerCoz } = require('./coz'); require('./coz-bati');
+  const { secimCoz, digerCoz } = require('./coz'); require('./coz-bati'); require('./coz-akor');
   esit(o.calistir('[ogrenilenOgeler(PERDE.Rast.oge).length, ogrenilenOgeler("u:semai").every(x => UNITE.u1.ogeler.concat(UNITE.u2.ogeler).includes(x)), ogrenilenOgeler("m:cargah").includes("m:huseyni"), ogrenilenOgeler("m:cargah").includes("m:hicaz")]'), [15, true, true, false]);
-  const K = []; const Q = o.calistir(`DAL_SIRA.flatMap(d => gercekUniteler(d)).flatMap(u => (u.ogeler || []).map(i => [u.id, i])).concat(Object.keys(YS_OGE).map(k => ['bys', 'b:y:' + k]), ['b:a:T5', 'b:a:K3', 'b:t:2', 'b:t:-3'].map(k => ['b2', k])).flatMap(x => [0, 1, 2].map(() => [x[1], ogeSorusu(x[1]), ogrenilenOgeler(x[1])]))`);
+  const K = []; const Q = o.calistir(`DAL_SIRA.flatMap(d => gercekUniteler(d)).flatMap(u => (u.ogeler || []).map(i => [u.id, i])).concat(Object.keys(YS_OGE).map(k => ['bys', 'b:y:' + k]), ['b:a:T5', 'b:a:K3', 'b:t:2', 'b:t:-3'].concat(Object.keys(AK_OGE_AD)).map(k => ['b2', k])).flatMap(x => [0, 1, 2].map(() => [x[1], ogeSorusu(x[1]), ogrenilenOgeler(x[1])]))`);
   const ad = o.calistir('Object.fromEntries([].concat(PERDELER.map(p => [p.id, p.oge]), CESNILER.map(c => [c.id, c.oge]), MAKAMLAR.map(m => [m.id, m.oge]), USULLER.map(u => [u.id, "u:" + u.id])))');
   const sed = o.calistir('SEDLER.map(m => m.oge)');   // şed sorusu kaynağını Makam dalından sorar
   Q.forEach(([id, q, L]) => {
@@ -601,10 +601,17 @@ sina('ders içindeki mini deneme doğruyu yeşil, yalnız yanlış seçileni kı
   o.calistir('var M = d => { const k = miniDeneme({ soru: "s", siklar: ["a", "b", "c"], dogru: "a", aciklama: "neden" }), L = k.querySelectorAll("button"); L.find(b => b.textContent === d).onclick(); return [L.map(b => [b.textContent, b.disabled, b.classList.contains("dogru"), b.classList.contains("yanlis")]).sort().map(String), k.querySelector(".miniSonuc").innerHTML[0]]; };');
   esit(o.calistir('M("b")'), [['a,true,true,false', 'b,true,false,true', 'c,true,false,false'], '❌']); esit(o.calistir('M("a")'), [['a,true,true,false', 'b,true,false,false', 'c,true,false,false'], '✅']);
 });
+sina('0.49: akor üniteleri dalın sonunda; eski oyuncuda açık seviye kapanmaz, Meşk Yolu’nda yalnız Batı açıkken görünür', (o) => {
+  const Y = ['b22', 'b23', 'b24', 'b25', 'b26'];
+  esit(o.calistir('gercekUniteler("bati").slice(-5).map(u => u.id)'), Y);
+  esit(o.calistir('DAL_SEVIYELERI.bati.forEach(s => { if (!/^b2[2-6]/.test(s.id)) DURUM.yildiz[s.id] = 3; }); [DAL_SEVIYELERI.bati.filter(s => bittiMi(s) && !acikMi(s)).length, siradakiSeviye("bati").id]'), [0, 'b22-1']);
+  esit(o.calistir('[true, false].map(b => { DURUM.ayar.bati = b; return meskSirasi().filter(u => /^b2[2-6]$/.test(u.id)).length; })'), [5, 0]);
+  esit(o.calistir('gercekUniteler("bati").filter(u => /^b2[2-6]$/.test(u.id)).flatMap(u => u.seviyeler).filter(s => s.kulak || s.uret(s.soruSay).some(q => q.kulak || q.dinle)).length'), 0);
+});
 sina('her öğenin adı ve geçerliliği', (o) => {
   const g = ['g:ussak', 'g:' + o.calistir('D_TEMEL[0]'), 'b:a:T5', 'b:t:2', 'b:y:es', 'u:semai'];
   esit(o.calistir(JSON.stringify(g) + '.map(i => [ogeGecerli(i), ogeAdi(i)])'), [[true, 'Uşşak dizisi göçürme'], [true, o.calistir('CESNI[D_TEMEL[0]].ad') + ' göçürme'], [true, 'Tam Beşli'], [true, 'Re majör / Si minör'], [true, 'Aynı tuşun iki adı'], [true, 'Semai']]);
-  esit(o.calistir('["g:yok", "u:yok", "b:y:yok", "m:yok", "d:yok", "k:99", "x:1"].map(ogeGecerli)'), Array(7).fill(false));
+  esit(o.calistir('["b:k:yok", "b:s:yok", "b:yok", "u:yok", "b:y:yok", "m:yok", "d:yok", "k:99", "x:1"].map(ogeGecerli)'), Array(9).fill(false));
   esit(o.calistir('[kararSayisi({ tip: "secim" }), kararSayisi({ tip: "ozel", ozel: { karar: 4 } }), kararSayisi({ tip: "ozel", ozel: {} }), kararSayisi({ tip: "dizi", dizi: { uzunluk: 5 } }), kararSayisi({ tip: "dizi", dizi: { acik: true, beklenen: [1, 2, 3], uzunluk: 9 } }), kararSayisi({ tip: "yer", yer: { slotlar: [{ sabit: 1 }, {}, {}] } }), kararSayisi(null)]'), [1, 4, 1, 5, 3, 2, 0]);
 });
 sina('koma sorusunda yanlış seçilen aralığın kartı doğru aralığı gösterir', (o) => {
