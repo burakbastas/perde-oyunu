@@ -183,6 +183,19 @@ const TASIMALAR = [
   function () {
     const n = bitenUniteSayisi(TR_DALLAR);
     UNVANLAR.forEach(function (x, i) { if (n >= Math.ceil(x.oran * 37 - 1e-9)) DURUM.unvanEn = Math.max(DURUM.unvanEn || 0, i); });
+  },
+  // 6 (0.44): makamlar Tekrar'da yön yön izlenir (m:rast → m:rast:karar, …). Eski kutu her yöne kopyalanır, ilerleme silinmez.
+  // Günler birer gün kaydırılır: yarın Tekrar'da aynı makam dört kez birden beklemesin
+  function () {
+    Object.keys(DURUM.tekrar).forEach(function (id) {
+      const m = /^m:[^:]+$/.test(id) && makamBul(id);
+      if (!m) return;
+      const r = DURUM.tekrar[id];
+      makamYonleri(m).forEach(function (y, i) {
+        if (!DURUM.tekrar[id + ':' + y]) DURUM.tekrar[id + ':' + y] = { k: r.k, t: gunSonra(r.t < bugun() ? bugun() : r.t, i), d: r.d, y: r.y };
+      });
+      delete DURUM.tekrar[id];
+    });
   }
 ];
 function kayitTasi() {
@@ -221,32 +234,57 @@ function seriGuncelle() {
 
 // ---------- Leitner tekrar ----------
 const LEITNER_GUN = [0, 1, 2, 4, 8, 16];
-function ogeCevap(id, dogru) {
+// 0.44: makamın karar, güçlü, donanım, dizi ve seyir bilgisi ayrı kutularda durur; yönü belli olmayan soru diziye yazılır
+function tekrarKimligi(id, yon) {
+  const p = String(id || '').split(':');
+  if (p[0] !== 'm' || p.length > 2) return id;
+  const m = makamBul(id);
+  return m ? id + ':' + (yon === 'seyir' || makamYonleri(m).indexOf(yon) >= 0 ? yon : 'dizi') : id;
+}
+// Makamın bütün yönlerinin özeti: en düşük kutu, toplam doğru ve yanlış. Dört ana yönden biri hiç sorulmadıysa kutu 0 sayılır;
+// seyir kutuya katılmaz (altın kart ilk seyir sorusunda sönmesin)
+function ogeKaydi(id) {
+  const m = /^m:[^:]+$/.test(id) && makamBul(id);
+  if (!m) return DURUM.tekrar[id];
+  const L = makamYonleri(m).map(function (y) { return DURUM.tekrar[id + ':' + y]; }), s = DURUM.tekrar[id + ':seyir'], hepsi = L.concat(s).filter(Boolean);
+  if (!hepsi.length) return undefined;
+  const top = function (a) { return hepsi.reduce(function (t, r) { return t + r[a]; }, 0); };
+  return { k: Math.min.apply(null, L.map(function (r) { return r ? r.k : 0; })), d: top('d'), y: top('y') };
+}
+function ogeCevap(id, dogru, yon) {
   if (!id) return;
+  id = tekrarKimligi(id, yon);
   const r = DURUM.tekrar[id] || { k: 0, t: bugun(), d: 0, y: 0 };
   // 3.3.2: kutu yalnız vadesi gelmiş (ya da yeni) öğede yükselir; aynı gün üst üste doğru bilmek kutuyu şişirmez
   if (dogru) { r.d++; if (r.t <= bugun()) { r.k = Math.min(5, r.k + 1); r.t = gunEkle(LEITNER_GUN[r.k]); } }
   else { r.y++; r.k = 0; r.t = bugun(); }
   DURUM.tekrar[id] = r;
+  // Makamın bir yönü oturmaya başlayınca hiç sorulmamış yönleri de Tekrar'a girer; kart ancak hepsi oturunca altın olur
+  const m = r.k >= 2 && /^m:/.test(id) && makamBul(id);
+  if (m) makamYonleri(m).forEach(function (y) {
+    const k = m.oge + ':' + y;
+    if (!DURUM.tekrar[k]) DURUM.tekrar[k] = { k: 0, t: gunEkle(1), d: 0, y: 0 };
+  });
 }
 function ogeGecerli(id) {
   const p = id.split(':')[0];
   if (p === 'p') return !!perdeOge(id);
   if (p === 'k') return KM_VERI.some(function (v) { return v.oge === id; });
   if (p === 'd') return CESNILER.some(function (c) { return c.oge === id; });
-  if (p === 'm') return !!makamBul(id);
+  if (p === 'm') { const m = makamBul(id), y = id.split(':')[2]; return !!m && (!y || y === 'seyir' || makamYonleri(m).indexOf(y) >= 0); }
   if (p === 'b') return id.indexOf('b:y:') !== 0 || !!YS_OGE[id.slice(4)];
   if (p === 'u') return !!USUL[id.slice(2)];
   if (p === 'g') return !!(MAKAM[id.slice(2)] || CESNI[id.slice(2)]);
   return false;
 }
+function tekrardaMi(id) { return ogeGecerli(id) && tekrarKimligi(id) === id; }
 function vadesiGelenler() {
   const b = bugun();
-  return Object.keys(DURUM.tekrar).filter(function (id) { return ogeGecerli(id) && DURUM.tekrar[id].t <= b; })
+  return Object.keys(DURUM.tekrar).filter(function (id) { return tekrardaMi(id) && DURUM.tekrar[id].t <= b; })
     .sort(function (a, c) { return DURUM.tekrar[a].k - DURUM.tekrar[c].k || (DURUM.tekrar[a].t < DURUM.tekrar[c].t ? -1 : 1); });
 }
 function zayiflar() {
-  return Object.keys(DURUM.tekrar).filter(function (id) { const r = DURUM.tekrar[id]; return ogeGecerli(id) && r.y > 0 && r.k <= 1; })
+  return Object.keys(DURUM.tekrar).filter(function (id) { const r = DURUM.tekrar[id]; return tekrardaMi(id) && r.y > 0 && r.k <= 1; })
     .sort(function (a, c) { return (DURUM.tekrar[c].y - DURUM.tekrar[c].d) - (DURUM.tekrar[a].y - DURUM.tekrar[a].d); });
 }
 function ogeAdi(id) {
@@ -254,7 +292,7 @@ function ogeAdi(id) {
   if (p[0] === 'p') return perdeOge(id).ad;
   if (p[0] === 'k') return KM_VERI.find(function (v) { return v.oge === id; }).ad;
   if (p[0] === 'd') return CESNILER.find(function (c) { return c.oge === id; }).ad;
-  if (p[0] === 'm') return makamBul(id).ad;
+  if (p[0] === 'm') return makamBul(id).ad + (p[2] ? ' · ' + MAKAM_YON_AD[p[2]] : '');
   if (p[0] === 'b' && p[1] === 'y') return YS_OGE[p[2]];
   if (p[0] === 'b') return p[1] === 'a' ? kodAd(p[2]) : tonAd(+p[2], 'majör') + ' / ' + tonAd(+p[2], 'minör');
   if (p[0] === 'u') return USUL[p[1]].ad;
@@ -365,9 +403,9 @@ function dengeliSec(s, n) {
       const ids = soruOgeleri(q);
       let puan = 0;
       ids.forEach(function (id) {
-        const r = DURUM.tekrar[id];
+        const r = ogeKaydi(id), z = id === q.oge ? DURUM.tekrar[tekrarKimligi(id, q.yon)] : r;
         puan += (oge[id] || 0) * (yeni[id] ? 1 : 2) - (yeni[id] ? 0.6 : 0);
-        if (r && r.y > 0 && r.k <= 1) puan -= 0.5;
+        if (z && z.y > 0 && z.k <= 1) puan -= 0.5;
         if (yeni[id]) puan -= 0.35 * Math.max(0, 3 - (r ? r.d + r.y : 0));   // önceki seviyelerde üç kez sorulmamış öğe öne geçer
         if (id === onceki) puan += 2;
       });
@@ -438,7 +476,7 @@ function jokerKullan(j) {
   } else if (j.id === 'kalp') {
     TUR.kalpKalan = Math.min(TUR.kalpMax, TUR.kalpKalan + 1); kalpYaz();
   } else if (j.id === 'atla') {
-    ogeCevap(q.veri.oge, false);
+    ogeCevap(q.veri.oge, false, q.veri.yon);
     TUR.atlanan++;
     kaydet();
     toast('⏭️ Soru atlandı · tekrar listene eklendi');
@@ -833,14 +871,14 @@ function cevapla(dogru, ozelMesaj, dogruGorsel, ekAciklama) {
     TUR.dogru++;
     sonsuzDogru(q, false);
     if (TUR.kayit && veri.oge && !q.joker) {
-      ogeCevap(veri.oge, true);
+      ogeCevap(veri.oge, true, veri.yon);
       if (!DURUM.kart[veri.oge] && 'pkdm'.indexOf(veri.oge[0]) >= 0) { DURUM.kart[veri.oge] = 1; TUR.yeniKart.push(ogeAdi(veri.oge)); }
     }
   } else {
     TUR.hata++;
     if (TUR.kalpVar) TUR.kalpKalan--;
     if (TUR.yanlislar) TUR.yanlislar.push(veri);
-    if (TUR.kayit && veri.oge) ogeCevap(veri.oge, false);
+    if (TUR.kayit && veri.oge) ogeCevap(veri.oge, false, veri.yon);
     tekrarSorusuEkle(veri, q);
   }
   if (TUR.tip !== 'deneme') kaydet();
@@ -885,7 +923,7 @@ function tekrarSorusuEkle(veri, q) {
   if (!TUR || (TUR.tip !== 'seviye' && TUR.tip !== 'yer') || !veri.oge || veri.tekrarSoru) return;
   if ((TUR.tekrarEklenen || 0) >= 2 || (TUR.kalpVar && TUR.kalpKalan <= 0)) return;
   let yeni = null;
-  try { yeni = ogeSorusu(veri.oge); } catch (e) { return; }
+  try { yeni = ogeSorusu(tekrarKimligi(veri.oge, veri.yon)); } catch (e) { return; }
   if (!yeni) return;
   yeni.tekrarSoru = true;
   TUR.sorular.splice(Math.min(TUR.sorular.length, TUR.k + 3), 0, yeni);
@@ -913,6 +951,8 @@ function panelSigdir(sh, ic) {
     const d = h('details', { class: 'hesapKatla' }, h('summary', null, 'Merdiveni göster'));
     md.parentNode.insertBefore(d, md); d.appendChild(md);
   });
+  const fark = ic.querySelector('.hkFark');
+  if (fark && tasiyor()) { const d = h('details', { class: 'hesapKatla' }, h('summary', null, 'Ayrıldıkları yerler')); fark.parentNode.insertBefore(d, fark); d.appendChild(fark); }
 }
 
 // ---------- Otomatik geçiş ----------

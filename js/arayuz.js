@@ -463,13 +463,20 @@ function tekrarCiz(g) {
   if (zay.length) {
     g.appendChild(h('h3', { class: 'bolumBaslik' }, 'Zayıf öğeler'));
     const L = h('div', { class: 'zayifListe' });
-    zay.slice(0, 15).forEach(function (id) {
-      const r = DURUM.tekrar[id], d = DALLAR[ogeDali(id)];
+    // 0.44: aynı makamın zayıf yönleri tek satırda: "Rast: güçlü, donanım"
+    const satirlar = [];
+    zay.forEach(function (id) {
+      const p = id.split(':'), makam = p[0] === 'm' ? p[0] + ':' + p[1] : null, s = makam && satirlar.find(function (x) { return x.makam === makam; });
+      if (s) s.yonler.push(p[2]); else satirlar.push({ id: id, makam: makam, yonler: [p[2]] });
+    });
+    satirlar.slice(0, 15).forEach(function (s) {
+      const r = DURUM.tekrar[s.id], d = DALLAR[ogeDali(s.id)];
+      const ad = s.makam ? ogeAdi(s.makam) + ': ' + Object.keys(MAKAM_YON_AD).filter(function (y) { return s.yonler.indexOf(y) >= 0; }).map(function (y) { return MAKAM_YON_AD[y]; }).join(', ') : ogeAdi(s.id);
       L.appendChild(h('div', { class: 'zsatir', style: { '--dal': d.renk } },
-        h('span', null, d.ikon + ' ' + ogeAdi(id)),
+        h('span', null, d.ikon + ' ' + ad),
         h('span', { class: 'zNokta' }, '●'.repeat(Math.min(5, Math.max(1, r.y - r.d))))));
     });
-    if (zay.length > 15) L.appendChild(h('p', { class: 'kucukNot' }, '… ve ' + (zay.length - 15) + ' öğe daha'));
+    if (satirlar.length > 15) L.appendChild(h('p', { class: 'kucukNot' }, '… ve ' + (satirlar.length - 15) + ' öğe daha'));
     g.appendChild(L);
   }
 
@@ -494,7 +501,8 @@ function tekrarCiz(g) {
   });
   g.appendChild(ant);
   g.appendChild(h('details', { class: 'nasil' }, h('summary', null, 'Tekrar nasıl çalışır?'),
-    h('p', null, 'Her öğe (perde, aralık, çeşni, makam…) 6 kutudan birindedir. Doğru bildikçe üst kutuya çıkar ve daha seyrek sorulur (1, 2, 4, 8, 16 gün). Yanlış yaptığında ilk kutuya döner ve listede kalır: aynı gün yeniden çalışabilirsin.')));
+    h('p', null, 'Her öğe (perde, aralık, çeşni, makam…) 6 kutudan birindedir. Doğru bildikçe üst kutuya çıkar ve daha seyrek sorulur (1, 2, 4, 8, 16 gün). Yanlış yaptığında ilk kutuya döner ve listede kalır: aynı gün yeniden çalışabilirsin.'),
+    h('p', null, 'Makamlarda karar, güçlü, donanım, dizi ve seyir ayrı kutulardadır: güçlüyü karıştırırsan yalnız güçlü yeniden sorulur.')));
 }
 
 // =====================================================
@@ -509,7 +517,7 @@ const KOL_KATLAR = {
 };
 function kartDurumu(id) {
   if (!DURUM.kart[id]) return 'kapali';
-  const r = DURUM.tekrar[id];
+  const r = ogeKaydi(id);
   return r && r.k >= 3 ? 'altin' : 'acik';
 }
 function koleksiyonCiz(g) {
@@ -533,6 +541,16 @@ function koleksiyonCiz(g) {
   });
   g.appendChild(grid);
 }
+// Makam kartında her yönün tekrar kutusu
+function makamKutulari(m) {
+  const L = makamYonleri(m).concat(DURUM.tekrar[m.oge + ':seyir'] ? 'seyir' : []);
+  return h('div', { class: 'yonKutular' }, L.map(function (y) {
+    const r = DURUM.tekrar[m.oge + ':' + y];
+    return h('div', { class: 'yonSatir' }, h('span', null, MAKAM_YON_AD[y]),
+      h('span', { class: 'yonCubuk', 'aria-hidden': 'true' }, [0, 1, 2, 3, 4, 5].map(function (i) { return h('i', { class: r && i <= r.k ? 'dolu' : '' }); })),
+      h('small', null, r ? 'kutu ' + (r.k + 1) + ' / 6' : 'daha sorulmadı'));
+  }));
+}
 function kartDetay(id) {
   const p = id.split(':')[0];
   let kart;
@@ -542,12 +560,12 @@ function kartDetay(id) {
     kart = v.isaret || v.cift ? isaretKarti(v) : { baslik: v.ad, metin: '<p><b>' + v.ad + '</b> = ' + kmKoma(v) + ' koma, simge harfi <b>' + v.kod + '</b>.</p>' };
   } else if (p === 'd') kart = cesniKarti(CESNILER.find(function (c) { return c.oge === id; }));
   else kart = makamKarti(makamBul(id));
-  const r = DURUM.tekrar[id];
+  const r = ogeKaydi(id);
   modalAc(h('div', { class: 'kartDetay' },
     h('h2', null, (kartDurumu(id) === 'altin' ? '🌟 ' : '') + kart.baslik),
     kart.cizim ? h('div', { class: 'dersCizim' }, kart.cizim()) : null,
     terimBagla(h('div', { class: 'dersMetin', html: kart.metin })),
-    r ? h('p', { class: 'kucukNot' }, 'Tekrar kutusu: ' + (r.k + 1) + ' / 6 · ' + r.d + ' doğru, ' + r.y + ' yanlış') : null,
+    r && p === 'm' ? makamKutulari(makamBul(id)) : r ? h('p', { class: 'kucukNot' }, 'Tekrar kutusu: ' + (r.k + 1) + ' / 6 · ' + r.d + ' doğru, ' + r.y + ' yanlış') : null,
     dugme('Kapat', modalKapat, 'gri')), { genis: true });
 }
 
@@ -658,6 +676,10 @@ function hakkinda() {
 }
 function yenilikler() {
   sayfa('🆕 Yenilikler', h('div', { class: 'metinSayfa', html:
+    '<h3>Sürüm 0.44</h3><ul>' +
+    '<li>⚖️ <b>Makamı karıştırırsan ikisi yan yana.</b> Yanlış makamı seçince doğru makamla dizileri ve ayrıldıkları yerler görünür. Karar ve güçlü sorularında doğru perde ve senin seçimin dizide işaretlenir.</li>' +
+    '<li>🎯 <b>Tekrar daha isabetli.</b> Her makamın karar, güçlü, donanım, dizi ve seyir bilgisi ayrı izleniyor: hangisini karıştırdıysan o yeniden soruluyor.</li>' +
+    '<li>🃏 Koleksiyon’daki makam kartında bu bilgilerin ne kadar oturduğunu görebilirsin. Eski ilerlemen her birine aktarıldı.</li></ul>' +
     '<h3>Sürüm 0.43</h3><ul>' +
     '<li>🪷 <b>Yeni ünite: Asma karar.</b> Makam dalında: ezgi karar ve güçlü dışında nerede kalır, orada hangi çeşni duyulur? On bir makamın durakları, altı seviye.</li>' +
     '<li>〰️ <b>Seyri sırala</b> soruları artık her makamın kendi duraklarıyla soruluyor.</li>' +
@@ -667,10 +689,6 @@ function yenilikler() {
     '<li>📏 <b>Beş makam daha.</b> Mahur, Hicazkâr, Kürdîlihicazkâr, Nihâvend ve Sultânîyegâh artık Hızlı bakış, Koma dairesi ve Makam karşılaştır’da da var.</li>' +
     '<li>📖 <b>Sözlük.</b> Asma karar, yarım karar, geçki, genişleme, usul ve mertebe gibi dokuz yeni terim.</li>' +
     '<li>▶️ Makam dalı artık Rast ile başlıyor. İlerlemen değişmedi.</li></ul>' +
-    '<h3>Sürüm 0.41</h3><ul>' +
-    '<li>🥁 <b>Usul düzeltmeleri.</b> Çeng-i Harbî, Kapalı Curcuna ve Mürekkeb Nim Sofyan’ın vuruşları düzeltildi. Bu usulleri daha önce çalıştıysan yeni kalıplara bir daha bak.</li>' +
-    '<li>📖 <b>Ders metinleri.</b> Küçük ve büyük usul ayrımı eklendi; Saba, Segâh, Hüzzam, Mahur, Acemaşiran ve Acemkürdi açıklamaları genişletildi.</li>' +
-    '<li>🎯 <b>Güçlü işareti.</b> Muhayyer, Muhayyerkürdi ve Acemkürdi dizilerinde güçlü artık doğru notanın altında.</li></ul>' +
     '<p class="kucukNot">İlerlemen ve ünvanın her güncellemede korunur.</p>' }));
 }
 

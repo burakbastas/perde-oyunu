@@ -147,7 +147,7 @@ function gucluIpucu(m) {
   return 'Güçlü, iki parçanın birleştiği perdedir. Alt parça bir ' + (n === 5 ? 'beşli' : 'dörtlü') + ': ' + m.karar + ' ilk ses, ' + n + '. sesi bul.';
 }
 function makamSoru(tip, m, havuz) {
-  const q = { oge: m.oge, tip: 'secim', aciklama: makamAciklama(m), ipucu: 'Karar: ' + m.karar + ', güçlü: ' + m.guclu };
+  const q = { oge: m.oge, yon: makamYonu(tip), tip: 'secim', aciklama: makamAciklama(m), ipucu: 'Karar: ' + m.karar + ', güçlü: ' + m.guclu };
   const adSik = function (L) { return L.map(function (x) { return { key: x.id, metin: x.ad }; }); };
   // 3.5: makam adının verildiği sorularda isteğe bağlı "Dinle" (otomatik çalmaz)
   if (['karar', 'guclu', 'yeden', 'kararPorte', 'gucluPorte', 'yedenPorte', 'gucluDokun', 'makamDonanim', 'makamDiziSec'].indexOf(tip) >= 0) q.dinleSecenek = { makam: m.id };
@@ -422,13 +422,19 @@ const SEDLER = SED_HAM.map(function (s) {
   });
 }).filter(Boolean);
 SEDLER.forEach(function (m) { MAKAM[m.id] = m; });
-function makamBul(oge) { return MAKAMLAR.find(function (x) { return x.oge === oge; }) || SEDLER.find(function (x) { return x.oge === oge; }); }
+// 0.44: bir makamın ayrı ayrı bilinen yönleri. Seyir yalnız sorulduysa Tekrar'a girer
+const MAKAM_YON_AD = { karar: 'karar', guclu: 'güçlü', donanim: 'donanım', dizi: 'dizi', seyir: 'seyir' };
+const MAKAM_TIP_YON = { karar: 'karar', kararPorte: 'karar', yeden: 'karar', yedenPorte: 'karar', perde: 'karar', perdePorte: 'karar', guclu: 'guclu', gucluPorte: 'guclu', gucluDokun: 'guclu',
+  donanimMakam: 'donanim', makamDonanim: 'donanim', kimlik3: 'donanim' };
+function makamYonu(tip) { return MAKAM_TIP_YON[tip] || 'dizi'; }
+function makamYonleri(m) { return ['karar', 'guclu', 'donanim', 'dizi'].filter(function (y) { return y !== 'donanim' || !m.donanimYazilmaz; }); }
+function makamBul(oge) { oge = oge.split(':').slice(0, 2).join(':'); return MAKAMLAR.find(function (x) { return x.oge === oge; }) || SEDLER.find(function (x) { return x.oge === oge; }); }
 const SED_PERDE_SECENEK = ['Rast', 'Yegâh', 'Dügâh', 'Çargâh', 'Neva', 'Segâh', 'Acem Aşiran', 'Hüseyni Aşiran', 'Irak'];
 
 function sedSoru(tip, m) {
   if (tip === 'kaynakPorte' || tip === 'perdePorte') {
     // 3.5: şed makam soruları portede
-    const q = { oge: m.oge, tip: 'secim', aciklama: makamAciklama(m) + '<br>' + kacis(m.not), ipucu: 'Dizisi: ' + m.altAd + ' + ' + m.ustAd, dinleSecenek: { makam: m.id } };
+    const q = { oge: m.oge, yon: makamYonu(tip), tip: 'secim', aciklama: makamAciklama(m) + '<br>' + kacis(m.not), ipucu: 'Dizisi: ' + m.altAd + ' + ' + m.ustAd, dinleSecenek: { makam: m.id } };
     const diziP = function (x) { return { notalar: x.dizi, aralik: 33, enAz: 320 }; };
     if (tip === 'kaynakPorte') {
       const dis = benzersiz(karistir(MK_ILK10.filter(function (x) { return x !== m.kaynak; }).map(function (x) { return MAKAM[x]; })), diziAnahtar).filter(function (x) { return diziAnahtar(x) !== diziAnahtar(MAKAM[m.kaynak]); }).slice(0, 2);
@@ -446,7 +452,7 @@ function sedSoru(tip, m) {
     return q;
   }
   if (tip === 'kaynak' || tip === 'perde') {
-    const q = { oge: m.oge, tip: 'secim', aciklama: makamAciklama(m) + '<br>' + kacis(m.not), ipucu: 'Karar: ' + m.karar };
+    const q = { oge: m.oge, yon: makamYonu(tip), tip: 'secim', aciklama: makamAciklama(m) + '<br>' + kacis(m.not), ipucu: 'Karar: ' + m.karar };
     if (tip === 'kaynak') {
       q.soru = { metin: m.ad }; q.alt = 'Hangi makamın göçürülmüşüdür (şeddi)?';
       const dis = karistir(MK_ILK10.filter(function (x) { return x !== m.kaynak; })).slice(0, 3);
@@ -482,12 +488,13 @@ function sedUretici(tipler) {
 }
 
 function makamOgeSorusu(id) {
-  const sed = SEDLER.find(function (x) { return x.oge === id; });
-  if (sed) return sedSoru(rastgele(['kaynak', 'perde', 'karar', 'guclu', 'donanimMakam', 'diziDogru']), sed);
-  const m = MAKAMLAR.find(function (x) { return x.oge === id; });
-  let tip = rastgele(MK_KIMLIK.concat(MK_TANI, MK_DON, ['makamKur']));
+  const m = makamBul(id), yon = id.split(':')[2];
+  const sec = function (L) { return rastgele(yon ? L.filter(function (t) { return makamYonu(t) === yon; }) : L); };
+  if (yon === 'seyir') return makamSeyirSorusu(m);
+  if (m.sed) return sedSoru(sec(['kaynak', 'perde', 'karar', 'guclu', 'donanimMakam', 'diziDogru']), m);
+  let tip = sec(MK_KIMLIK.concat(MK_TANI, MK_DON, ['makamKur']));
   if ((tip === 'donanimMakam' || tip === 'makamDonanim') && m.donanimYazilmaz) tip = 'parcaAd';
-  return makamSoru(tip, m, ogrenilenHavuz(MAKAMLAR, id));
+  return makamSoru(tip, m, ogrenilenHavuz(MAKAMLAR, m.oge));
 }
 
 // =====================================================

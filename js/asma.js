@@ -60,7 +60,7 @@ function asmaKarti(m, ek) {
 function akTurSorusu(ids) {
   const m = rastgele(makamlar(ids)), z = Math.random();
   const p = z < 0.25 ? m.karar : z < 0.55 ? m.guclu : rastgele(ASMA[m.id])[0];
-  return ykSecim({ oge: m.oge, soru: m.ad + ' makamında ezgi ' + perdeDe(p) + ' durdu', alt: 'Bu hangi karar?',
+  return ykSecim({ oge: m.oge, yon: 'seyir', soru: m.ad + ' makamında ezgi ' + perdeDe(p) + ' durdu', alt: 'Bu hangi karar?',
     dogru: p === m.karar ? 'Tam karar' : p === m.guclu ? 'Yarım karar' : 'Asma karar', yanlislar: ['Tam karar', 'Yarım karar', 'Asma karar'],
     ipucu: 'Önce makamın kararını ve güçlüsünü hatırla', aciklama: asmaAciklama(m) });
 }
@@ -68,12 +68,12 @@ function akTurSorusu(ids) {
 function akPerdeSorusu(ids) {
   const m = rastgele(makamlar(ids)), A = ASMA[m.id].map(function (a) { return a[0]; });
   const dis = MAKAM_PERDE_SECENEK.filter(function (x) { return A.indexOf(x) < 0 && x !== m.yeden && !cesniSigar(m, x, null); });
-  return ykSecim({ oge: m.oge, soru: m.ad, kucuk: false, alt: 'Ezgi hangi perdede asma karar yapar?', dogru: rastgele(A), yanlislar: [m.karar, m.guclu, rastgele(dis)],
+  return ykSecim({ oge: m.oge, yon: 'seyir', soru: m.ad, kucuk: false, alt: 'Ezgi hangi perdede asma karar yapar?', dogru: rastgele(A), yanlislar: [m.karar, m.guclu, rastgele(dis)],
     ipucu: 'Karar ve güçlü dışında bir durak ara', aciklama: asmaAciklama(m) });
 }
 function akSinifSorusu(ids) {
   const m = rastgele(makamlar(ids)), L = [[m.karar, 'Tam karar'], [m.guclu, 'Yarım karar']].concat(ykKaristirAl(ASMA[m.id], 2).map(function (a) { return [a[0], 'Asma karar']; }));
-  return { oge: m.oge, tip: 'sinif', soru: { metin: m.ad + ': hangi perdede hangi karar yapılır?', kucuk: true },
+  return { oge: m.oge, yon: 'seyir', tip: 'sinif', soru: { metin: m.ad + ': hangi perdede hangi karar yapılır?', kucuk: true },
     sinif: { kutular: ['Yarım karar', 'Asma karar', 'Tam karar'].map(function (x) { return { key: x, metin: x }; }), ogeler: karistir(L).map(function (x) { return { key: x[0], metin: x[0], dogru: x[1] }; }) },
     dogruMetin: L.map(function (x) { return x[0] + ': ' + x[1].toLocaleLowerCase('tr'); }).join(' · '), aciklama: asmaAciklama(m) };
 }
@@ -83,7 +83,7 @@ function akCesniSorusu(ids) {
   const ayni = function (x) { return x.formul.indexOf(c.formul) === 0 || c.formul.indexOf(x.formul) === 0; };
   const cel = karistir(cesniler(['b-cargah', 'b-buselik', 'b-kurdi', 'b-rast', 'b-huseyni', 'b-hicaz', 'b-segah', 'b-huzzam', 'b-nikriz']).filter(function (x) { return !ayni(x); }).map(function (x) { return cesniKisaAd(x.id); }).filter(function (x) { return x !== cesniKisaAd(c.id); }));
   const adli = cel.filter(function (x) { return x === a[0]; }), yanlis = adli.concat(cel.filter(function (x) { return x !== a[0]; })).slice(0, 3);
-  const q = ykSecim({ oge: m.oge, soru: m.ad, alt: 'Bu asma kararda hangi çeşni duyulur? Aralıklara bak', dogru: cesniKisaAd(c.id), yanlislar: yanlis,
+  const q = ykSecim({ oge: m.oge, yon: 'seyir', soru: m.ad, alt: 'Bu asma kararda hangi çeşni duyulur? Aralıklara bak', dogru: cesniKisaAd(c.id), yanlislar: yanlis,
     ipucu: 'Aralıkları sırayla say: ' + c.formul.split('').join(' '), aciklama: '<b>' + m.ad + '</b>: ' + asmaCumle(a) + '.<br><b>' + c.ad + '</b>: ' + formulGoster(c.formul) });
   q.soru.porte = { notalar: gocurPerde(c.araliklar, PERDE[a[0]], 20, 50), aralik: 40, enAz: 240 };
   return q;
@@ -102,8 +102,15 @@ function akMakamSorusu(ids) {
   const dis = karistir(makamlar(MK_TUM12).filter(function (x) { return x !== m && !olur(x); }));
   // kararı aynı olan makamlar önce: yalnız karara bakıp bulmak yetmesin
   const sirali = dis.filter(function (x) { return x.karar === m.karar; }).concat(dis.filter(function (x) { return x.karar !== m.karar; })).slice(0, 3);
-  return { oge: m.oge, tip: 'secim', soru: { metin: 'Tam karar ' + m.karar + ' · yarım karar ' + m.guclu + ' · ' + asmaCumle(a), kucuk: true }, alt: 'Bu duraklar hangi makamın?',
+  return { oge: m.oge, yon: 'seyir', tip: 'secim', soru: { metin: 'Tam karar ' + m.karar + ' · yarım karar ' + m.guclu + ' · ' + asmaCumle(a), kucuk: true }, alt: 'Bu duraklar hangi makamın?',
     siklar: [m].concat(sirali).map(function (x) { return { key: x.id, metin: x.ad }; }), dogru: m.id, dogruMetin: m.ad, aciklama: asmaAciklama(m) };
+}
+
+// 0.44: Tekrar'da makamın seyir yönü: seyir türü ve duraklar
+function makamSeyirSorusu(m) {
+  const L = [function () { return mkSeyirTuruSorusu([m]); }];
+  if (ASMA[m.id]) L.push(function () { return akPerdeSorusu([m.id]); }, function () { return akTurSorusu([m.id]); }, function () { return mkSeyirSiralaSorusu([m]); });
+  return rastgele(L)();
 }
 
 // ---------- Ünite ----------

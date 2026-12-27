@@ -14,18 +14,18 @@ function ykSecim(o) {
   // o: { oge, soru (metin), alt, dogru: metin, yanlislar: [metin], aciklama, ipucu, kucuk }
   const L = [o.dogru].concat(o.yanlislar.filter(function (x) { return x !== o.dogru; }));
   return {
-    oge: o.oge || null, tip: 'secim',
+    oge: o.oge || null, yon: o.yon, tip: 'secim',
     soru: { metin: o.soru, kucuk: o.kucuk !== false },
     alt: o.alt || null,
     siklar: benzersiz(L).map(function (x, i) { return { key: 'y' + i + ':' + x, metin: x }; }),
     dogru: 'y0:' + o.dogru, dogruMetin: o.dogru,
-    aciklama: o.aciklama || '', ipucu: o.ipucu || null, liste: o.liste
+    aciklama: o.aciklama || '', ipucu: o.ipucu || null, liste: o.liste, kartMakam: o.kartMakam
   };
 }
 // Doğru mu, yanlış mı? (şansı %50: finallerde kullanılmaz)
-function ykDY(oge, iddia, dogruMu, aciklama) {
+function ykDY(oge, iddia, dogruMu, aciklama, yon) {
   return {
-    oge: oge || null, tip: 'secim', soru: { metin: iddia, kucuk: true }, alt: 'Doğru mu, yanlış mı?',
+    oge: oge || null, yon: yon, tip: 'secim', soru: { metin: iddia, kucuk: true }, alt: 'Doğru mu, yanlış mı?',
     siklar: [{ key: 'D', metin: '✔ Doğru' }, { key: 'Y', metin: '✘ Yanlış' }],
     dogru: dogruMu ? 'D' : 'Y', dogruMetin: dogruMu ? 'Doğru' : 'Yanlış', aciklama: aciklama || ''
   };
@@ -300,7 +300,7 @@ function mkFarkSorusu(ids) {
   const nerede = rastgele(['alt', 'ust', 'iki'].filter(function (k) { return kume[k].length; }));
   const c = rastgele(kume[nerede]), a = c[0], b = c[1];
   const dogru = { alt: 'Alt çeşnide', ust: 'Üst çeşnide', iki: 'İkisinde de' }[nerede];
-  return ykSecim({ oge: a.oge, soru: a.ad + ' ile ' + b.ad, alt: 'Farkı bul: dizileri nerede ayrılır?', dogru: dogru, yanlislar: ['Alt çeşnide', 'Üst çeşnide', 'Hiç ayrılmaz', 'İkisinde de'],
+  return ykSecim({ oge: a.oge, kartMakam: [a.id, b.id], soru: a.ad + ' ile ' + b.ad, alt: 'Farkı bul: dizileri nerede ayrılır?', dogru: dogru, yanlislar: ['Alt çeşnide', 'Üst çeşnide', 'Hiç ayrılmaz', 'İkisinde de'],
     aciklama: '<b>' + a.ad + '</b>: ' + a.altAd + ' + ' + a.ustAd + '<br><b>' + b.ad + '</b>: ' + b.altAd + ' + ' + b.ustAd });
 }
 // Makamı kur: alt çeşni, yeri, üst çeşni, yeri (4 taş)
@@ -323,7 +323,7 @@ function mkSinifSorusu(ids) {
   ykKaristirAl(k, Math.min(3, k.length)).forEach(function (g) { L.push(rastgele(gruplar[g])); });
   while (L.length < 4) { const m = rastgele(mkTemel(ids)); if (L.indexOf(m) < 0) L.push(m); }
   const kut = benzersiz(L.map(function (m) { return m.guclu; }));
-  return { oge: L[0].oge, tip: 'sinif', soru: { metin: 'Her makamın güçlüsü hangi perde?', kucuk: true },
+  return { oge: L[0].oge, yon: 'guclu', tip: 'sinif', soru: { metin: 'Her makamın güçlüsü hangi perde?', kucuk: true },
     sinif: { kutular: kut.map(function (g) { return { key: g, metin: g }; }), ogeler: karistir(L).map(function (m) { return { key: m.id, metin: m.ad, dogru: m.guclu }; }) },
     dogruMetin: L.map(function (m) { return m.ad + ' → ' + m.guclu; }).join(' · '),
     aciklama: L.map(function (m) { return '<b>' + m.ad + '</b>: güçlü ' + m.guclu; }).join('<br>') };
@@ -335,14 +335,14 @@ function mkHataSorusu(ids) {
   const baska = benzersiz(MAKAMLAR.map(function (x) { return x[alan]; })).filter(function (x) { return x !== bozuk.karar && x !== bozuk.yeden && !gucluMu(bozuk, x); });
   const d = {}; d[alan] = rastgele(baska);
   const metin = L.map(function (m) { return m === bozuk ? satir(m, d) : satir(m); });
-  return ykSecim({ oge: bozuk.oge, soru: 'Hangi satırda hata var?', dogru: metin[L.indexOf(bozuk)], yanlislar: metin.filter(function (x, i) { return L[i] !== bozuk; }), liste: true,
+  return ykSecim({ oge: bozuk.oge, yon: makamYonu(alan), soru: 'Hangi satırda hata var?', dogru: metin[L.indexOf(bozuk)], yanlislar: metin.filter(function (x, i) { return L[i] !== bozuk; }), liste: true,
     aciklama: 'Doğrusu: <b>' + satir(bozuk) + '</b>.' });
 }
 function mkDYSorusu(ids) {
   const m = rastgele(mkTemel(ids)), alan = rastgele(['guclu', 'karar', 'yeden']), dogru = Math.random() < 0.5;
   const ad = { guclu: 'güçlüsü', karar: 'kararı', yeden: 'yedeni' }[alan];
   const yanlis = rastgele(benzersiz(mkTemel(ids).map(function (x) { return x[alan]; })).filter(function (x) { return x !== m[alan] && !(alan === 'guclu' && gucluMu(m, x)); }));
-  return ykDY(m.oge, m.ad + ' makamının ' + ad + ' ' + (dogru ? m[alan] : yanlis) + '.', dogru, '<b>' + m.ad + '</b>: karar ' + m.karar + ', güçlü ' + m.guclu + ', yeden ' + m.yeden + '.');
+  return ykDY(m.oge, m.ad + ' makamının ' + ad + ' ' + (dogru ? m[alan] : yanlis) + '.', dogru, '<b>' + m.ad + '</b>: karar ' + m.karar + ', güçlü ' + m.guclu + ', yeden ' + m.yeden + '.', makamYonu(alan));
 }
 
 // ---- Seyir (2.12) ----
@@ -359,13 +359,13 @@ function seyirYanlisAdimlari(m) {
 }
 function mkSeyirTuruSorusu(havuz) {
   const m = rastgele(havuz);
-  return ykSecim({ oge: m.oge, soru: m.ad, alt: 'Seyri nasıldır?', dogru: m.seyir, yanlislar: SEYIR_TURLERI, kucuk: false,
+  return ykSecim({ oge: m.oge, yon: 'seyir', soru: m.ad, alt: 'Seyri nasıldır?', dogru: m.seyir, yanlislar: SEYIR_TURLERI, kucuk: false,
     aciklama: '<b>' + m.ad + '</b>: ' + m.seyir + ' seyir. ' + (m.not ? '<span class="soluk">' + kacis(m.not) + '</span>' : '') });
 }
 function mkSeyirSiralaSorusu(havuz) {
   const m = rastgele(havuz.filter(function (x) { return ASMA[x.id]; })), adim = seyirAdimlari(m);
   const L = adim.map(function (x, i) { return { key: 's' + i, metin: x }; });
-  return { oge: m.oge, tip: 'dizi', soru: { metin: m.ad + ' · ' + m.seyir, kucuk: true }, alt: 'Seyri sırala',
+  return { oge: m.oge, yon: 'seyir', tip: 'dizi', soru: { metin: m.ad + ' · ' + m.seyir, kucuk: true }, alt: 'Seyri sırala',
     // yarım karar ile asma kararın sırası eserden esere değişir: ikisi de doğru sayılır
     dizi: { havuz: karistir(L.concat(seyirYanlisAdimlari(m))), uzunluk: 4, beklenen: ['s0', 's1', 's2', 's3'], kabul: [['s0', 's1', 's2', 's3'], ['s0', 's2', 's1', 's3']], genis: true },
     dogruMetin: adim.join(' → '), aciklama: adim.map(function (x, i) { return (i + 1) + '. ' + x; }).join('<br>') };
@@ -373,7 +373,7 @@ function mkSeyirSiralaSorusu(havuz) {
 function mkKimlikYeniSorusu(havuz) {
   const m = rastgele(havuz);
   const dis = karistir(MAKAMLAR.filter(function (x) { return x.dizi && !(x.karar === m.karar && x.seyir === m.seyir && (gucluMu(x, m.guclu) || gucluMu(m, x.guclu))); })).slice(0, 3);
-  return { oge: m.oge, tip: 'secim', soru: { metin: 'Karar ' + m.karar + ' · güçlü ' + m.guclu + ' · ' + m.seyir + ' seyir', kucuk: true }, alt: 'Hangi makam?',
+  return { oge: m.oge, yon: 'seyir', tip: 'secim', soru: { metin: 'Karar ' + m.karar + ' · güçlü ' + m.guclu + ' · ' + m.seyir + ' seyir', kucuk: true }, alt: 'Hangi makam?',
     siklar: [m].concat(dis).map(function (x) { return { key: x.id, metin: x.ad }; }), dogru: m.id, dogruMetin: m.ad,
     aciklama: '<b>' + m.ad + '</b>: ' + m.altAd + ' + ' + m.ustAd + '. Karar ' + m.karar + ', güçlü ' + m.guclu + ', yeden ' + m.yeden + '.' };
 }

@@ -3,7 +3,7 @@
 // =====================================================
 'use strict';
 
-const SURUM = '0.43';
+const SURUM = '0.44';
 const WHATSAPP_NO = '905307302798';
 const UYGULAMA_ADRESI = 'https://burakbastas.github.io/perde-oyunu/';
 const ANAHTAR = 'perdeMacerasiV2';
@@ -64,6 +64,7 @@ function gunAnahtar(d) {
   return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
 }
 function bugun() { return gunAnahtar(new Date()); }
+function gunSonra(gun, n) { const p = gun.split('-').map(Number); return gunAnahtar(new Date(p[0], p[1] - 1, p[2] + n)); }
 function gunEkle(n) { const d = new Date(); d.setDate(d.getDate() + n); return gunAnahtar(d); }
 
 // ---------- Kayıt ----------

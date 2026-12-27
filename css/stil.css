@@ -1156,3 +1156,17 @@ svg.cesniSerit { display: block; width: 100%; height: auto; color: var(--metin);
 svg.seyirCizgi { display: block; width: 100%; height: auto; color: var(--metin); }
 .soruKutu svg.seyirCizgi, .dersCizim svg.seyirCizgi { max-width: 360px; margin: 0 auto; }
 .siklar.portler .sik svg.seyirCizgi { margin: 4px 0; max-height: 110px; }
+
+/* ---------- 0.44: makam karşılaştırma kartı ve makamın tekrar kutuları ---------- */
+.hkMakam .hkEtiket { margin-top: 4px; }
+.hkPorte svg.porte { display: block; width: 100%; max-height: 92px; margin: 2px auto; }
+.geriBildirim.sikis .hkPorte svg.porte { max-height: 62px; }
+.hkFark { display: grid; grid-template-columns: auto 1fr 1fr; gap: 4px 10px; margin-top: 6px; font-size: 13.5px; line-height: 1.3; align-items: baseline; }
+.hkFark small { color: var(--soluk); font-weight: 800; font-size: 11.5px; }
+.hkFark span, .hkFark b { min-width: 0; overflow-wrap: anywhere; }
+.yonKutular { display: grid; gap: 6px; margin: 10px 0; text-align: left; }
+.yonSatir { display: grid; grid-template-columns: 76px 1fr 104px; gap: 8px; align-items: center; font-weight: 700; font-size: 14.5px; }
+.yonSatir small { color: var(--soluk); font-size: 12px; text-align: right; }
+.yonCubuk { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
+.yonCubuk i { height: 8px; border-radius: 4px; background: var(--cizgi); }
+.yonCubuk i.dolu { background: var(--kobalt); }
