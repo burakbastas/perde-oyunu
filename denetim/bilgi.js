@@ -92,6 +92,10 @@ acem|Acem|d-ussak@Dügâh|b-buselik@Neva|Acem|Neva|Rast|inici|KSTTBTT|Si-k
 sehnaz|Şehnaz|d-hicaz@Dügâh|b-rast@Neva|Muhayyer|Hüseyni|Rast|inici|SASTKST|Si-bk Do+bk
 evic|Eviç|d-segah@Irak|d-ussak@Dügâh|Evç|Dügâh|Acem Aşiran|inici|STKSTTK|Si-k Fa+bk
 bestenigar|Bestenigâr|d-segah@Irak|d-saba@Dügâh|Çargâh|Dügâh,Segâh|Acem Aşiran|inici-çıkıcı|STKSSAS|Si-k Re-bk
+zsuzinak|Zirgüleli Sûzinâk|b-hicaz@Rast|d-hicaz@Neva|Neva||Irak|inici-çıkıcı|SASTSAS|La-bk Si-k Mi-bk Fa+bk
+sedaraban|Şedarabân|b-hicaz@Yegâh|d-hicaz@Dügâh|Neva|Rast|Kaba Nim Hicaz|inici|SASTSAS|Si-bk Mi-bk Fa+bk Do+bk
+suzidil|Sûzidil|b-hicaz@Hüseyni Aşiran|d-hicaz@Bûselik|Hüseyni|Bûselik|Kaba Nim Hisar|inici|SASTBGS|Fa+k Sol+bk Re+bk
+evcara|Evcârâ|b-hicaz@Irak|d-hicaz@Nim Hicaz|Evç|Nim Hicaz|Acem Aşiran|inici|SGBTSGB|Si-k Fa+bk Do+bk La+bk Mi+bk
 mahur|Mahur|b-cargah@Rast|d-cargah@Neva|Gerdâniye|Neva|Geveşt|inici|TTBTTTB|Fa+km|cargah
 hicazkar|Hicazkâr|b-hicaz@Rast|d-hicaz@Neva|Gerdâniye|Neva|Irak|inici|SASTSAS|La-bk Si-k Mi-bk Fa+bk|zirguleli
 kurdilihicazkar|Kürdîlihicazkâr|d-kurdi@Rast|b-buselik@Çargâh|Gerdâniye|Çargâh,Neva|Acem Aşiran|inici|BTTTBTT|Si-km Mi-km La-km|kurdi
@@ -100,7 +104,7 @@ sultaniyegah|Sultânîyegâh|b-buselik@Yegâh|d-hicaz@Dügâh|Neva|Dügâh|Kaba 
   const [id, ad, alt, ust, guclu, g2, yeden, seyir, dizi, donanim, kaynak] = s.split('|');
   const [ac, ay] = alt.split('@'), [uc, uy] = ust.split('@');
   const komalar = [perde[ay].k];
-  if (dizi) dizi.split('').forEach(x => komalar.push(komalar[komalar.length - 1] + HK[x]));
+  if (dizi) dizi.split('').forEach(x => komalar.push(komalar[komalar.length - 1] + (x === 'G' ? 13 : HK[x])));
   makam[id] = { id, ad, alt: ac, altYer: ay, ust: uc, ustYer: uy, karar: ay, guclu, gucluler: [guclu].concat(g2 ? g2.split(',') : []), yeden, seyir, formul: dizi, komalar, donanim: donanim ? donanim.split(' ').sort() : [], kaynak: kaynak || null };
 });
 
@@ -133,25 +137,33 @@ ferahnak: Dügâh=b-rast, Segâh=b-ferahnak, Yegâh=b-rast
 acem: Segâh=b-segah/b-ferahnak, Çargâh=b-nikriz
 sehnaz: Hüseyni=d-hicaz/d-ussak, Neva=b-nikriz/b-rast/b-buselik, Rast=b-nikriz, Nim Hicaz=-, Dik Kürdi=-
 evic: Dügâh=d-ussak, Neva=b-rast/b-buselik, Rast=b-rast
-bestenigar: Dügâh=d-saba, Segâh=-, Rast=d-rast`.split('\n').forEach(s => {
+bestenigar: Dügâh=d-saba, Segâh=-, Rast=d-rast
+zsuzinak: Segâh=b-huzzam, Çargâh=b-nikriz
+sedaraban: Rast=b-nikriz/b-buselik, Dügâh=d-hicaz
+suzidil: Dügâh=b-buselik, Bûselik=d-hicaz
+evcara: Nim Hicaz=d-hicaz, Segâh=b-nikriz`.split('\n').forEach(s => {
   const [id, L] = s.split(': ');
   asma[id] = L.split(', ').map(x => { const [p, c] = x.split('='); return { perde: p, cesni: c === '-' ? [] : c.split('/') }; });
 });
 // Çeşni o perdede makamın sesleriyle kuruluyor mu. Evç yerine Acem alışılmış değişimdir; EK: seyirde kullanılan, dizide olmayan sesler
-const EK = { acem: ['Dik Hisar', 'Hisar'], sehnaz: ['Dik Acem', 'Nim Şehnaz'], nikriz: ['Segâh', 'Çargâh', 'Dik Hisar'], mustear: ['Dügâh', 'Çargâh'], ferahnak: ['Segâh', 'Çargâh'], beyati: ['Dik Hisar', 'Hisar'], tahir: ['Dik Hisar'], rast: ['Dik Hisar'], ussak: ['Dik Hisar'], huseyni: ['Dik Hisar'], muhayyer: ['Dik Hisar'], buselik: ['Hisar', 'Gerdâniye'], zirguleli: ['Gerdâniye'], saba: ['Rast'], segah: ['Dügâh'], huzzam: ['Dügâh'], acemasiran: ['Nim Hisar'], acemkurdi: ['Nim Hisar'], hicaz: ['Dik Acem', 'Nim Şehnaz'], humayun: ['Dik Acem', 'Nim Şehnaz'] };
+const EK = { sedaraban: ['Kürdi', 'Çargâh'], suzidil: ['Neva'], acem: ['Dik Hisar', 'Hisar'], sehnaz: ['Dik Acem', 'Nim Şehnaz'], nikriz: ['Segâh', 'Çargâh', 'Dik Hisar'], mustear: ['Dügâh', 'Çargâh'], ferahnak: ['Segâh', 'Çargâh'], beyati: ['Dik Hisar', 'Hisar'], tahir: ['Dik Hisar'], rast: ['Dik Hisar'], ussak: ['Dik Hisar'], huseyni: ['Dik Hisar'], muhayyer: ['Dik Hisar'], buselik: ['Hisar', 'Gerdâniye'], zirguleli: ['Gerdâniye'], saba: ['Rast'], segah: ['Dügâh'], huzzam: ['Dügâh'], acemasiran: ['Nim Hisar'], acemkurdi: ['Nim Hisar'], hicaz: ['Dik Acem', 'Nim Şehnaz'], humayun: ['Dik Acem', 'Nim Şehnaz'] };
 // Bölümlü makamlar: tizden karara. 'çeşni@perde' ya da makamın kendi yerindeki dizisi
 const bolum = {
   'Acem': 'b-cargah@Acem beyati', 'Şehnaz': 'd-hicaz@Hüseyni hicaz', 'Eviç': 'd-segah@Evç b-rast@Neva ussak d-segah@Irak', 'Bestenigâr': 'saba d-segah@Irak',
-  'Acemaşiran': 'b-cargah@Acem beyati acemasiran', 'Acemkürdi': 'b-cargah@Acem beyati kurdi', 'Muhayyerkürdi': 'muhayyer kurdi', 'Ferahnâk': 'b-rast@Neva b-rast@Dügâh b-ferahnak@Irak'
+  'Acemaşiran': 'b-cargah@Acem beyati acemasiran', 'Acemkürdi': 'b-cargah@Acem beyati kurdi', 'Muhayyerkürdi': 'muhayyer kurdi', 'Ferahnâk': 'b-rast@Neva b-rast@Dügâh b-ferahnak@Irak',
+  'Şedarabân': 'b-hicaz@Neva b-nikriz@Rast sedaraban', 'Sûzidil': 'b-hicaz@Hüseyni b-buselik@Dügâh suzidil', 'Evcârâ': 'd-segah@Evç evcara'
 };
+const KENDI = { acemasiran: 'Çargâh dizisi (Acem Aşiran)', sedaraban: 'Zirgüleli Hicaz dizisi (Yegâh)', suzidil: 'Zirgüleli Hicaz dizisi (Hüseyni Aşiran)', evcara: 'Zirgüleli Hicaz dizisi (Irak)' };
 Object.keys(bolum).forEach(ad => { bolum[ad] = bolum[ad].split(' ').map(b => {
   const [c, p] = b.split('@');
-  if (!p) return { ad: (c === 'acemasiran' ? 'Çargâh dizisi (Acem Aşiran)' : makam[c].ad + ' dizisi (' + makam[c].karar + ')'), komalar: makam[c].komalar };
+  if (!p) return { ad: KENDI[c] || makam[c].ad + ' dizisi (' + makam[c].karar + ')', komalar: makam[c].komalar };
   const k = [perde[p].k]; cesni[c].aralik.forEach(x => k.push(k[k.length - 1] + x)); return { ad: cesni[c].ad + ' (' + p + ')', komalar: k };
 }); });
 const mod53 = k => ((k % 53) + 53) % 53;
+// Yazıda bir koma kayan Hicaz sesleri (artık ikili 13 yazılır, 12 basılır)
+const EK_KOMA = { suzidil: [1], evcara: [21] };
 function sigar(m, p, c, ek) {
-  const S = new Set(m.komalar.concat(['Acem', 'Evç'].concat(ek ? EK[m.id] || [] : []).map(x => perde[x].k)).map(mod53)); let k = perde[p].k;
+  const S = new Set(m.komalar.concat(['Acem', 'Evç'].concat(ek ? EK[m.id] || [] : []).map(x => perde[x].k), ek ? EK_KOMA[m.id] || [] : []).map(mod53)); let k = perde[p].k;
   return [0].concat(c ? cesni[c].aralik : []).every(x => S.has(mod53(k += x)));
 }
 

@@ -33,7 +33,11 @@ const ASMA = {
   acem: [['Segâh', 'b-segah', ['b-ferahnak']], ['Çargâh', 'b-nikriz']],
   sehnaz: [['Hüseyni', 'd-hicaz', ['d-ussak']], ['Neva', 'b-nikriz', ['b-rast', 'b-buselik']], ['Rast', 'b-nikriz'], ['Nim Hicaz', null], ['Dik Kürdi', null]],
   evic: [['Dügâh', 'd-ussak'], ['Neva', 'b-rast', ['b-buselik']], ['Rast', 'b-rast']],
-  bestenigar: [['Dügâh', 'd-saba'], ['Segâh', null], ['Rast', 'd-rast']]
+  bestenigar: [['Dügâh', 'd-saba'], ['Segâh', null], ['Rast', 'd-rast']],
+  zsuzinak: [['Segâh', 'b-huzzam'], ['Çargâh', 'b-nikriz']],
+  sedaraban: [['Rast', 'b-nikriz', ['b-buselik']], ['Dügâh', 'd-hicaz']],
+  suzidil: [['Dügâh', 'b-buselik'], ['Bûselik', 'd-hicaz']],
+  evcara: [['Nim Hicaz', 'd-hicaz'], ['Segâh', 'b-nikriz']]
 };
 const AK_1 = ['rast', 'ussak', 'huseyni'], AK_2 = ['kurdi', 'buselik', 'hicaz', 'humayun', 'uzzal', 'zirguleli'], AK_3 = ['karcigar', 'suzinak'];
 const AK_TUM = AK_1.concat(AK_2, AK_3);

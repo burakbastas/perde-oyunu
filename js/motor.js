@@ -57,7 +57,7 @@ DAL_SIRA.forEach(function (d) {
 // Ayarlar'da Batı açıksa görünür; Batı'nın ton konuları en sonda.
 const MESK_SIRA = ['km1', 'b11', 'p1', 'b1', 'km2', 'u1', 'p2', 'km3', 'b12', 'db1', 'u2', 'bys', 'b2', 'db2', 'p3', 'b3', 'db3', 'b13',
   'dk1', 'gc1', 'b21', 'b4', 'dk2', 'db4', 'b14', 'dk3', 'gc2', 'b15', 'b16', 'b17', 'u3', 'dk4', 'mk1', 'p4', 'dk5', 'mk2', 'a1', 'mk3', 'gc3', 'u4', 'b18', 'db5', 'mk4', 'dk6', 'p5', 'gc4', 'mks',
-  'u5', 'b19', 'dk7', 'mka', 'p6', 'a2', 'db6', 'dk8', 'gc5', 'u6', 'b20', 'dk9', 'mk5', 'p7', 'u7', 'mk6', 'mk7', 'mk8', 'mk9', 'b5', 'b6', 'b7', 'b8', 'b9', 'b10'];
+  'u5', 'b19', 'dk7', 'mka', 'p6', 'a2', 'db6', 'dk8', 'gc5', 'u6', 'b20', 'dk9', 'mk5', 'p7', 'u7', 'mk6', 'mk7', 'mk8', 'mk9', 'mk10', 'b5', 'b6', 'b7', 'b8', 'b9', 'b10'];
 const MESK_TR = MESK_SIRA.filter(function (id) { return id[0] !== 'b'; });
 function meskSirasi() {
   return MESK_SIRA.filter(function (id) { return DURUM.ayar.bati || id[0] !== 'b'; }).map(function (id) { return UNITE[id]; }).filter(Boolean);
@@ -213,6 +213,11 @@ const TASIMALAR = [
   function () {
     const n = bitenUniteSayisi(TR_DALLAR);
     UNVANLAR.forEach(function (x, i) { if (n >= Math.ceil(x.oran * 40 - 1e-9)) DURUM.unvanEn = Math.max(DURUM.unvanEn || 0, i); });
+  },
+  // 10 (0.48): yeni ünite (mk10) eklendi; ünvan 41 ünitenin eşikleriyle bir kez daha yazılır, kimse düşmez
+  function () {
+    const n = bitenUniteSayisi(TR_DALLAR);
+    UNVANLAR.forEach(function (x, i) { if (n >= Math.ceil(x.oran * 41 - 1e-9)) DURUM.unvanEn = Math.max(DURUM.unvanEn || 0, i); });
   }
 ];
 function kayitTasi() {

@@ -79,7 +79,7 @@ function hkDonanimMetni(m) { return m.donanimYazilmaz ? 'yazılmaz' : m.donanimN
 // İki makamın ayrıldığı ve birleştiği yönler
 function hkMakamFark(a, b) {
   const L = [['Karar', a.karar, b.karar], ['Güçlü', a.guclu, b.guclu], ['Alt çeşni', a.altAd, b.altAd], ['Üst çeşni', a.ustAd, b.ustAd],
-    ['Donanım', hkDonanimMetni(a), hkDonanimMetni(b)], ['Seyir', a.seyir || '', b.seyir || '']].filter(function (x) { return x[1] && x[2]; });
+    ['Donanım', hkDonanimMetni(a), hkDonanimMetni(!a.donanimYazilmaz && !b.donanimYazilmaz && donanimAnahtar(a) === donanimAnahtar(b) ? a : b)], ['Seyir', a.seyir || '', b.seyir || '']].filter(function (x) { return x[1] && x[2]; });
   return { fark: L.filter(function (x) { return x[1] !== x[2]; }), ayni: L.filter(function (x) { return x[1] === x[2]; }) };
 }
 function hkPorte(o) { const s = porteSVG(o); porteKirp([s]); return h('div', { class: 'hkPorte' }, s); }

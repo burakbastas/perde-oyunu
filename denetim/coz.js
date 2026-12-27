@@ -226,6 +226,8 @@ kural('alt', /^Portede bu makamın bir bölümü var/, (q, s) => {
   if (!b) throw new Error('bölüm yok: ' + T(s)); if (!B.bolum[M(q)].some(x => esit(x.komalar, k))) throw new Error('porte bu makamın bölümü değil');
   return esit(b.komalar, k);
 });
+// Aynı aralıklar (yazıda bir komalık kayma sayılmaz), verilen perdeden
+kural('alt', /^Buraya göçürülünce hangi makam olur/, (q, s) => { const m = M(q).match(/^(.+) dizisi (.+) perdesinde$/), a = fark(mk(m[1]).komalar), x = mk(T(s)); return x.karar === m[2] && fark(x.komalar).every((y, i) => Math.abs(y - a[i]) <= 1); });
 kural('alt', /^Bu bölümler hangi makamı verir/, (q, s) => { mk(T(s)); return (B.bolum[T(s)] || []).map(b => b.ad).join(', sonra ') === M(q); });
 kural('alt', /^Mavi nokta başlangıç/, (q, s, m, sp) => sp(q.soru).seyir === T(s));
 kural('alt', /^Bu anlatıma uyan çizgi/, (q, s, m, sp) => ({ 'Karar civarından başlar, güçlüye ve tize doğru yükselir, sonunda karara iner.': 'çıkıcı', 'Tiz bölgeden başlar, aşağı doğru inerek karara varır.': 'inici', 'Güçlü civarından başlar, iki yana gezinir, sonunda karara iner.': 'inici-çıkıcı' }[M(q)] === sp(s).seyir));
@@ -323,7 +325,8 @@ function digerCoz(q, sp) {
       'Alttaki tam perdeden kaç koma tiz?': t => { const p = perde[t]; let a = null; B.PERDE.forEach(x => { if (x.tam && x.k < p.k) a = x; }); return String(p.k - a.k); },
       'Her aralığı koma sayısıyla eşleştir': t => aralikBul(x => x.ad === t || x.ad.replace('Mücenneb', 'Müc.') === t).k,
       'Her usul kaç zamanlı?': t => String(uM(t).zaman), 'Her çeşni hangi perdede kurulur?': t => cAd(t).yer, 'İlk aralığı hangisi?': t => cAd(t).formul[0],
-      'Her makamın güçlüsü hangi perde?': t => mk(t).guclu, 'Her makamı seyrine göre yerleştir': t => mk(t).seyir
+      'Her makamın güçlüsü hangi perde?': t => mk(t).guclu, 'Her makamı seyrine göre yerleştir': t => mk(t).seyir,
+      'Aynı dizi, dört ayrı perde: hangi makam nerede karar verir?': t => mk(t).karar
     }[m] || (/: hangi perdede hangi karar yapılır\?$/.test(m) ? t => kararTuru(mk(m.split(': ')[0]), t) : null);
     const K = q.sinif.kutular.map(k => k.key);
     if (new Set(K).size !== K.length) h.push('yinelenen kutu');

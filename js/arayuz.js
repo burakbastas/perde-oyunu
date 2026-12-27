@@ -676,16 +676,15 @@ function hakkinda() {
 }
 function yenilikler() {
   sayfa('🆕 Yenilikler', h('div', { class: 'metinSayfa', html:
+    '<h3>Sürüm 0.48</h3><ul>' +
+    '<li>🏵️ <b>Dört makam daha: Zirgüleli Sûzinâk, Şedarabân, Sûzidil ve Evcârâ.</b> Hepsi Zirgüleli Hicaz dizisinin başka bir perdeye göçürülmüşü. Yeni ünitede aynı dizinin beş ayrı perdede hangi makama dönüştüğünü öğreniyorsun.</li>' +
+    '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
     '<h3>Sürüm 0.47</h3><ul>' +
     '<li>🏵️ <b>Dört makam daha: Acem, Şehnaz, Eviç ve Bestenigâr.</b> Bunlar birkaç bölümden kurulur. Yeni ünitede ezginin hangi bölümde başladığını, hangisinde karar verdiğini öğreniyorsun.</li>' +
     '<li>🧩 <b>Bölümlerinden kur:</b> makamı, tizden karara doğru bölümlerini dizerek kuruyorsun. Acemkürdi, Acemaşiran, Muhayyerkürdi ve Ferahnâk kartlarında da artık bölümler yazıyor.</li>' +
     '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
     '<h3>Sürüm 0.46</h3><ul>' +
     '<li>🏵️ <b>Üç makam daha: Nikriz, Müstear ve Ferahnâk.</b> Adını çeşnisinden alan bu makamlar için Makam dalında yeni bir ünite var. “Hangi ses ayırır?” sorularında iki dizinin farkını buluyorsun.</li>' +
-    '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
-    '<h3>Sürüm 0.45</h3><ul>' +
-    '<li>🏵️ <b>Üç yeni makam: Beyâtî, Neva ve Tahir.</b> Makam dalında yeni bir ünite: dizisi tanıdık makamları güçlüsünden ve seyrinden ayırmayı öğreniyorsun.</li>' +
-    '<li>📏 Bu makamlar Koleksiyon, Hızlı bakış ve Makam karşılaştır’da da var.</li>' +
     '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
     '<p class="kucukNot">İlerlemen ve ünvanın her güncellemede korunur.</p>' }));
 }

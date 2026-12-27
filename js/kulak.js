@@ -309,6 +309,7 @@ function kCesniYerleri(c) {
     K_YERLER = {};
     const ekle = function (id, ad) { (K_YERLER[id] = K_YERLER[id] || []).push(ad); };
     MAKAMLAR.forEach(function (m) {
+      if (m.gocmus) return;   // göçürülmüş makamların yerleri çeşninin alışılmış yeri sayılmaz
       ekle(m.alt[0], m.karar); ekle(m.ust[0], m.ust[1]);
       if (m.ust2) ekle(m.ust2[0], m.ust2[1]);
     });
