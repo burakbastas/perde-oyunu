@@ -217,6 +217,26 @@ kural('alt', /^Ezgi hangi perdede (yarım|tam) karar/, (q, s, m) => m[1] === 'ta
 kural('alt', /^Çizgide “(karar|güçlü)” yazan yer/, (q, s, m) => m[1] === 'karar' ? mk(M(q)).karar === T(s) : mk(M(q)).gucluler.includes(T(s)));
 kural('alt', /^Ezgi nereden başlar/, (q, s) => { const m = mk(M(q).split(' · ')[0]); return B.SEYIR[m.seyir].test(T(s)) && (m.seyir === 'inici' || T(s).includes('(' + (m.seyir === 'çıkıcı' ? m.karar : m.guclu) + ')')); });
 kural('alt', /^Seyri nasıldır/, (q, s) => mk(M(q)).seyir === T(s));
+// Asma karar: durulan perdenin karar türü, perdesi, çeşnisi
+const kararTuru = (m, p) => p === m.karar ? 'Tam karar' : p === m.guclu ? 'Yarım karar' : (B.asma[m.id] || []).some(a => a.perde === p) ? 'Asma karar' : null;
+const cesniKok = id => cesni[id].ad.replace(/ (Dörtlüsü|Beşlisi)$/, '');
+const eksiz = t => t.replace(/’[dt][ae]$/, '');
+// “Segâh’ta Hüzzam çeşnisiyle asma karar” → { perde, cesni }
+const asmaOku = t => { const r = t.match(/^(.+?’[dt][ae])(?: (.+) çeşnisiyle)? asma karar$/); if (!r) throw new Error('asma karar okunamadı: ' + t); return { perde: eksiz(r[1]), cesni: r[2] || null }; };
+const asmaVar = (m, a) => (B.asma[m.id] || []).some(x => x.perde === a.perde && (a.cesni ? x.cesni.some(c => cesniKok(c) === a.cesni) : !x.cesni.length));
+kural('alt', /^Bu hangi karar/, (q, s) => { const r = M(q).match(/^(.+) makamında ezgi (.+) durdu$/), t = kararTuru(mk(r[1]), eksiz(r[2])); if (!t) throw new Error('makamda böyle bir durak yok: ' + M(q)); return t === T(s); });
+kural('alt', /^Ezgi hangi perdede asma karar/, (q, s) => { const m = mk(M(q)), t = kararTuru(m, T(s)); if (!t && B.sigar(m, T(s), null)) throw new Error('çeldirici makamın kendi sesi: ' + T(s)); return t === 'Asma karar'; });
+kural('alt', /^Bu asma kararda hangi çeşni/, (q, s) => {
+  const m = mk(M(q)), k = komalari(q.soru), f = fark(k), c = Object.values(cesni).filter(x => esit(x.aralik, f));
+  const a = B.asma[m.id].find(x => perde[x.perde].k === k[0]);
+  if (!a || !c.some(x => a.cesni.includes(x.id))) throw new Error('portedeki çeşni bu makamın asma kararı değil');
+  return Object.values(cesni).some(x => cesniKok(x.id) === T(s) && x.aralik.slice(0, f.length).join() === f.slice(0, x.aralik.length).join());
+});
+kural('alt', /^Bu duraklar hangi makamın/, (q, s) => {
+  const r = M(q).match(/^Tam karar (.+) · yarım karar (.+) · (.+)$/), m = mk(T(s)), a = asmaOku(r[3]);
+  if (m.karar !== r[1] || !m.gucluler.includes(r[2])) return false;
+  return asmaVar(m, a) || Object.values(cesni).some(c => cesniKok(c.id) === a.cesni && B.sigar(m, a.perde, c.id)) || (!a.cesni && B.sigar(m, a.perde, null));
+});
 kural('soru', /^👂 Bu ezgi hangi makamda/, () => null);   // SymbTr ezgileri: kulak-seyir.js denetiminde bakılır
 
 // ---- Ahenk ----
@@ -287,7 +307,7 @@ function digerCoz(q, sp) {
       'Her aralığı koma sayısıyla eşleştir': t => aralikBul(x => x.ad === t || x.ad.replace('Mücenneb', 'Müc.') === t).k,
       'Her usul kaç zamanlı?': t => String(uM(t).zaman), 'Her çeşni hangi perdede kurulur?': t => cAd(t).yer, 'İlk aralığı hangisi?': t => cAd(t).formul[0],
       'Her makamın güçlüsü hangi perde?': t => mk(t).guclu, 'Her makamı seyrine göre yerleştir': t => mk(t).seyir
-    }[m];
+    }[m] || (/: hangi perdede hangi karar yapılır\?$/.test(m) ? t => kararTuru(mk(m.split(': ')[0]), t) : null);
     const K = q.sinif.kutular.map(k => k.key);
     if (new Set(K).size !== K.length) h.push('yinelenen kutu');
     q.sinif.ogeler.forEach(o => {
@@ -316,10 +336,11 @@ function digerCoz(q, sp) {
     else if (/^Seyri sırala/.test(alt)) {
       const [ad, s] = m.split(' · '), x = mk(ad), t = b.map(metin);
       if (x.seyir !== s) h.push('seyir türü');
-      const bas = { 'çıkıcı': 'Karar (' + x.karar + ') civarından başla', 'inici': 'Tiz bölgeden başla', 'inici-çıkıcı': 'Güçlü (' + x.guclu + ') civarından başla' }[s];
-      if (!esit(t, [bas, 'Güçlüde (' + x.guclu + ') yarım karar', 'Orta bölgede asma kararlarla gezin', 'Kararda (' + x.karar + ') tam karar'])) h.push('sıra');
+      const bas = { 'çıkıcı': x.karar + ' civarından başla', 'inici': 'Tiz bölgeden başla', 'inici-çıkıcı': x.guclu + ' civarından başla' }[s], durak = (y, tur) => eksiz(y.replace(' ' + tur, '')) === (tur === 'tam karar' ? x.karar : x.guclu) && y.endsWith(tur);
+      if (t[0] !== bas || !durak(t[1], 'yarım karar') || !durak(t[3], 'tam karar') || !asmaVar(x, asmaOku(t[2]))) h.push('sıra');
       if (!d.kabul.some(k => esit(k, b)) || d.kabul.length !== 2) h.push('kabul listesi');
       if (d.havuz.length !== 6) h.push('yanlış adım eksik');
+      if (d.havuz.filter(z => !b.includes(z.key)).some(z => /asma karar/.test(z.metin))) h.push('ikinci asma karar taşı');
       d.havuz.filter(z => !b.includes(z.key)).forEach(z => { if (t.includes(z.metin)) h.push('yanlış adım doğruyla aynı'); });
     }
     else if (/^En tiz ahenk önce/.test(alt)) { const y = b.map(k => ahenk[k].yarim); if (!y.every((v, i) => !i || v > y[i - 1])) h.push('sıra'); }

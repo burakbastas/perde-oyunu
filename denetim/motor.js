@@ -54,7 +54,7 @@ sina('köprü (bonus) seviye yolu kesmez', (o) => {
   if (r) esit(r, [true, true, true]);
 });
 sina('sonradan eklenen seviye: yeni oyuncuya zorunlu, bitirmiş ve ilerlemiş oyuncuya isteğe bağlı', (o) => {
-  const L = o.calistir('Object.values(SEVIYE).filter(s => s.yeni && !s.bonus && !s.kulak && s !== s.unite.boss && s.unite.id !== "mks").map(s => s.id)'); dogru(L.length > 20);
+  const L = o.calistir('Object.values(SEVIYE).filter(s => s.yeni && !s.bonus && !s.kulak && s !== s.unite.boss && !["mks", "mka"].includes(s.unite.id)).map(s => s.id)'); dogru(L.length > 20);
   L.forEach(id => {
     const r = o.calistir(`(function () { DURUM.yildiz = {}; const s = SEVIYE['${id}'], u = s.unite, L = DAL_SEVIYELERI[s.dal], c = [istegeBagliMi(s)];
       DURUM.yildiz[u.boss.id] = 1; c.push(istegeBagliMi(s)); DURUM.yildiz = {};
@@ -102,7 +102,7 @@ sina('ünvan basamakları ve hiç düşmeme', (o) => {
 // ---------- Taşıma ----------
 const kayit = (ek) => ({ perdeMacerasiV2: JSON.stringify(Object.assign({ v: 2, yildiz: {}, altin: {}, ders: {}, sandik: {}, tekrar: {}, kart: {}, ogren: {}, ortak: {}, bonus: 0, harcanan: 0, seri: { son: '', sayi: 0 }, ayar: { kurulum: true }, tasima: null, tv: 3, unvanEn: 0 }, ek)) });
 sina('0.39 kaydı: Hâce Hâce kalır, kartlar yeni kimliğe geçer, yedek alınır', () => {
-  const o0 = yukle(), y = {}; o0.calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mks").flatMap(u => u.seviyeler.map(s => s.id))').forEach(id => y[id] = 2);
+  const o0 = yukle(), y = {}; o0.calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => !["mks", "mka"].includes(u.id)).flatMap(u => u.seviyeler.map(s => s.id))').forEach(id => y[id] = 2);
   const o = yukle({}, { depo: kayit({ yildiz: y, kart: { 'Rast': 1, 'Dügâh': 1, 'k:F': 1 }, bonus: 3 }) });
   esit(o.calistir('durumYukle()'), 'v2'); esit(o.calistir('[unvan().ad, DURUM.tv, DURUM.bonus]'), ['Hâce', o.calistir('TASIMALAR.length'), 3]);
   const k = o.calistir('Object.keys(DURUM.kart)'); dogru(!k.includes('Rast') && k.includes('k:F')); esit(k.filter(x => x.startsWith('p:')).length, 2);
@@ -110,8 +110,15 @@ sina('0.39 kaydı: Hâce Hâce kalır, kartlar yeni kimliğe geçer, yedek alın
   esit(JSON.parse(o.depo.perdeMacerasiV2_yedek).durum.kart.Rast, 1); esit(Object.keys(o.calistir('DURUM.yildiz')).length, Object.keys(y).length);
   dogru(JSON.parse(o.depo.perdeMacerasiV2).tv === o.calistir('TASIMALAR.length'), 'taşıma kaydedildi');
 });
+sina('0.42 kaydı: yeni ünite (mka) kimseyi düşürmez', () => {
+  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mka").map(u => u.boss.id)'); esit(U.length, 37);
+  [[37, 'Hâce'], [22, 'Üstad-ı Kâmil'], [21, 'Muallim']].forEach(([n, ad]) => {
+    const y = {}; U.slice(0, n).forEach(id => { y[id] = 1; });
+    const o = yukle({}, { depo: kayit({ tv: 4, unvanEn: 0, yildiz: y }) }); o.calistir('durumYukle()'); esit(o.calistir('[unvan().ad, DURUM.tv]'), [ad, 5], n + ' ünite');
+  });
+});
 sina('0.39 kaydı: 20 ünite bitiren ünvanını korur', () => {
-  const o0 = yukle(), y = {}; o0.calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mks").slice(0, 21).map(u => u.boss.id)').forEach(id => y[id] = 1);
+  const o0 = yukle(), y = {}; o0.calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => !["mks", "mka"].includes(u.id)).slice(0, 21).map(u => u.boss.id)').forEach(id => y[id] = 1);
   const o = yukle({}, { depo: kayit({ yildiz: y }) }); o.calistir('durumYukle()'); esit(o.calistir('unvan().ad'), 'Üstad-ı Kâmil');
 });
 sina('eski sürümdeki her ünvan eşiği taşımada korunur', () => {

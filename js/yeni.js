@@ -348,13 +348,14 @@ function mkDYSorusu(ids) {
 // ---- Seyir (2.12) ----
 const SEYIR_TURLERI = ['çıkıcı', 'inici', 'inici-çıkıcı'];
 function seyirAdimlari(m) {
-  const bas = m.seyir === 'çıkıcı' ? 'Karar (' + m.karar + ') civarından başla' : m.seyir === 'inici' ? 'Tiz bölgeden başla' : 'Güçlü (' + m.guclu + ') civarından başla';
-  return [bas, 'Güçlüde (' + m.guclu + ') yarım karar', 'Orta bölgede asma kararlarla gezin', 'Kararda (' + m.karar + ') tam karar'];
+  // taşlar yalnız perde adını söyler; hangisinin güçlü, hangisinin karar olduğunu oyuncu bilir
+  const bas = m.seyir === 'çıkıcı' ? m.karar + ' civarından başla' : m.seyir === 'inici' ? 'Tiz bölgeden başla' : m.guclu + ' civarından başla';
+  return [bas, perdeDe(m.guclu) + ' yarım karar', asmaCumle(ASMA[m.id][0]), perdeDe(m.karar) + ' tam karar'];
 }
-// Bu makamın seyrine uymayan iki adım: yanlış başlangıç bölgesi ve yanlış perdede tam karar
+// Bu makamın seyrine uymayan iki adım: yanlış başlangıç bölgesi, bir de güçlüde tam ya da kararda yarım karar
 function seyirYanlisAdimlari(m) {
-  const bas = m.seyir === 'inici' ? 'Karar (' + m.karar + ') civarından başla' : 'Tiz bölgeden başla';
-  return [{ key: 'x0', metin: bas }, { key: 'x1', metin: 'Güçlüde (' + m.guclu + ') tam karar' }];
+  const bas = m.seyir === 'inici' ? m.karar + ' civarından başla' : 'Tiz bölgeden başla';
+  return [{ key: 'x0', metin: bas }, { key: 'x1', metin: Math.random() < 0.5 ? perdeDe(m.guclu) + ' tam karar' : perdeDe(m.karar) + ' yarım karar' }];
 }
 function mkSeyirTuruSorusu(havuz) {
   const m = rastgele(havuz);
@@ -362,10 +363,10 @@ function mkSeyirTuruSorusu(havuz) {
     aciklama: '<b>' + m.ad + '</b>: ' + m.seyir + ' seyir. ' + (m.not ? '<span class="soluk">' + kacis(m.not) + '</span>' : '') });
 }
 function mkSeyirSiralaSorusu(havuz) {
-  const m = rastgele(havuz), adim = seyirAdimlari(m);
+  const m = rastgele(havuz.filter(function (x) { return ASMA[x.id]; })), adim = seyirAdimlari(m);
   const L = adim.map(function (x, i) { return { key: 's' + i, metin: x }; });
   return { oge: m.oge, tip: 'dizi', soru: { metin: m.ad + ' · ' + m.seyir, kucuk: true }, alt: 'Seyri sırala',
-    // yarım karar ile orta bölgedeki asma kararların sırası eserden esere değişir: ikisi de doğru sayılır
+    // yarım karar ile asma kararın sırası eserden esere değişir: ikisi de doğru sayılır
     dizi: { havuz: karistir(L.concat(seyirYanlisAdimlari(m))), uzunluk: 4, beklenen: ['s0', 's1', 's2', 's3'], kabul: [['s0', 's1', 's2', 's3'], ['s0', 's2', 's1', 's3']], genis: true },
     dogruMetin: adim.join(' → '), aciklama: adim.map(function (x, i) { return (i + 1) + '. ' + x; }).join('<br>') };
 }

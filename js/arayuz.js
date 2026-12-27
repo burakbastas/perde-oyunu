@@ -658,6 +658,10 @@ function hakkinda() {
 }
 function yenilikler() {
   sayfa('🆕 Yenilikler', h('div', { class: 'metinSayfa', html:
+    '<h3>Sürüm 0.43</h3><ul>' +
+    '<li>🪷 <b>Yeni ünite: Asma karar.</b> Makam dalında: ezgi karar ve güçlü dışında nerede kalır, orada hangi çeşni duyulur? On bir makamın durakları, altı seviye.</li>' +
+    '<li>〰️ <b>Seyri sırala</b> soruları artık her makamın kendi duraklarıyla soruluyor.</li>' +
+    '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
     '<h3>Sürüm 0.42</h3><ul>' +
     '<li>🏵️ <b>Makam kartları.</b> Çargâh, Uşşak, Kürdi ve Hicaz ailesinin dört makamına açıklama eklendi: nerede kalınır, inerken ne değişir.</li>' +
     '<li>📏 <b>Beş makam daha.</b> Mahur, Hicazkâr, Kürdîlihicazkâr, Nihâvend ve Sultânîyegâh artık Hızlı bakış, Koma dairesi ve Makam karşılaştır’da da var.</li>' +
@@ -667,15 +671,6 @@ function yenilikler() {
     '<li>🥁 <b>Usul düzeltmeleri.</b> Çeng-i Harbî, Kapalı Curcuna ve Mürekkeb Nim Sofyan’ın vuruşları düzeltildi. Bu usulleri daha önce çalıştıysan yeni kalıplara bir daha bak.</li>' +
     '<li>📖 <b>Ders metinleri.</b> Küçük ve büyük usul ayrımı eklendi; Saba, Segâh, Hüzzam, Mahur, Acemaşiran ve Acemkürdi açıklamaları genişletildi.</li>' +
     '<li>🎯 <b>Güçlü işareti.</b> Muhayyer, Muhayyerkürdi ve Acemkürdi dizilerinde güçlü artık doğru notanın altında.</li></ul>' +
-    '<h3>Sürüm 0.40</h3><ul>' +
-    '<li>🪜 <b>Adım adım üniteler.</b> Kalabalık üniteler küçük adımlara bölündü: önce iki ile altı yeni kart, hemen ardından yalnız onları çalıştıran kısa bir seviye.</li>' +
-    '<li>⚖️ <b>Dengeli sorular.</b> Bir turda her yeni konu sorulur, aynı soru biçimi üst üste gelmez; zorlandığın konular biraz daha sık çıkar.</li>' +
-    '<li>〰️ <b>Yeni ünite: Seyir.</b> Makam dalında çıkıcı, inici ve inici-çıkıcı seyir; yarım karar ve tam karar.</li>' +
-    '<li>🎹 <b>Yeni ünite: Yarım ses ve tam ses.</b> Batı Teorisi’nde aralıklardan önce: klavyede adımlar, diyez ve bemol, majör dizi.</li>' +
-    '<li>🥁 <b>Süreleri say.</b> Tartım ünitelerinde yeni seviye: ölçüyü tamamlayan kalıbı dinlemeden, sayarak bul.</li>' +
-    '<li>📚 <b>Türk Müziği Kültürü ve THM Bilgisi (vize)</b> testlerine 60 yeni soru.</li>' +
-    '<li>🔁 <b>Tekrar</b> soruları artık yalnız o ana dek öğrendiklerinden seçilir.</li>' +
-    '<li>🔎 Soruların hepsi yeniden gözden geçirildi; iki doğru cevabı olan, konusu gelmeden sorulan ya da şıklarından belli olan sorular düzeltildi. Bitirdiğin üniteler ve ünvanın aynen duruyor.</li></ul>' +
     '<p class="kucukNot">İlerlemen ve ünvanın her güncellemede korunur.</p>' }));
 }
 

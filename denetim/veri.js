@@ -21,6 +21,11 @@ function kuram(o, H) {
     es([guclu].concat(g2).sort(), m.gucluler.slice().sort(), 'güçlüler ' + id);
     es((don || []).map(x => x.replace(/^(\D+)\d/, '$1')).sort(), m.donanim, 'donanım ' + id);
   });
+  es(al('Object.keys(ASMA).map(id => [id, ASMA[id].map(a => [a[0], (a[1] ? [a[1]] : []).concat(a[2] || [])])])').sort(), Object.keys(B.asma).map(id => [id, B.asma[id].map(a => [a.perde, a.cesni])]).sort(), 'asma kararlar');
+  Object.keys(B.asma).forEach(id => { const m = B.makam[id]; B.asma[id].forEach(a => {
+    es([m.karar].concat(m.guclu).includes(a.perde), false, 'asma karar perdesi karar ya da güçlü: ' + id + ' ' + a.perde);
+    (a.cesni.length ? a.cesni : [null]).forEach(c => es(B.sigar(m, a.perde, c, true), true, 'asma karar çeşnisi makamın seslerine oturmuyor: ' + id + ' ' + a.perde + ' ' + c)); }); });
+  es(['Rast', 'Neva', 'Segâh', 'Dügâh', 'Çargâh', 'Yegâh', 'Irak', 'Nim Hicaz', 'Dik Kürdi', 'Hüseyni', 'Muhayyer', 'Acem', 'Acem Aşiran', 'Gerdâniye'].map(p => al('perdeDe(' + JSON.stringify(p) + ')').split('’')[1]), ['ta', 'da', 'ta', 'ta', 'ta', 'ta', 'ta', 'da', 'de', 'de', 'de', 'de', 'da', 'de'], 'perde adlarının eki');
   es(al('USULLER.map(u => [u.id, u.ad, u.zaman, u.olaylar.map(v => [v.s, v.u / u.birim, v.sap]), u.olaylar.map(v => v.hece).join(" "), (u.birlesim || []).map(b => USUL[b].ad).join(" + ")])').sort(), Object.values(B.usul).map(u => [u.id, u.ad, u.zaman, u.vurus.map(v => [v.s, v.z, v.sap]), u.hece, u.birlesim]).sort(), 'usuller');
   es(al('Object.values(MAKAM).filter(m => m.ust2).map(m => [m.id, m.ust2, !!m.donanimYazilmaz])'), [['buselik', ['d-kurdi', 'Hüseyni'], true]], 'ikinci diziler');
   es(al('Object.values(AHENK).map(a => [a.id, AH_YARIM[a.id]])').sort(), Object.values(B.ahenk).map(a => [a.id, a.yarim]).sort(), 'ahenkler');

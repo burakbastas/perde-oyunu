@@ -94,6 +94,37 @@ sultaniyegah|Sultânîyegâh|b-buselik@Yegâh|d-hicaz@Dügâh|Neva|Dügâh|Kaba 
   makam[id] = { id, ad, alt: ac, altYer: ay, ust: uc, ustYer: uy, karar: ay, guclu, gucluler: [guclu].concat(g2 ? g2.split(',') : []), yeden, seyir, formul: dizi, komalar, donanim: donanim ? donanim.split(' ').sort() : [], kaynak: kaynak || null };
 });
 
+// asma kararlar: makam: perde çeşni[/aynı yerde duyulabilen], - çeşnisiz demektir
+const asma = {};
+`rast: Segâh=b-segah/b-ferahnak, Dügâh=d-ussak, Yegâh=b-rast
+ussak: Segâh=b-segah/b-ferahnak, Rast=b-rast
+huseyni: Çargâh=b-cargah, Segâh=b-segah/b-ferahnak, Neva=b-rast/b-buselik, Rast=b-rast
+kurdi: Rast=b-buselik, Çargâh=b-cargah
+buselik: Çargâh=b-cargah/b-nikriz, Neva=d-hicaz
+hicaz: Rast=b-nikriz, Nim Hicaz=-, Dik Kürdi=-, Hüseyni=d-ussak/d-hicaz
+humayun: Rast=b-nikriz, Nim Hicaz=-, Dik Kürdi=-, Hüseyni=d-ussak/d-hicaz
+uzzal: Rast=b-nikriz, Nim Hicaz=-, Dik Kürdi=-, Neva=b-rast/b-buselik
+zirguleli: Rast=b-nikriz, Nim Hicaz=-, Dik Kürdi=-, Neva=b-nikriz/b-rast/b-buselik
+karcigar: Segâh=b-huzzam, Çargâh=b-nikriz, Rast=b-rast
+suzinak: Segâh=b-huzzam, Çargâh=b-nikriz, Dügâh=d-ussak
+acemasiran: Kürdi=b-cargah, Neva=b-buselik
+muhayyer: Neva=b-rast/b-buselik, Çargâh=b-cargah, Segâh=b-segah/b-ferahnak
+muhayyerkurdi: Çargâh=b-cargah
+acemkurdi: Kürdi=b-cargah
+saba: Segâh=-, Rast=d-rast
+segah: Çargâh=b-rast, Dügâh=d-ussak, Rast=b-rast
+huzzam: Çargâh=b-nikriz, Dügâh=d-ussak, Rast=b-rast`.split('\n').forEach(s => {
+  const [id, L] = s.split(': ');
+  asma[id] = L.split(', ').map(x => { const [p, c] = x.split('='); return { perde: p, cesni: c === '-' ? [] : c.split('/') }; });
+});
+// Çeşni o perdede makamın sesleriyle kuruluyor mu. Evç yerine Acem alışılmış değişimdir; EK: seyirde kullanılan, dizide olmayan sesler
+const EK = { rast: ['Dik Hisar'], ussak: ['Dik Hisar'], huseyni: ['Dik Hisar'], muhayyer: ['Dik Hisar'], buselik: ['Hisar', 'Gerdâniye'], zirguleli: ['Gerdâniye'], saba: ['Rast'], segah: ['Dügâh'], huzzam: ['Dügâh'], acemasiran: ['Nim Hisar'], acemkurdi: ['Nim Hisar'], hicaz: ['Dik Acem', 'Nim Şehnaz'], humayun: ['Dik Acem', 'Nim Şehnaz'] };
+const mod53 = k => ((k % 53) + 53) % 53;
+function sigar(m, p, c, ek) {
+  const S = new Set(m.komalar.concat(['Acem', 'Evç'].concat(ek ? EK[m.id] || [] : []).map(x => perde[x].k)).map(mod53)); let k = perde[p].k;
+  return [0].concat(c ? cesni[c].aralik : []).every(x => S.has(mod53(k += x)));
+}
+
 // usul: ad | zaman | vuruşlar (ses + zaman) | el | heceler | küçük usuller
 const usul = {};
 `nimsofyan|Nim Sofyan|2|D1 T1|ud|düm tek|
@@ -134,4 +165,4 @@ bolahenkNey|Bolâhenk Neyi|Sekizli pestten||Re|12
 kizNey|Kız Neyi|Onbirli pestten|4 sesten|La|17
 mansurNey|Mansur Neyi|Onikili pestten|5 sesten|Sol|19`.split('\n').forEach(s => { const [id, ad, yeni, halk, rast, y] = s.split('|'); ahenk[id] = { id, ad, yeni, halk, rast, yarim: +y, ney: /Ney$/.test(id) }; });
 const SEYIR = { 'çıkıcı': /^Karar \(/, 'inici': /^Tiz bölgeden/, 'inici-çıkıcı': /^Güçlü \(/ };
-module.exports = { DOGAL, ARIZA, YARIM, HARF, HK, koma, PERDE, perde, komadan, yazimlar, ARALIK, ISARET, cesni, makam, usul, MERTEBE_AD, ahenk, SEYIR };
+module.exports = { DOGAL, ARIZA, YARIM, HARF, HK, koma, PERDE, perde, komadan, yazimlar, ARALIK, ISARET, cesni, makam, asma, sigar, usul, MERTEBE_AD, ahenk, SEYIR };
