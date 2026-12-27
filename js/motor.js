@@ -95,7 +95,8 @@ function acikMi(s) {
 function uniteBitti(u) { return !!u.boss && bittiMi(u.boss); }
 function uniteBaslamadi(u) { return !u.seviyeler.some(bittiMi); }
 function uniteIlerleme(u) {
-  const L = u.seviyeler.filter(function (s) { return !istegeBagliMi(s); });
+  // 0.54: bitmiş üniteye sonradan eklenen seviye de sayılır; yapılana kadar çubuk eksik görünür (kalan.js)
+  const L = u.seviyeler.filter(function (s) { return !s.bonus && s.tip !== 'sonsuz' && !(s.kulak && DURUM.ayar.kulak === false); });
   return { bitti: L.filter(bittiMi).length, toplam: L.length || 1 };
 }
 function toplamYildiz() {
@@ -1104,8 +1105,11 @@ function seviyeBaslat(s, ek) {
 function seviyeSonucu(s, r) {
   const oncekiUnvan = unvan().ad;
   const eski = yildizOf(s.id);
-  const uniteOnce = uniteBitti(s.unite);
+  const uniteOnce = uniteBitti(s.unite), kalandi = kalanMi(s);
+  let kalanOdul = false;
   if (r.basari) { DURUM.yildiz[s.id] = Math.max(eski, r.yildiz); if (DURUM.kalis) delete DURUM.kalis[s.id]; }
+  // Bitmiş ünitenin son kalanı da geçildi: ödül. Her seviye bir kez kalan olabildiği için ödül tekrarlanamaz
+  if (r.basari && kalandi && uniteOnce && !uniteKalan(s.unite).length) { DURUM.bonus += KALAN_ODUL; kalanOdul = true; }
   const yeniUnvan = unvan().ad;   // ulaşılan ünvanı da yazar, bu yüzden kayıttan önce
   kaydet();
   const L = DAL_SEVIYELERI[s.dal];
@@ -1131,6 +1135,8 @@ function seviyeSonucu(s, r) {
       dugme(yolaDonMetni(), function () { modalKapat(); turdanCik(false); }, 'gri'));
   } else {
     const fark = yildizOf(s.id) - eski;
+    const kalan = kalandi || (!uniteOnce && uniteBitti(s.unite)) ? sonrakiKalan(s) : null, n = kalan ? kalanlar().length : 0;
+    const kalanGit = function () { modalKapat(); seviyeGiris(kalan); };
     icerik.push(h('div', { class: 'sonucMaskot', html: bulbulSVG('mutlu') }),
       h('h2', null, s.tip === 'boss' ? '👑 Ünite tamamlandı!' : '🎉 Seviye tamam!'),
       yildizDizi(r.yildiz),
@@ -1141,8 +1147,12 @@ function seviyeSonucu(s, r) {
       yeniUnvan !== oncekiUnvan ? h('div', { class: 'yeniUnvan' }, h('span', { class: 'unvanRozet buyuk', html: rozetSVG(unvan().renk) }),
         h('div', null, 'Yeni ünvan: ' + yeniUnvan + '!', h('small', null, unvan().anlam))) : null,
       !uniteOnce && uniteBitti(s.unite) ? h('p', null, '🏆 Bu üniteyi altınlamak için ünitenin üstündeki “Altınla” düğmesini dene.') : null,
+      kalanOdul ? h('p', null, '✨ “' + s.unite.ad + '” yeniden tamam! Ödülün: ⭐ +' + KALAN_ODUL) : null,
+      kalandi && !kalan ? h('p', null, '🎉 Bitirdiğin ünitelerde kalan yeni seviye yok.') : null,
       kartSatiri(r),
-      sonraki && acikMi(sonraki) ? dugme('Sonraki: ' + sonraki.ad, function () { modalKapat(); seviyeGiris(sonraki); }) : null,
+      kalandi && kalan ? dugme('✨ Sıradaki yeni: ' + kalan.ad + (n > 1 ? ' (' + n + ' kaldı)' : ''), kalanGit) : null,
+      !(kalandi && kalan) && sonraki && acikMi(sonraki) ? dugme('Sonraki: ' + sonraki.ad, function () { modalKapat(); seviyeGiris(sonraki); }) : null,
+      !kalandi && kalan ? dugme('✨ Önce yenileri tamamla (' + n + ')', kalanGit, 'ikincil') : null,
       dugme('Tekrar oyna', function () { modalKapat(); seviyeBaslat(s); }, 'gri'),
       dugme(yolaDonMetni(), function () { modalKapat(); turdanCik(false); }, 'gri'));
   }

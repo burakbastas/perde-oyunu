@@ -95,9 +95,10 @@ function yolCiz(g, kaydir) {
     h('button', { class: !YOL_FILTRE ? 'aktif' : '', type: 'button', onclick: function () { YOL_FILTRE = null; sekmeAc('yol'); } }, '🧭 Meşk Yolu'));
   const yapiskan = h('div', { class: 'yapiskan' }, sec);
   g.appendChild(yapiskan);
+  const bant = kalanBandi(DALLAR[YOL_FILTRE] ? YOL_FILTRE : null);
   if (kurBandiGerekli()) g.appendChild(kurBandi());
 
-  if (YOL_FILTRE === 'dallar') { dallarCiz(g); return; }
+  if (YOL_FILTRE === 'dallar') { if (bant) yapiskan.appendChild(bant); dallarCiz(g); return; }
 
   let uniteler;
   if (YOL_FILTRE && DALLAR[YOL_FILTRE]) {
@@ -111,6 +112,7 @@ function yolCiz(g, kaydir) {
     uniteler = meskSirasi();
     g.appendChild(h('p', { class: 'yolAciklama' }, 'Önerilen sırayla ilerle; istediğin dala “Dallar”dan da geçebilirsin. Bir dalın içinde ilerlemek için o dalın ünite finallerini 👑 geçmen gerekir.'));
   }
+  if (bant) yapiskan.appendChild(bant);
   let hedef = null;
   uniteler.forEach(function (u) {
     const blok = uniteBlok(u);
@@ -122,7 +124,7 @@ function yolCiz(g, kaydir) {
   });
   HEDEF_UNITE = null;
   g.appendChild(h('div', { class: 'yolSon' }, h('span', { html: bulbulSVG('mutlu') }), h('p', null, 'Yolun sonu… şimdilik! Yeni üniteler yolda.')));
-  if (kaydir && hedef) requestAnimationFrame(function () { g.scrollTop = Math.max(0, hedef.offsetTop - g.offsetTop - 64); });
+  if (kaydir && hedef) requestAnimationFrame(function () { g.scrollTop = Math.max(0, hedef.offsetTop - g.offsetTop - yapiskan.offsetHeight - 4); });
 }
 
 function sonsuzBlok(u) {
@@ -138,12 +140,14 @@ function sonsuzBlok(u) {
 function uniteBlok(u) {
   if (u.sonsuz) return sonsuzBlok(u);
   const d = DALLAR[u.dal];
-  const il = uniteIlerleme(u);
+  const il = uniteIlerleme(u), kalan = uniteKalan(u);
   const blok = h('section', { class: 'uniteBlok', style: { '--dal': d.renk }, 'data-unite': u.id });
   const eylem = h('div', { class: 'uniteEylem' });
   if (u.ders) eylem.appendChild(h('button', { class: 'cip', type: 'button', onclick: function () { uniteDersiAc(u); } }, (DURUM.ders[u.id] ? '✓ ' : '📖 ') + 'Ders'));
   const ilkAcik = acikMi(u.seviyeler[0]);
   if (!uniteBitti(u) && ilkAcik) eylem.appendChild(h('button', { class: 'cip', type: 'button', onclick: function () { atlamaSor(u); } }, '⏩ Biliyorum'));
+  if (uniteBitti(u) && kalan.length) eylem.appendChild(h('button', { class: 'cip kalanCip', type: 'button', onclick: function () { seviyeGiris(kalan[0]); } }, '✨ Yenileri tamamla (' + kalan.length + ')'));
+  if (uniteBitti(u) && kalan.length) eylem.appendChild(h('button', { class: 'cip', type: 'button', onclick: function () { kalanSinavSor(u); } }, '⏩ Biliyorum'));
   if (uniteBitti(u)) eylem.appendChild(DURUM.altin[u.id]
     ? h('span', { class: 'cip altin' }, '🏆 Altın')
     : h('button', { class: 'cip', type: 'button', onclick: function () { altinSor(u); } }, '🏆 Altınla'));
@@ -182,15 +186,16 @@ function uniteBlok(u) {
       durum = DURUM.sandik[u.id] ? 'bitti' : ac ? 'acik' : 'kilit'; etiket = ac ? '🎁' : '🔒';
       tik = function () { if (!ac) { toast('Sandık, ünite finali 👑 geçilince açılır'); return; } sandikSor(u); };
     } else {
-      const s = x.s, ac = acikMi(s), bit = bittiMi(s), ib = istegeBagliMi(s);
+      const s = x.s, ac = acikMi(s), bit = bittiMi(s), ib = istegeBagliMi(s), kal = kalan.indexOf(s) >= 0;
       durum = bit ? (DURUM.altin[u.id] ? 'altin' : 'bitti') : ac ? 'acik' : 'kilit';
-      etiket = !ac ? '🔒' : s.tadim ? '🌹' : ib ? '✚' : s.tip === 'boss' ? '👑' : s.tip === 'yer' ? '✍️' : String(u.seviyeler.filter(function (z) { return z.tip === 'seviye' && !istegeBagliMi(z); }).indexOf(s) + 1);
+      etiket = !ac ? '🔒' : s.tadim ? '🌹' : kal ? '✨' : ib ? '✚' : s.tip === 'boss' ? '👑' : s.tip === 'yer' ? '✍️' : String(u.seviyeler.filter(function (z) { return z.tip === 'seviye' && !istegeBagliMi(z); }).indexOf(s) + 1);
       if (ib) boyut = 50;
       if (s.tip === 'boss') boyut = 72;
       if (bit) yildiz = yildizOf(s.id);
       tik = function () { if (!acikMi(s)) { kilitMesaji(s); return; } seviyeGiris(s); };
       if (ac && !bit && !ib && !simdiKondu) { simdiKondu = true; durum += ' simdi'; }
       if (ib) durum += ' bonus';
+      if (kal) durum += ' kalan';
     }
     const b = h('button', {
       class: 'dugum ' + durum + (x.s && x.s.tip === 'boss' ? ' boss' : ''), type: 'button',
@@ -206,6 +211,8 @@ function uniteBlok(u) {
     }
     if (durum.indexOf('simdi') >= 0) {
       alan.appendChild(h('div', { class: 'buradasin', style: { left: (p.x > ORTA ? p.x - boyut / 2 - 98 : p.x + boyut / 2 + 8) + 'px', top: (p.y - 14) + 'px' } }, 'BURADASIN'));
+    } else if (durum.indexOf('kalan') >= 0) {
+      alan.appendChild(h('div', { class: 'buradasin kalanEtiket', style: { left: (p.x > ORTA ? p.x - boyut / 2 - 60 : p.x + boyut / 2 + 8) + 'px', top: (p.y - 13) + 'px' } }, 'YENİ'));
     }
   });
   blok.appendChild(alan);
@@ -263,14 +270,15 @@ function dallarCiz(g) {
     const gercek = d.uniteler.filter(function (u) { return !u.sonsuz; });
     gercek.forEach(function (u) { if (uniteBitti(u)) biten++; u.seviyeler.forEach(function (s) { yil += yildizOf(s.id); top += 3; }); });
     const sira = siradakiSeviye(k), eksik = gercek.find(function (u) { return !uniteBitti(u); });   // sonradan gelen ünite yolu kesmez ama burada duyurulur
-    const acik = DAL_ACIK === k;
+    const kalan = kalanlar(k).length, acik = DAL_ACIK === k;
     const kart = h('button', { class: 'dalKart' + (acik ? ' acikKart' : ''), type: 'button', style: { '--dal': d.renk }, 'aria-expanded': acik ? 'true' : 'false',
       onclick: function () { DAL_ACIK = acik ? null : k; const y = g.scrollTop; sekmeAc('yol', false); $('sekme').scrollTop = y; } },
       h('div', { class: 'dalIkon' }, d.ikon),
       h('div', { class: 'dalMetin' },
         h('b', null, d.ad),
         h('span', null, biten + ' / ' + gercek.length + ' ünite · ⭐ ' + yil + '/' + top + ((DURUM.rekor || {})[k] ? ' · ♾️ ' + DURUM.rekor[k] : '')),
-        h('small', null, sira ? 'Sıradaki: ' + sira.unite.ad : eksik ? '✨ Yeni ünite: ' + eksik.ad : '🏆 Tamamlandı · ♾️ Sonsuz Meşk açık')),
+        kalan ? h('small', { class: 'kalanYazi' }, '✨ ' + kalan + ' yeni seviye bekliyor') : null,
+        kalan && !sira && !eksik ? null : h('small', null, sira ? 'Sıradaki: ' + sira.unite.ad : eksik ? '✨ Yeni ünite: ' + eksik.ad : '🏆 Tamamlandı · ♾️ Sonsuz Meşk açık')),
       h('div', { class: 'dalOk' }, acik ? '▴' : '▾'),
       h('div', { class: 'cubuk' }, h('div', { style: { width: (biten / gercek.length * 100) + '%' } })));
     kap.appendChild(kart);
@@ -286,7 +294,7 @@ function dallarCiz(g) {
           alt = ac ? ((DURUM.rekor || {})[u.sonsuzDal || k] ? 'Rekor: ' + DURUM.rekor[u.sonsuzDal || k] : (u.sonsuzDal ? u.kisa : 'Bitmeyen karışık sorular')) : 'Bütün üniteler bitince açılır';
         } else if (uniteBitti(u)) {
           durum = 'bitti';
-          alt = '⭐ ' + u.seviyeler.reduce(function (t, s) { return t + yildizOf(s.id); }, 0) + '/' + (u.seviyeler.length * 3) + (DURUM.altin[u.id] ? ' · 🏆 Altın' : '');
+          alt = '⭐ ' + u.seviyeler.reduce(function (t, s) { return t + yildizOf(s.id); }, 0) + '/' + (u.seviyeler.length * 3) + (DURUM.altin[u.id] ? ' · 🏆 Altın' : '') + (uniteKalan(u).length ? ' · ✨ ' + uniteKalan(u).length + ' yeni seviye' : '');
         } else if (u.seviyeler.some(acikMi)) {
           durum = siradakiKondu ? 'acik' : 'simdi'; siradakiKondu = true;
           alt = (il.bitti ? il.bitti + '/' + il.toplam + ' seviye' : 'Başlanmadı') + (durum === 'simdi' ? ' · sıradaki' : '');
@@ -328,7 +336,7 @@ function seviyeGiris(s) {
     h('h2', null, (s.tip === 'boss' ? '👑 ' : s.tip === 'yer' ? '✍️ ' : '') + s.ad),
     h('p', null, s.soruSay + ' soru · ' + kalpTahmini(s) + ' kalp' + (s.sure ? ' · ⏱️ her soru için süre var' : '')),
     h('p', { class: 'soluk' }, TIP_ACIKLAMA[s.tip]),
-    istegeBagliMi(s) ? h('p', { class: 'kucukNot' }, s.tadim ? '🌹 Tadımlık: isteğe bağlı. Bildiğin dörtlüden bir makam kurarsın; Makam dalı ileride ayrıntılı anlatır.' : s.bonus ? '✚ Köprü seviyesi: isteğe bağlı. Zor bir adımın öncesinde ara basamak; atlarsan sıradaki seviye kilitlenmez.' : uniteBitti(u) ? '✚ Bu üniteyi önceden bitirdiğin için bu yeni seviye isteğe bağlı.' : '✚ İlerisini geçtiğin için bu yeni seviye isteğe bağlı.') : null,
+    istegeBagliMi(s) ? h('p', { class: 'kucukNot' }, s.tadim ? '🌹 Tadımlık: isteğe bağlı. Bildiğin dörtlüden bir makam kurarsın; Makam dalı ileride ayrıntılı anlatır.' : s.bonus ? '✚ Köprü seviyesi: isteğe bağlı. Zor bir adımın öncesinde ara basamak; atlarsan sıradaki seviye kilitlenmez.' : uniteBitti(u) ? '✨ Üniteyi bitirdin, bu seviye kaldı. Yolun kilitlenmez; kalanların hepsini geçince ⭐ +' + KALAN_ODUL + ' kazanırsın.' : '✨ Bu seviye, sen ilerisini geçtikten sonra eklendi. Yolun kilitlenmez.') : null,
     yildizOf(s.id) ? h('p', null, 'Rekorun: ' + '★'.repeat(yildizOf(s.id)) + '☆'.repeat(3 - yildizOf(s.id))) : null,
     h('p', { class: 'kucukNot' }, '⭐ Cüzdanın: ' + cuzdan() + ' · Joker kullanırsan bu seviyeden en fazla 2 ⭐ alırsın.'),
     dersUyari ? h('div', { class: 'uyariKutu' }, '📖 Bu ünitenin dersini henüz görmedin. Önce dersi görmek ister misin?',
@@ -678,6 +686,9 @@ function hakkinda() {
 }
 function yenilikler() {
   sayfa('🆕 Yenilikler', h('div', { class: 'metinSayfa', html:
+    '<h3>Sürüm 0.54</h3><ul>' +
+    '<li>✨ <b>Yenileri tamamla:</b> Bitirdiğin ünitelere sonradan eklenen seviyeler artık tek listede. Sırayla yapabilir, bildiklerini kısa bir sınavla geçebilirsin. Ünitenin kalanları bitince ⭐ +' + KALAN_ODUL + ' kazanırsın.</li>' +
+    '<li>İlerlemen ve ünvanın aynen duruyor. Hiçbir ünite yeniden kilitlenmez.</li></ul>' +
     '<h3>Sürüm 0.53</h3><ul>' +
     '<li>📏 <b>Koma:</b> Artık aralıkları ve işaretleri cetvelin üstünde kendin gösteriyorsun. İşaret sorusunda notanın tize mi peste mi gittiğini de görüyorsun.</li>' +
     '<li>🪈 <b>Ahenk:</b> Ahengi boylarına göre dizilmiş neylerin üstünde, dokunarak buluyorsun.</li>' +

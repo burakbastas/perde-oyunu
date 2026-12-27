@@ -48,6 +48,7 @@
     if (durum === 'yeni' || !DURUM.ayar.kurulum) ilkAcilis();
     else if (DURUM.tasima && !DURUM.tasima.gosterildi) tasimaBildir();
     else if (!DURUM.ayar.rehber) rehberBaslat();
+    else kalanDuyur();
   });
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {

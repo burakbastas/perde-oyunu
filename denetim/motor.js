@@ -663,6 +663,37 @@ sina('0.52: Rast tadımlığı ünite bitince açılır, yolu kesmez, sırayla g
   esit(o.calistir('const A = seviyeSorulari(s), B = seviyeSorulari(s); [A.length, A.every((q, i) => q.alt === B[i].alt), A.some(q => q.oge || q.dinle || q.kulak || q.dinleSecenek)]'), [10, true, false]);
   esit(o.calistir('UNITE.mk1.seviyeler.forEach(x => { DURUM.yildiz[x.id] = 1; }); const a = kart(); DURUM.yildiz["db2-rast"] = 2; [a, kart()]'), [null, 'bitti']);
 });
+sina('0.54: bitmiş üniteye eklenen seviyeler kalan sayılır, yol kilitlenmez, ünite bitmiş kalır', (o) => {
+  // Eski oyuncu: `yeni` olmayan bütün seviyeleri geçmiş. Bütün yeni seviyeler (sondaki yepyeni üniteler dışında) kalanlardadır
+  o.calistir('var T = Object.values(SEVIYE).filter(s => s.tip !== "sonsuz"); T.forEach(s => { if (!s.yeni && !s.bonus) DURUM.yildiz[s.id] = 2; });');
+  dogru(o.calistir('kalanlar().length') > 40);
+  esit(o.calistir('T.filter(s => s.yeni && !s.bonus && !kalanMi(s) && !bastanYeni(s.unite)).map(s => s.id)'), []);
+  esit(o.calistir('kalanlar().filter(s => s.bonus || bittiMi(s) || !istegeBagliMi(s)).map(s => s.id)'), []);
+  esit(o.calistir('kalanUniteler().filter(u => !acikMi(uniteKalan(u)[0])).map(u => u.id)'), [], 'kalan seviye kilitli');
+  esit(o.calistir('DAL_SIRA.reduce((t, d) => t + kalanlar(d).length, 0) === kalanlar().length'), true);
+  esit(o.calistir('kalanUniteler().filter(u => uniteBitti(u)).every(u => { const i = uniteIlerleme(u); return i.toplam - i.bitti === uniteKalan(u).length; })'), true);
+  // sesli sorular kapalıysa 👂 seviyeleri istenmez
+  esit(o.calistir('DURUM.ayar.kulak = false; const a = kalanlar().some(s => s.kulak); DURUM.ayar.kulak = true; [a, kalanlar().some(s => s.kulak)]'), [false, true]);
+  // hepsi yapılınca liste boşalır
+  esit(o.calistir('T.forEach(s => { DURUM.yildiz[s.id] = 1; }); [kalanlar().length, kalanBandi(), DAL_SIRA.every(d => gercekUniteler(d).every(u => { const i = uniteIlerleme(u); return i.bitti === i.toplam; }))]'), [0, null, true]);
+});
+sina('0.54: normal ilerleyen yeni oyuncuda hiçbir adımda kalan çıkmaz', (o) => {
+  esit(o.calistir(`(() => { const K = []; DAL_SIRA.forEach(d => { DURUM.yildiz = {}; DAL_SEVIYELERI[d].forEach(s => { if (s.bonus || s.tip === 'sonsuz') return; DURUM.yildiz[s.id] = 1; if (kalanlar().length) K.push(s.id); }); }); return K; })()`), []);
+});
+sina('0.54: kalan seviye geçilince sıradaki kalan önerilir, son kalanda bir kez ödül; açılış duyurusu bir kez', () => {
+  const kutu = o => o.calistir('$("kutu").textContent'), o = yukle({}, { tohum: 5 });
+  o.calistir('var U = UNITE.km1, K; U.seviyeler.forEach(s => { DURUM.yildiz[s.id] = 1; }); K = U.seviyeler.filter(s => !s.bonus && s !== U.boss).slice(0, 2); K.forEach(s => delete DURUM.yildiz[s.id]); var bit = (s, ok) => seviyeSonucu(s, { basari: ok, yildiz: 2, dogru: 8, hataTam: 0, tur: { sorular: [], hatalar: [] } });');
+  esit(o.calistir('[uniteKalan(U).length, kalanDuyur(), kalanDuyur(), DURUM.bonus]'), [2, true, false, 0]);
+  o.calistir('bit(K[0], false)'); esit(o.calistir('[uniteKalan(U).length, DURUM.bonus]'), [2, 0]);
+  o.calistir('bit(K[0], true)'); dogru(kutu(o).includes('Sıradaki yeni: ' + o.calistir('K[1].ad')), kutu(o)); esit(o.calistir('DURUM.bonus'), 0);
+  o.calistir('bit(K[1], true)'); dogru(kutu(o).includes('yeniden tamam'), kutu(o)); esit(o.calistir('DURUM.bonus'), 3);
+  o.calistir('bit(K[1], true)'); esit(o.calistir('DURUM.bonus'), 3); dogru(!kutu(o).includes('yeniden tamam'));
+});
+sina('0.54: kalanların sınavı yalnız kalan seviyeleri sorar; geçilince onları tamamlar, kalınca hiçbir şeyi değiştirmez', (o) => {
+  o.calistir('Object.values(SEVIYE).forEach(s => { if (!s.yeni && !s.bonus && s.tip !== "sonsuz") DURUM.yildiz[s.id] = 2; });');
+  esit(o.calistir('kalanUniteler().filter(u => { const n = uniteKalan(u).length; return kalanSinavSorulari(u).length !== Math.max(8, n); }).map(u => u.id)'), []);
+  esit(o.calistir('(() => { const tb = turBaslat, u = kalanUniteler().find(x => uniteBitti(x)), K = uniteKalan(u); let t; turBaslat = x => { t = x; }; kalanSinavBaslat(u); turBaslat = tb; t.bitince({ basari: false, dogru: 3 }); const a = uniteKalan(u).length === K.length; t.bitince({ basari: true, dogru: 8 }); return [a, uniteKalan(u).length, K.every(s => yildizOf(s.id) === 1), yildizOf(u.boss.id)]; })()'), [true, 0, true, 2]);
+});
 sina('her öğenin adı ve geçerliliği', (o) => {
   const g = ['g:ussak', 'g:' + o.calistir('D_TEMEL[0]'), 'b:a:T5', 'b:t:2', 'b:y:es', 'u:semai'];
   esit(o.calistir(JSON.stringify(g) + '.map(i => [ogeGecerli(i), ogeAdi(i)])'), [[true, 'Uşşak dizisi göçürme'], [true, o.calistir('CESNI[D_TEMEL[0]].ad') + ' göçürme'], [true, 'Tam Beşli'], [true, 'Re majör / Si minör'], [true, 'Aynı tuşun iki adı'], [true, 'Semai']]);

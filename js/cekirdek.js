@@ -3,7 +3,7 @@
 // =====================================================
 'use strict';
 
-const SURUM = '0.53';
+const SURUM = '0.54';
 const WHATSAPP_NO = '905307302798';
 const UYGULAMA_ADRESI = 'https://burakbastas.github.io/perde-oyunu/';
 const ANAHTAR = 'perdeMacerasiV2';
@@ -79,6 +79,7 @@ function varsayilanDurum() {
     kart: {},        // ogeId -> 1 (koleksiyon kartı açık)
     ogren: {},       // modulId -> true
     ortak: {},       // ortak dersler: dersId -> { u: { no: { oz, en } }, vize, final, kron }
+    kalanGoruldu: {},   // seviyeId -> 1 (sonradan eklenen seviye açılışta duyuruldu; kalan.js)
     bonus: 0, harcanan: 0,
     seri: { son: '', sayi: 0 },
     ayar: { tema: 'oto', bati: false, kurulum: false, otoGec: true, ortakGizli: false },

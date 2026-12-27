@@ -241,6 +241,21 @@ ol.hesap li { margin: 3px 0; }
 .bos { color: var(--cizgi); }
 .buradasin { position: absolute; width: 90px; background: var(--safran); color: #3b2a00; font-weight: 900; font-size: 11px; letter-spacing: .5px;
   text-align: center; padding: 6px 4px; border-radius: 10px; box-shadow: var(--golge); pointer-events: none; }
+/* 0.54: bitmiş ünitelere eklenen yeni seviyeler (kalan.js) */
+.kalanBant { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin: 4px 0; padding: 8px 12px; border: 1px solid color-mix(in srgb, var(--safran) 45%, transparent); border-radius: 12px;
+  background: color-mix(in srgb, var(--safran) 16%, var(--kart)); color: var(--metin); font: inherit; font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; }
+.kalanBant b { white-space: nowrap; }
+.dugum.kalan { opacity: 1; }
+.buradasin.kalanEtiket { width: 52px; padding: 5px 4px; background: var(--altinAcik); color: var(--altinYazi); }
+.uniteEylem .cip.kalanCip { background: var(--altinAcik); color: var(--altinYazi); }
+.dalMetin small.kalanYazi { color: var(--metin); font-weight: 700; }
+.kalanListe { margin: 10px 0; text-align: left; }
+.kalanSatir { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--cizgi); }
+.kalanSatir:last-child { border-bottom: 0; }
+.kalanUnite { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 10px 2px; background: none; border: 0; color: var(--metin); font: inherit; text-align: left; cursor: pointer; }
+.kalanUnite b { color: var(--dal); }
+.kalanUnite small { color: var(--soluk); }
+.kalanSatir .cip { white-space: nowrap; }
 /* 0.52: tadımlık daveti */
 .tadimKart { display: flex; align-items: center; gap: 12px; width: 100%; margin: 6px 0 18px; padding: 12px 14px; border: 2px dashed var(--vurgu); border-radius: 16px; background: var(--kart); color: var(--metin); text-align: left; font: inherit; cursor: pointer; }
 .tadimKart.kilitli { border-color: var(--cizgi); opacity: .75; }
