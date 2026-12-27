@@ -57,7 +57,7 @@ DAL_SIRA.forEach(function (d) {
 // Ayarlar'da Batı açıksa görünür; Batı'nın ton konuları en sonda.
 const MESK_SIRA = ['km1', 'b11', 'p1', 'b1', 'km2', 'u1', 'p2', 'km3', 'b12', 'db1', 'u2', 'bys', 'b2', 'db2', 'p3', 'b3', 'db3', 'b13',
   'dk1', 'gc1', 'b21', 'b4', 'dk2', 'db4', 'b14', 'dk3', 'gc2', 'b15', 'b16', 'b17', 'u3', 'dk4', 'mk1', 'p4', 'dk5', 'mk2', 'a1', 'mk3', 'gc3', 'u4', 'b18', 'db5', 'mk4', 'dk6', 'p5', 'gc4', 'mks',
-  'u5', 'b19', 'dk7', 'mka', 'p6', 'a2', 'db6', 'dk8', 'gc5', 'u6', 'b20', 'dk9', 'mk5', 'p7', 'u7', 'mk6', 'b5', 'b6', 'b7', 'b8', 'b9', 'b10'];
+  'u5', 'b19', 'dk7', 'mka', 'p6', 'a2', 'db6', 'dk8', 'gc5', 'u6', 'b20', 'dk9', 'mk5', 'p7', 'u7', 'mk6', 'mk7', 'b5', 'b6', 'b7', 'b8', 'b9', 'b10'];
 const MESK_TR = MESK_SIRA.filter(function (id) { return id[0] !== 'b'; });
 function meskSirasi() {
   return MESK_SIRA.filter(function (id) { return DURUM.ayar.bati || id[0] !== 'b'; }).map(function (id) { return UNITE[id]; }).filter(Boolean);
@@ -82,7 +82,9 @@ function ilerisiGecildi(s) {
   return false;
 }
 // Sonsuz Meşk bitmez: arada kalırsa (Sonsuz dikte) arkasındaki üniteleri kilitlemez
-function istegeBagliMi(s) { return !!s.bonus || s.tip === 'sonsuz' || (!!s.yeni && (uniteBitti(s.unite) || (!bittiMi(s) && ilerisiGecildi(s)))) || (!!s.kulak && DURUM.ayar.kulak === false); }
+// 0.45: baştan sona yeni bir ünitede bitirilen seviye isteğe bağlı sayılmaz; yoksa biten ünitenin çubuğu boş kalır
+function bastanYeni(u) { return u.seviyeler.every(function (x) { return x.yeni || x.bonus; }); }
+function istegeBagliMi(s) { return !!s.bonus || s.tip === 'sonsuz' || (!!s.yeni && ((uniteBitti(s.unite) && !(bittiMi(s) && bastanYeni(s.unite))) || (!bittiMi(s) && ilerisiGecildi(s)))) || (!!s.kulak && DURUM.ayar.kulak === false); }
 function acikMi(s) {
   if (bittiMi(s)) return true;   // daha önce geçilmiş seviye (sıra değişse de) açık kalır
   const L = DAL_SEVIYELERI[s.dal];
@@ -196,6 +198,11 @@ const TASIMALAR = [
       });
       delete DURUM.tekrar[id];
     });
+  },
+  // 7 (0.45): yeni ünite (mk7) eklendi; ünvan 38 ünitenin eşikleriyle bir kez daha yazılır, kimse düşmez
+  function () {
+    const n = bitenUniteSayisi(TR_DALLAR);
+    UNVANLAR.forEach(function (x, i) { if (n >= Math.ceil(x.oran * 38 - 1e-9)) DURUM.unvanEn = Math.max(DURUM.unvanEn || 0, i); });
   }
 ];
 function kayitTasi() {

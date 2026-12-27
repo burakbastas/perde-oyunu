@@ -204,12 +204,16 @@ kural('alt', /ipucu/i, (q, s) => {
     if ((r = t.match(/^Yedenim (.+?)( perdesi)?\.?$/))) return m.yeden === r[1];
     throw new Error('ipucu çözülemedi: ' + t); });
 });
-kural('alt', /^Farkı bul: dizileri nerede/, (q, s) => { const [a, b] = M(q).split(' ile ').map(mk); const al = a.alt + a.altYer !== b.alt + b.altYer, us = a.ust + a.ustYer !== b.ust + b.ustYer; return T(s) === (al && us ? 'İkisinde de' : al ? 'Alt çeşnide' : us ? 'Üst çeşnide' : 'Hiç ayrılmaz'); });
+kural('alt', /^Farkı bul: dizileri nerede/, (q, s) => { const [a, b] = M(q).split(' ile ').map(mk); if (esit(a.komalar, b.komalar)) throw new Error('dizileri ayrılmıyor: ' + M(q)); const al = a.alt + a.altYer !== b.alt + b.altYer, us = a.ust + a.ustYer !== b.ust + b.ustYer; return T(s) === (al && us ? 'İkisinde de' : al ? 'Alt çeşnide' : us ? 'Üst çeşnide' : 'Hiç ayrılmaz'); });
 kural('alt', /^(Donanımı bu|Donanıma işaret yazılmıyor)\. Hangi makam/, (q, s) => {
   const r = M(q).match(/^Karar: (.+) · Güçlü: (.+)$/), m = mk(T(s)), d = (q.soru.porte && q.soru.porte.donanim) || [];
   return m.karar === r[1] && m.gucluler.includes(r[2]) && donanimEs(d, m);
 });
 kural('alt', /^Hangi makam\?$/, (q, s) => { const r = M(q).match(/^Karar (.+) · güçlü (.+) · (.+) seyir$/), m = mk(T(s)); return m.karar === r[1] && m.gucluler.includes(r[2]) && m.seyir === r[3]; });
+kural('alt', /^Diziye, güçlüye ve seyre bak/, (q, s) => {
+  const r = M(q).match(/^Güçlü (.+?)(?: · ikinci güçlü (.+))? · (\S+) seyir$/), m = mk(T(s));
+  return esit(komalari(q.soru), m.komalar) && m.guclu === r[1] && (!r[2] || m.gucluler.includes(r[2])) && m.seyir === r[3];
+});
 kural('alt', /^Mavi nokta başlangıç/, (q, s, m, sp) => sp(q.soru).seyir === T(s));
 kural('alt', /^Bu anlatıma uyan çizgi/, (q, s, m, sp) => ({ 'Karar civarından başlar, güçlüye ve tize doğru yükselir, sonunda karara iner.': 'çıkıcı', 'Tiz bölgeden başlar, aşağı doğru inerek karara varır.': 'inici', 'Güçlü civarından başlar, iki yana gezinir, sonunda karara iner.': 'inici-çıkıcı' }[M(q)] === sp(s).seyir));
 kural('alt', /^Bu makamın seyrini hangi çizgi/, (q, s, m, sp) => mk(M(q)).seyir === sp(s).seyir);

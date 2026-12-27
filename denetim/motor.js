@@ -111,17 +111,27 @@ sina('0.39 kaydı: Hâce Hâce kalır, kartlar yeni kimliğe geçer, yedek alın
   dogru(JSON.parse(o.depo.perdeMacerasiV2).tv === o.calistir('TASIMALAR.length'), 'taşıma kaydedildi');
 });
 sina('0.42 kaydı: yeni ünite (mka) kimseyi düşürmez', () => {
-  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mka").map(u => u.boss.id)'); esit(U.length, 37);
+  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mka" && u.id !== "mk7").map(u => u.boss.id)'); esit(U.length, 37);
   [[37, 'Hâce'], [22, 'Üstad-ı Kâmil'], [21, 'Muallim']].forEach(([n, ad]) => {
     const y = {}; U.slice(0, n).forEach(id => { y[id] = 1; });
     const o = yukle({}, { depo: kayit({ tv: 4, unvanEn: 0, yildiz: y }) }); o.calistir('durumYukle()'); esit(o.calistir('[unvan().ad, DURUM.tv >= 5]'), [ad, true], n + ' ünite');
+  });
+});
+sina('biten her ünitenin ilerleme çubuğu dolu görünür', (o) => {
+  esit(o.calistir('DAL_SIRA.forEach(d => gercekUniteler(d).forEach(u => u.seviyeler.forEach(s => { DURUM.yildiz[s.id] = 2; }))); DAL_SIRA.flatMap(d => gercekUniteler(d)).filter(u => { const i = uniteIlerleme(u); return i.bitti !== i.toplam; }).map(u => u.id)'), []);
+});
+sina('0.44 kaydı: yeni ünite (mk7) kimseyi düşürmez', () => {
+  const U = yukle().calistir('TR_DALLAR.flatMap(d => gercekUniteler(d)).filter(u => u.id !== "mk7").map(u => u.boss.id)'); esit(U.length, 38);
+  [[38, 'Hâce'], [22, 'Üstad-ı Kâmil'], [19, 'Muallim']].forEach(([n, ad]) => {
+    const y = {}; U.slice(0, n).forEach(id => { y[id] = 1; });
+    const o = yukle({}, { depo: kayit({ tv: 6, unvanEn: 0, yildiz: y }) }); o.calistir('durumYukle()'); esit(o.calistir('[unvan().ad, DURUM.tv]'), [ad, 7], n + ' ünite');
   });
 });
 sina('0.43 kaydı: makamın eski kutusu her yöne kopyalanır, altın ve kart kaybolmaz', (o0) => {
   const g = n => o0.calistir('gunEkle(' + n + ')');
   const T = { 'm:rast': { k: 4, t: g(3), d: 9, y: 2 }, 'm:hicaz': { k: 1, t: g(-5), d: 1, y: 4 }, 'm:buselik': { k: 3, t: g(1), d: 5, y: 0 }, 'm:mahur': { k: 2, t: g(0), d: 2, y: 1 }, 'p:rast': { k: 2, t: g(1), d: 2, y: 0 } };
   const o = yukle({}, { depo: kayit({ tv: 5, tekrar: T, kart: { 'm:rast': 1, 'm:hicaz': 1, 'm:buselik': 1 } }) }); o.calistir('durumYukle()');
-  esit(o.calistir('[DURUM.tv, Object.keys(DURUM.tekrar).sort().join()]'), [6, ['m:rast:karar', 'm:rast:guclu', 'm:rast:donanim', 'm:rast:dizi', 'm:hicaz:karar', 'm:hicaz:guclu', 'm:hicaz:donanim', 'm:hicaz:dizi', 'm:mahur:karar', 'm:mahur:guclu', 'm:mahur:donanim', 'm:mahur:dizi', 'p:rast'].concat(o.calistir('makamYonleri(MAKAM.buselik)').map(y => 'm:buselik:' + y)).sort().join()]);
+  esit(o.calistir('[Math.min(DURUM.tv, 6), Object.keys(DURUM.tekrar).sort().join()]'), [6, ['m:rast:karar', 'm:rast:guclu', 'm:rast:donanim', 'm:rast:dizi', 'm:hicaz:karar', 'm:hicaz:guclu', 'm:hicaz:donanim', 'm:hicaz:dizi', 'm:mahur:karar', 'm:mahur:guclu', 'm:mahur:donanim', 'm:mahur:dizi', 'p:rast'].concat(o.calistir('makamYonleri(MAKAM.buselik)').map(y => 'm:buselik:' + y)).sort().join()]);
   esit(o.calistir('["karar", "guclu", "donanim", "dizi"].map(y => { const r = DURUM.tekrar["m:rast:" + y]; return [r.k, r.t, r.d, r.y]; })'), [0, 1, 2, 3].map(i => [4, g(3 + i), 9, 2]));
   esit(o.calistir('["karar", "guclu", "donanim", "dizi"].map(y => DURUM.tekrar["m:hicaz:" + y].t)'), [0, 1, 2, 3].map(g), 'vadesi geçmiş makam dört güne yayılır');
   esit(o.calistir('["m:rast", "m:hicaz", "m:buselik"].map(kartDurumu)'), ['altin', 'acik', 'altin']);

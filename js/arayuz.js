@@ -676,6 +676,10 @@ function hakkinda() {
 }
 function yenilikler() {
   sayfa('🆕 Yenilikler', h('div', { class: 'metinSayfa', html:
+    '<h3>Sürüm 0.45</h3><ul>' +
+    '<li>🏵️ <b>Üç yeni makam: Beyâtî, Neva ve Tahir.</b> Makam dalında yeni bir ünite: dizisi tanıdık makamları güçlüsünden ve seyrinden ayırmayı öğreniyorsun.</li>' +
+    '<li>📏 Bu makamlar Koleksiyon, Hızlı bakış ve Makam karşılaştır’da da var.</li>' +
+    '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
     '<h3>Sürüm 0.44</h3><ul>' +
     '<li>⚖️ <b>Makamı karıştırırsan ikisi yan yana.</b> Yanlış makamı seçince doğru makamla dizileri ve ayrıldıkları yerler görünür. Karar ve güçlü sorularında doğru perde ve senin seçimin dizide işaretlenir.</li>' +
     '<li>🎯 <b>Tekrar daha isabetli.</b> Her makamın karar, güçlü, donanım, dizi ve seyir bilgisi ayrı izleniyor: hangisini karıştırdıysan o yeniden soruluyor.</li>' +
@@ -684,11 +688,6 @@ function yenilikler() {
     '<li>🪷 <b>Yeni ünite: Asma karar.</b> Makam dalında: ezgi karar ve güçlü dışında nerede kalır, orada hangi çeşni duyulur? On bir makamın durakları, altı seviye.</li>' +
     '<li>〰️ <b>Seyri sırala</b> soruları artık her makamın kendi duraklarıyla soruluyor.</li>' +
     '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
-    '<h3>Sürüm 0.42</h3><ul>' +
-    '<li>🏵️ <b>Makam kartları.</b> Çargâh, Uşşak, Kürdi ve Hicaz ailesinin dört makamına açıklama eklendi: nerede kalınır, inerken ne değişir.</li>' +
-    '<li>📏 <b>Beş makam daha.</b> Mahur, Hicazkâr, Kürdîlihicazkâr, Nihâvend ve Sultânîyegâh artık Hızlı bakış, Koma dairesi ve Makam karşılaştır’da da var.</li>' +
-    '<li>📖 <b>Sözlük.</b> Asma karar, yarım karar, geçki, genişleme, usul ve mertebe gibi dokuz yeni terim.</li>' +
-    '<li>▶️ Makam dalı artık Rast ile başlıyor. İlerlemen değişmedi.</li></ul>' +
     '<p class="kucukNot">İlerlemen ve ünvanın her güncellemede korunur.</p>' }));
 }
 

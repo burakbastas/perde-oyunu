@@ -294,6 +294,7 @@ function mkFarkSorusu(ids) {
   L.forEach(function (a) { L.forEach(function (b) {
     if (a.id >= b.id) return;
     const al = ayni(a.alt, b.alt), us = ayni(a.ust, b.ust);
+    if (diziAnahtar(a) === diziAnahtar(b)) return;   // Hicaz ile Uzzal: parçaları başka, sesleri aynı
     if (al !== us) kume[al ? 'ust' : 'alt'].push([a, b]);
     else if (!al && a.karar === b.karar) kume.iki.push([a, b]);   // kararı aynı olduğu hâlde iki parçası da başka
   }); });
@@ -372,7 +373,7 @@ function mkSeyirSiralaSorusu(havuz) {
 }
 function mkKimlikYeniSorusu(havuz) {
   const m = rastgele(havuz);
-  const dis = karistir(MAKAMLAR.filter(function (x) { return x.dizi && !(x.karar === m.karar && x.seyir === m.seyir && (gucluMu(x, m.guclu) || gucluMu(m, x.guclu))); })).slice(0, 3);
+  const dis = karistir(makamlar(MK_TUM12.concat(MK_YENI7)).filter(function (x) { return x.dizi && !(x.karar === m.karar && x.seyir === m.seyir && (gucluMu(x, m.guclu) || gucluMu(m, x.guclu))); })).slice(0, 3);
   return { oge: m.oge, yon: 'seyir', tip: 'secim', soru: { metin: 'Karar ' + m.karar + ' · güçlü ' + m.guclu + ' · ' + m.seyir + ' seyir', kucuk: true }, alt: 'Hangi makam?',
     siklar: [m].concat(dis).map(function (x) { return { key: x.id, metin: x.ad }; }), dogru: m.id, dogruMetin: m.ad,
     aciklama: '<b>' + m.ad + '</b>: ' + m.altAd + ' + ' + m.ustAd + '. Karar ' + m.karar + ', güçlü ' + m.guclu + ', yeden ' + m.yeden + '.' };

@@ -45,7 +45,14 @@ const MAKAM_HAM = [
   { id: 'segah', ad: 'Segâh',            alt: ['b-segah', 'Segâh'], ust: ['d-ussak', 'Neva'], kes: 2, karar: 'Segâh', guclu: 'Neva', yeden: 'Kürdi', donanim: ['Si4-k', 'Mi5-k', 'Fa5+bk'], seyir: 'çıkıcı', donanimFarkli: true,
     not: 'Segâh’ta Segâh çeşnisi, Neva’da Uşşak; Neva’da yarım karar yapılır. Tek dizili bir makam değildir: Uşşak, Bûselik, Ferahnâk ve Rast çeşnileri de karışır. Evç’te Hicaz dörtlüsü nadirdir, yerine çoğu zaman Acem gelir. Sonunda Segâh’ta genellikle yedenli tam karar verilir.' },
   { id: 'huzzam', ad: 'Hüzzam',          alt: ['b-huzzam', 'Segâh'], ust: ['d-hicaz', 'Neva'], kes: 2, karar: 'Segâh', guclu: 'Neva', yeden: 'Kürdi', donanim: ['Si4-k', 'Mi5-bk', 'Fa5+bk'], seyir: 'inici-çıkıcı',
-    not: 'Segâh’taki Hüzzam beşlisi Neva’daki Hicaz dörtlüsüyle iç içedir. Durak ya da güçlü civarından başlanır, Neva’da Hicaz ile yarım karar yapılır, Segâh’ta yedenli tam karar verilir. Pest tarafa genişler. Tek dizili bir makam değildir; Rast’ta Sûzinâk, Dügâh’ta Karcığar da duyulur. İcrada Hisar perdesi yazılandan biraz dik basılır.' }
+    not: 'Segâh’taki Hüzzam beşlisi Neva’daki Hicaz dörtlüsüyle iç içedir. Durak ya da güçlü civarından başlanır, Neva’da Hicaz ile yarım karar yapılır, Segâh’ta yedenli tam karar verilir. Pest tarafa genişler. Tek dizili bir makam değildir; Rast’ta Sûzinâk, Dügâh’ta Karcığar da duyulur. İcrada Hisar perdesi yazılandan biraz dik basılır.' },
+  // 0.45: dizisi Uşşak ve Hüseyni ile aynı olan üç makam; güçlü ve seyirle ayrılırlar
+  { id: 'beyati', ad: 'Beyâtî',          alt: ['d-ussak', 'Dügâh'], ust: ['b-buselik', 'Neva'], karar: 'Dügâh', guclu: 'Neva', yeden: 'Rast', donanim: ['Si4-k'], seyir: 'inici-çıkıcı',
+    not: 'Dizisi Uşşak ile aynıdır; ikisini seyir ayırır. Uşşak karar civarından, Beyâtî güçlü Neva çevresinden başlar. Acem perdesi öne çıkar. Ezgi sık sık Karcığar’a uğrar: o sırada Neva’da Hicaz, Çargâh’ta Nikriz duyulur. Sonunda Uşşak çeşnisiyle Dügâh’ta karar verilir.' },
+  { id: 'neva', ad: 'Neva',              alt: ['d-ussak', 'Dügâh'], ust: ['b-rast', 'Neva'],    karar: 'Dügâh', guclu: 'Neva', yeden: 'Rast', donanim: ['Si4-k', 'Fa5+bk'], seyir: 'inici-çıkıcı',
+    not: 'Sesleri Hüseyni ile aynıdır; farkı güçlüsündedir. Yarım karar Hüseyni’de değil Neva’da, Rast çeşnisiyle yapılır. En belirgin asma kararı Evç’te Segâh çeşnisiyledir. İnerken Evç yerine Acem gelince Neva’da Bûselik duyulur. Neva hem perdenin hem makamın adıdır.' },
+  { id: 'tahir', ad: 'Tahir',            alt: ['d-ussak', 'Dügâh'], ust: ['b-rast', 'Neva'],    karar: 'Dügâh', guclu: 'Muhayyer', yeden: 'Rast', donanim: ['Si4-k', 'Fa5+bk'], seyir: 'inici', gucluFarkli: true,
+    not: 'Neva makamının inici şeklidir. Tiz durak Muhayyer çevresinden başlar ve Muhayyer’de Uşşak çeşnisiyle yarım karar yapar; ikinci güçlüsü Neva’dır. Muhayyer makamıyla karışmasın diye Hüseyni’de kalmaktan kaçınılır.' }
 ];
 // 2.12: seyir türleri (TDV ve MEB programı)
 const MAKAM_SEYIR = { cargah: 'çıkıcı', rast: 'çıkıcı', ussak: 'çıkıcı', kurdi: 'çıkıcı', huseyni: 'inici-çıkıcı', buselik: 'çıkıcı', hicaz: 'inici-çıkıcı',
@@ -132,7 +139,7 @@ function makamAciklama(m) {
 function parcaAnahtar(m) { return m.altAd + '+' + m.ustAd; }
 function kimlikAnahtar(m) { return m.karar + '|' + m.guclu + '|' + parcaAnahtar(m); }
 // Kaynakların ikinci güçlü saydığı perdeler: "güçlüsü hangisi?" sorusunda yanlış şık olarak verilmez
-const MAKAM_GUCLU2 = { acemasiran: ['Acem', 'Dügâh'], muhayyer: ['Hüseyni'], muhayyerkurdi: ['Hüseyni', 'Neva'], acemkurdi: ['Çargâh', 'Neva'], hicazkar: ['Neva'], sultaniyegah: ['Dügâh'], mahur: ['Neva'], kurdilihicazkar: ['Çargâh', 'Neva'] };
+const MAKAM_GUCLU2 = { acemasiran: ['Acem', 'Dügâh'], muhayyer: ['Hüseyni'], muhayyerkurdi: ['Hüseyni', 'Neva'], acemkurdi: ['Çargâh', 'Neva'], hicazkar: ['Neva'], sultaniyegah: ['Dügâh'], mahur: ['Neva'], tahir: ['Neva'], kurdilihicazkar: ['Çargâh', 'Neva'] };
 function gucluMu(m, perde) { return m.guclu === perde || (MAKAM_GUCLU2[m.id] || []).indexOf(perde) >= 0; }
 function makamCeldirici(m, havuz, sayi, ayirt) {
   return karistir(havuz.filter(function (x) { return x !== m && (!ayirt || ayirt(x) !== ayirt(m)); })).slice(0, sayi);
@@ -204,7 +211,9 @@ function makamSoru(tip, m, havuz) {
     q.dogru = m.id; q.dogruMetin = m.ad;
   } else if (tip === 'makamDonanim') {
     q.soru = { metin: m.ad }; q.alt = 'Donanımı hangisi?';
-    const dis = benzersiz(makamCeldirici(m, MAKAMLAR.filter(function (x) { return !x.donanimYazilmaz; }), 9, donanimAnahtar), donanimAnahtar).slice(0, 3);
+    // önce öğrenilen makamların donanımları; dördü dolmazsa ötekiler
+    const yazilan = function (L) { return makamCeldirici(m, L.filter(function (x) { return !x.donanimYazilmaz; }), 30, donanimAnahtar); };
+    const dis = benzersiz(yazilan(havuz || []).concat(yazilan(MAKAMLAR)), donanimAnahtar).slice(0, 3);
     q.siklar = [m].concat(dis).map(function (x) { return { key: x.id, porte: { notalar: [], donanim: x.donanimNota, enAz: 140 } }; });
     q.dogru = m.id; q.dogruMetin = m.donanimNota.length ? m.donanimNota.map(function (n) { return HARF_AD[n.h] + ' ' + isaretAdi(n.a); }).join(', ') : 'Donanımsız';
   } else if (tip === 'diziMakam') {

@@ -918,7 +918,7 @@ const K_ZORLUK = [null,
   { ad: 'Usta', sik: 6, minUzak: 1, yon: 'k' }];
 const KA_HAVUZ = {
   cesni: [['dortlu', 'Temel dörtlüler', D_TEMEL], ['besli', 'Temel beşliler', B_TEMEL], ['temel', 'Temel dörtlü ve beşliler', D_TEMEL.concat(B_TEMEL)], ['ileri', 'İleri çeşniler', C_ILERI], ['hepsi', 'Hepsi', D_TEMEL.concat(B_TEMEL, C_ILERI)]],
-  makam: [['ilk10', 'İlk 10 makam', MK_ILK10], ['tum12', '12 makam', MK_TUM12], ['yeni7', 'Yeni 7 makam', MK_YENI7], ['hepsi', 'Bütün makamlar', MK_TUM12.concat(MK_YENI7)]],
+  makam: [['ilk10', 'İlk 10 makam', MK_ILK10], ['tum12', '12 makam', MK_TUM12], ['yeni7', 'Yeni 7 makam', MK_YENI7], ['hepsi', 'On dokuz makam', MK_TUM12.concat(MK_YENI7)]],
   gocurme: [['dortlu', 'Temel dörtlüler', D_TEMEL], ['besli', 'Temel beşliler', B_TEMEL], ['temel', 'Temel dörtlü ve beşliler', D_TEMEL.concat(B_TEMEL)], ['makam', 'Makam dizileri', MK_ILK10]]
 };
 const KA_TUR = {
