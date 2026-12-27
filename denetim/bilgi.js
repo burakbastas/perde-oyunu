@@ -78,7 +78,7 @@ suzinak|Sûzinâk|b-rast@Rast|d-hicaz@Neva|Neva||Irak|inici-çıkıcı|TKSTSAS|S
 acemasiran|Acemaşiran|b-cargah@Acem Aşiran|d-cargah@Çargâh|Çargâh|Acem,Dügâh|Hüseyni Aşiran|inici|TTBTTTB|Si-km
 muhayyer|Muhayyer|b-huseyni@Dügâh|d-ussak@Hüseyni|Muhayyer|Hüseyni|Rast|inici|KSTTKST|Si-k Fa+bk
 muhayyerkurdi|Muhayyerkürdi|d-kurdi@Dügâh|b-buselik@Neva|Muhayyer|Hüseyni,Neva|Rast|inici|BTTTBTT|Si-k Fa+bk
-acemkurdi|Acemkürdi|d-kurdi@Dügâh|b-buselik@Neva|Acem|Çargâh|Rast|inici|BTTTBTT|Si-km
+acemkurdi|Acemkürdi|d-kurdi@Dügâh|b-buselik@Neva|Acem|Çargâh,Neva|Rast|inici|BTTTBTT|Si-km
 saba|Saba|d-saba@Dügâh|d-hicaz@Çargâh|Çargâh||Rast|çıkıcı|KSSAS|Si-k Re-bk
 segah|Segâh|b-segah@Segâh|d-ussak@Neva|Neva||Kürdi|çıkıcı|STKST|Si-k Mi-k Fa+bk
 huzzam|Hüzzam|b-huzzam@Segâh|d-hicaz@Neva|Neva||Kürdi|inici-çıkıcı|STSAS|Si-k Mi-bk Fa+bk
@@ -111,11 +111,11 @@ oynak|Oynak|9|D1 T1 T1 D2 T2 T2|uddudd|düm tek tek düüm teek teek|Semai + Yü
 raksaksagi|Raks Aksağı|9|D2 T3 D2 T2|udud|düüm teeek düüm teek|Türk Aksağı + Sofyan
 curcuna|Curcuna|10|D2 T1 K2 D2 T2 T1|uududd|düüm te kaa düüm teek tek|
 aksaksemai|Aksak Semai|10|D2 T1 K2 D2 T2 T1|uududd|düüm te kaa düüm teek tek|Türk Aksağı + Türk Aksağı
-mureknimsofyan|Mürekkeb Nim Sofyan|6|D1 T1 T1 D1 T1 T1|uddudd|düm tek tek düm tek tek|Semai + Semai
+mureknimsofyan|Mürekkeb Nim Sofyan|6|D3 T3|ud|düüüm teeek|Semai + Semai
 mureksemai|Mürekkeb Semai|9|D3 T3 T3|udd|düüüm teeek teeek|Semai + Semai + Semai
-kapalicurcuna|Kapalı Curcuna|10|D5 T2 K3|uud|düüüüm te kââ|Türk Aksağı + Türk Aksağı
+kapalicurcuna|Kapalı Curcuna|10|D5 D2 T3|uud|düüüüüm düüm teeek|Türk Aksağı + Türk Aksağı
 lenkfahte|Lenk Fâhte|10|D2 T3 D1 T2 T1 K1|ududud|düüm teeek düm teek te ke|Yürük Semai + Sofyan
-cengiharbi|Çeng-i Harbî|10|D2 D2 D1 T1 T1 D1 T1 T1|uuuddudd|düüm düüm düm tek tek düm tek tek|Nim Sofyan + Nim Sofyan + Semai + Semai`.split('\n').forEach(s => {
+cengiharbi|Çeng-i Harbî|10|D1 T1 D1 T1 D1 T1 T1 D1 T1 T1|udududdudd|düm tek düm tek düm tek tek düm tek tek|Nim Sofyan + Nim Sofyan + Semai + Semai`.split('\n').forEach(s => {
   const [id, ad, zaman, v, el, hece, birlesim] = s.split('|');
   usul[id] = { id, ad, zaman: +zaman, vurus: v.split(' ').map((x, i) => ({ s: x[0], z: +x.slice(1), sap: el[i] })), hece, birlesim };
 });

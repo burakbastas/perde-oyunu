@@ -46,7 +46,7 @@ const BILGI = {
   '“Semai 3 zamanlıdır” sözündeki 3 neyi gösterir?': 'Bir devirdeki birim sayısını', 'Bir usulün baştan sona bir kez vurulmasına ne denir?': 'Devir', 'Usul notasında sapı aşağı olan vuruş nasıl vurulur?': 'Sol elle',
   'Usulün kuvvetli vuruşunun hecesi hangisidir?': 'Düm', 'Semai 3/4 yerine 3/8 yazılırsa ne değişir?': 'Yalnızca nota birimi', '“Düüüm” hecesi “düm”ün kaç katı sürer?': 'Üç katı',
   'Türk Aksağı (5 zaman) hangi iki usulün birleşimidir?': 'Nim Sofyan + Semai', 'Yürük Semai (6 zaman) neyden oluşur?': 'İki semai', 'Zamanları eşit gruplanmayan (ör. 2+2+2+3) usullere ne denir?': 'Aksak usuller',
-  'Dokuz zamanlı usuller birbirinden neyle ayrılır?': 'Düm ve teklerin yeriyle',
+  'Dokuz zamanlı usuller birbirinden neyle ayrılır?': 'Düm ve teklerin yeri ve uzunluğuyla',
   'Ahenkler adını neyden alır?': 'Ney çeşitlerinden', 'İki ahengin arasındaki ahenge ne denir?': 'Mâbeyin', 'Nısfiye ile aynı adlı ney arasındaki fark nedir?': 'Bir oktav',
   'Kız neyi, Kız nısfiyesine göre nasıl duyulur?': 'Bir oktav pest', 'Yeni adlandırmada Bolâhenk Nısfiye ahengine ne denir?': 'Yerinden', 'Notada Sol yazılan perdenin adı nedir?': 'Rast',
   'Kız ahenginde Rast hangi sesten duyulur?': 'La', 'Mansur nısfiyesinin yeni adı nedir?': 'Beşli pestten', 'Bir ney ne kadar uzunsa sesi nasıl olur?': 'O kadar pest',

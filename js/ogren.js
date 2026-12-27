@@ -148,7 +148,7 @@ const OGREN_MODULLERI = [
     { baslik: 'Aralıkların adları', metin: '<p><b>Koma</b> 1 · <b>Bakiye</b> 4 · <b>Küçük mücenneb</b> 5 · <b>Büyük mücenneb</b> 8 · <b>Tanini</b> 9 · <b>Artık ikili</b> 12–13</p><p>Simge harfleri: F, B, S, K, T, A.</p>' }
   ] },
   { id: 'isaret', ikon: '♯', ad: 'Diyez ve bemol', baglanti: 'km2', kartlar: [
-    { baslik: 'Değiştirme işaretleri', metin: '<p>Bir notanın önüne konan işaret onun sesini değiştirir: <b>diyez</b> tizleştirir, <b>bemol</b> pestleştirir.</p><p>Batı’da sadece yarım ses değiştiren işaretler vardır. Türk müziğinde ne kadar değiştiğini gösteren <b>dört çeşit</b> diyez ve bemol bulunur.</p>' },
+    { baslik: 'Değiştirme işaretleri', metin: '<p>Bir notanın önüne konan işaret onun sesini değiştirir: <b>diyez</b> tizleştirir, <b>bemol</b> pestleştirir.</p><p>Batı’da temel işaretler sesi yarım ses değiştirir (çift diyez ve çift bemol tam ses). Türk müziğinde ne kadar değiştiğini gösteren <b>dört çeşit</b> diyez ve bemol bulunur.</p>' },
     { baslik: 'AEU’nun 8 işareti', cizim: aeuIsaretTablosu, metin: '<p>Soldaki diyez, sağdaki bemol. Her satır bir aralık: koma, bakiye, küçük mücenneb, büyük mücenneb.</p>',
       deneme: { soru: 'Bakiye diyezi sesi kaç koma tizleştirir?', siklar: ['4', '1', '5', '8'], dogru: '4', aciklama: 'Bakiye 4 komadır.' } }
   ] },

@@ -26,19 +26,19 @@ const MAKAM_HAM = [
     not: 'Rast beşlisinin üstüne Neva’da Hicaz dörtlüsü. Dizinin Dügâh’tan başlayan kısmı Karcığar’ı verir.' },
   // 3.0: yedi makam (TDV İslâm Ansiklopedisi maddeleri). kes: alt çeşninin son kaç aralığı üst çeşniyle örtüşür.
   { id: 'acemasiran', ad: 'Acemaşiran',  alt: ['b-cargah', 'Acem Aşiran'], ust: ['d-cargah', 'Çargâh'], karar: 'Acem Aşiran', guclu: 'Çargâh', yeden: 'Hüseyni Aşiran', donanim: ['Si4-km'], seyir: 'inici',
-    not: 'Acem makamı icra edildikten sonra Çargâh dörtlüsüyle Acem Aşiran’da karar verilir. TDV, Acem ve Dügâh’ı da güçlü olarak sayar. Meyan geçkisi çoğunlukla Saba’ya yapılır.' },
+    not: 'Acem makamı icra edildikten sonra Çargâh dörtlüsüyle Acem Aşiran’da karar verilir. TDV, Acem ve Dügâh’ı da güçlü olarak sayar. Bazı nazariyat kitaplarında birinci güçlü Acem, ikinci güçlü Çargâh’tır. Meyan geçkisi çoğunlukla Saba’ya yapılır.' },
   { id: 'muhayyer', ad: 'Muhayyer',      alt: ['b-huseyni', 'Dügâh'], ust: ['d-ussak', 'Hüseyni'],  karar: 'Dügâh',  guclu: 'Muhayyer', yeden: 'Rast', donanim: ['Si4-k', 'Fa5+bk'], seyir: 'inici', gucluFarkli: true,
     not: 'Hüseyni makamının inici şekli; dizisi Hüseyni ile aynıdır. Tiz durak Muhayyer çevresinden başlanır, Muhayyer’de yarım karar yapılır (ikinci güçlü Hüseyni).' },
   { id: 'muhayyerkurdi', ad: 'Muhayyerkürdi', alt: ['d-kurdi', 'Dügâh'], ust: ['b-buselik', 'Neva'], karar: 'Dügâh', guclu: 'Muhayyer', yeden: 'Rast', donanim: ['Si4-k', 'Fa5+bk'], seyir: 'inici', gucluFarkli: true, donanimFarkli: true,
     not: 'Önce Muhayyer makamı bütün gerekleriyle icra edilir, sonra Kürdi’ye geçilip Dügâh’ta Kürdi ile karar verilir. Gösterilen dizi kararın (Kürdi) dizisidir; donanım Muhayyer’inki gibi yazılır.' },
   { id: 'acemkurdi', ad: 'Acemkürdi',    alt: ['d-kurdi', 'Dügâh'], ust: ['b-buselik', 'Neva'], karar: 'Dügâh', guclu: 'Acem', yeden: 'Rast', donanim: ['Si4-km'], seyir: 'inici', gucluFarkli: true,
-    not: 'Güçlüleri Acem ve Çargâh’tır. İnici seyirle Acem bölgesinden inilir; Kürdi nağmeleriyle, çoğu zaman Nim Hisar da kullanılarak Dügâh’ta karar verilir.' },
+    not: 'Güçlüleri Acem ve Çargâh’tır; bazı kaynaklar ikinci güçlüyü Neva sayar. İnici seyirle Acem bölgesinden inilir; Kürdi nağmeleriyle, çoğu zaman Nim Hisar da kullanılarak Dügâh’ta karar verilir.' },
   { id: 'saba', ad: 'Saba',              alt: ['d-saba', 'Dügâh'], ust: ['d-hicaz', 'Çargâh'], kes: 1, karar: 'Dügâh', guclu: 'Çargâh', yeden: 'Rast', donanim: ['Si4-k', 'Re5-bk'], seyir: 'çıkıcı', donanimFarkli: true,
-    not: 'Dügâh’taki Saba dörtlüsü (K S S, eksik dörtlü) Çargâh’taki Hicaz çeşnisiyle iç içedir. Çargâh’ta yarım karar yapılır. Genişletilmemiş bir makamdır; donanıma yalnız Si koma ve Re bakiye bemolü yazılır.' },
+    not: 'Dügâh’taki Saba dörtlüsü (K S S, eksik dörtlü) Çargâh’taki Hicaz çeşnisiyle iç içedir. Çargâh’ta yarım karar yapılır. Genişletilmemiş bir makamdır; donanıma yalnız Si koma ve Re bakiye bemolü yazılır. İcrada Hicaz perdesi yazılandan biraz dik basılır.' },
   { id: 'segah', ad: 'Segâh',            alt: ['b-segah', 'Segâh'], ust: ['d-ussak', 'Neva'], kes: 2, karar: 'Segâh', guclu: 'Neva', yeden: 'Kürdi', donanim: ['Si4-k', 'Mi5-k', 'Fa5+bk'], seyir: 'çıkıcı', donanimFarkli: true,
-    not: 'Segâh’ta Segâh çeşnisi, Neva’da Uşşak; Neva’da yarım karar yapılır. Evç’te Hicaz dörtlüsü nadirdir, yerine çoğu zaman Acem gelir. Sonunda Segâh’ta genellikle yedenli tam karar verilir.' },
+    not: 'Segâh’ta Segâh çeşnisi, Neva’da Uşşak; Neva’da yarım karar yapılır. Tek dizili bir makam değildir: Uşşak, Bûselik, Ferahnâk ve Rast çeşnileri de karışır. Evç’te Hicaz dörtlüsü nadirdir, yerine çoğu zaman Acem gelir. Sonunda Segâh’ta genellikle yedenli tam karar verilir.' },
   { id: 'huzzam', ad: 'Hüzzam',          alt: ['b-huzzam', 'Segâh'], ust: ['d-hicaz', 'Neva'], kes: 2, karar: 'Segâh', guclu: 'Neva', yeden: 'Kürdi', donanim: ['Si4-k', 'Mi5-bk', 'Fa5+bk'], seyir: 'inici-çıkıcı',
-    not: 'Segâh’taki Hüzzam beşlisi Neva’daki Hicaz dörtlüsüyle iç içedir. Durak ya da güçlü civarından başlanır, Neva’da Hicaz ile yarım karar yapılır, Segâh’ta yedenli tam karar verilir. Pest tarafa genişler.' }
+    not: 'Segâh’taki Hüzzam beşlisi Neva’daki Hicaz dörtlüsüyle iç içedir. Durak ya da güçlü civarından başlanır, Neva’da Hicaz ile yarım karar yapılır, Segâh’ta yedenli tam karar verilir. Pest tarafa genişler. Tek dizili bir makam değildir; Rast’ta Sûzinâk, Dügâh’ta Karcığar da duyulur. İcrada Hisar perdesi yazılandan biraz dik basılır.' }
 ];
 // 2.12: seyir türleri (TDV ve MEB programı)
 const MAKAM_SEYIR = { cargah: 'çıkıcı', rast: 'çıkıcı', ussak: 'çıkıcı', kurdi: 'çıkıcı', huseyni: 'inici-çıkıcı', buselik: 'çıkıcı', hicaz: 'inici-çıkıcı',
@@ -111,9 +111,11 @@ function donanimAnahtar(m) { return m.donanimNota.map(function (n) { return n.h 
 function diziAnahtar(m) { return m.dizi.map(function (n) { return komaOf(n); }).join(); }
 
 function makamDiziPorte(m) {
+  // güçlü her zaman iki parçanın birleştiği ses değildir (Muhayyer, Acemkürdi): dizideki gerçek yerini bul
+  const gi = m.dizi.findIndex(function (n) { return komaOf(n) === PERDE[m.guclu].koma; }), g = gi > 0 ? gi : m.gucluIdx;
   const et = m.dizi.map(function () { return ''; });
-  et[0] = 'karar'; et[m.gucluIdx] = 'güçlü';
-  return { notalar: m.dizi.map(function (n, i) { return i === m.gucluIdx ? Object.assign({ renk: 'var(--vurgu)' }, n) : n; }), aralik: 34, enAz: 330, etiketler: et };
+  et[0] = 'karar'; et[g] = 'güçlü';
+  return { notalar: m.dizi.map(function (n, i) { return i === g ? Object.assign({ renk: 'var(--vurgu)' }, n) : n; }), aralik: 34, enAz: 330, etiketler: et };
 }
 function makamAciklama(m) {
   return '<b>' + m.ad + '</b> = ' + m.altAd + ' + ' + m.ustAd + '<br>Karar: ' + m.karar + ' · Güçlü: ' + m.guclu + ' · Yeden: ' + m.yeden +
@@ -123,7 +125,7 @@ function makamAciklama(m) {
 function parcaAnahtar(m) { return m.altAd + '+' + m.ustAd; }
 function kimlikAnahtar(m) { return m.karar + '|' + m.guclu + '|' + parcaAnahtar(m); }
 // Kaynakların ikinci güçlü saydığı perdeler: "güçlüsü hangisi?" sorusunda yanlış şık olarak verilmez
-const MAKAM_GUCLU2 = { acemasiran: ['Acem', 'Dügâh'], muhayyer: ['Hüseyni'], muhayyerkurdi: ['Hüseyni', 'Neva'], acemkurdi: ['Çargâh'], hicazkar: ['Neva'], sultaniyegah: ['Dügâh'], mahur: ['Neva'], kurdilihicazkar: ['Çargâh', 'Neva'] };
+const MAKAM_GUCLU2 = { acemasiran: ['Acem', 'Dügâh'], muhayyer: ['Hüseyni'], muhayyerkurdi: ['Hüseyni', 'Neva'], acemkurdi: ['Çargâh', 'Neva'], hicazkar: ['Neva'], sultaniyegah: ['Dügâh'], mahur: ['Neva'], kurdilihicazkar: ['Çargâh', 'Neva'] };
 function gucluMu(m, perde) { return m.guclu === perde || (MAKAM_GUCLU2[m.id] || []).indexOf(perde) >= 0; }
 function makamCeldirici(m, havuz, sayi, ayirt) {
   return karistir(havuz.filter(function (x) { return x !== m && (!ayirt || ayirt(x) !== ayirt(m)); })).slice(0, sayi);
@@ -384,7 +386,7 @@ MAKAM_UNITELER[4].ders = function () {
 // =====================================================
 const SED_HAM = [
   { id: 'mahur', ad: 'Mahur', kaynak: 'cargah', perde: 'Rast', guclu: 'Gerdâniye', yeden: 'Geveşt',
-    not: 'Batı müziğindeki Sol majöre denk gelir. Seyri inicidir.' },
+    not: 'Dizisi Batı müziğindeki Sol majöre denk gelir. Seyri inicidir. Klasik eserlerde yalnız bu dizi kullanılmaz, Rast çeşnisi de sık sık karışır.' },
   { id: 'hicazkar', ad: 'Hicazkâr', kaynak: 'zirguleli', perde: 'Rast', guclu: 'Gerdâniye', yeden: 'Irak',
     not: 'Seyri inicidir; ikinci güçlüsü Neva’dır.' },
   { id: 'kurdilihicazkar', ad: 'Kürdîlihicazkâr', kaynak: 'kurdi', perde: 'Rast', guclu: 'Gerdâniye', yeden: 'Acem Aşiran',

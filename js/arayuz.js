@@ -658,6 +658,10 @@ function hakkinda() {
 }
 function yenilikler() {
   sayfa('🆕 Yenilikler', h('div', { class: 'metinSayfa', html:
+    '<h3>Sürüm 0.41</h3><ul>' +
+    '<li>🥁 <b>Usul düzeltmeleri.</b> Çeng-i Harbî, Kapalı Curcuna ve Mürekkeb Nim Sofyan’ın vuruşları düzeltildi. Bu usulleri daha önce çalıştıysan yeni kalıplara bir daha bak.</li>' +
+    '<li>📖 <b>Ders metinleri.</b> Küçük ve büyük usul ayrımı eklendi; Saba, Segâh, Hüzzam, Mahur, Acemaşiran ve Acemkürdi açıklamaları genişletildi.</li>' +
+    '<li>🎯 <b>Güçlü işareti.</b> Muhayyer, Muhayyerkürdi ve Acemkürdi dizilerinde güçlü artık doğru notanın altında.</li></ul>' +
     '<h3>Sürüm 0.40</h3><ul>' +
     '<li>🪜 <b>Adım adım üniteler.</b> Kalabalık üniteler küçük adımlara bölündü: önce iki ile altı yeni kart, hemen ardından yalnız onları çalıştıran kısa bir seviye.</li>' +
     '<li>⚖️ <b>Dengeli sorular.</b> Bir turda her yeni konu sorulur, aynı soru biçimi üst üste gelmez; zorlandığın konular biraz daha sık çıkar.</li>' +

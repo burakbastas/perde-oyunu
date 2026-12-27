@@ -166,14 +166,16 @@ function tdqUsulDinle(tur, idler) {
       dinle: { olaylar: u.olaylar, onaltilikSn: usulOnaltilikSn(u), devir: u.zaman <= 4 ? 3 : 2 } };
     if (tur === 'zaman') {
       q.alt = '👂 Duyduğun usul kaç zamanlı?';
-      const dis = karistir([2, 3, 4, 5, 6, 7, 8, 9].filter(function (x) { return x !== u.zaman; }).sort(function (a, b) { return Math.abs(a - u.zaman) - Math.abs(b - u.zaman); }).slice(0, 4)).slice(0, 3);
+      // kulağa aynı gelen kalıbın zamanı şık olmasın (Nim Sofyan ile Mürekkeb Nim Sofyan: 2 ve 6)
+      const ayni = USULLER.filter(function (x) { return x !== u && ayniKalip(x, u); }).map(function (x) { return x.zaman; });
+      const dis = karistir([2, 3, 4, 5, 6, 7, 8, 9].filter(function (x) { return x !== u.zaman && ayni.indexOf(x) < 0; }).sort(function (a, b) { return Math.abs(a - u.zaman) - Math.abs(b - u.zaman); }).slice(0, 4)).slice(0, 3);
       q.siklar = [u.zaman].concat(dis).sort(function (a, b) { return a - b; }).map(function (x) { return { key: 'z' + x, metin: x + ' zamanlı' }; }); q.sirali = true;
       q.dogru = 'z' + u.zaman; q.dogruMetin = u.zaman + ' zamanlı (' + u.ad + ')';
       q.ipucu = 'Düm ile başlayan döngüyü bul, içindeki zamanları say';
     } else {
       q.alt = '👂 Duyduğun hangi usul?';
       q.siklar = usulSiklar(u, havuz, false).map(function (x) { return { key: x.id, metin: x.ad }; });
-      q.dogru = u.id; q.dogruMetin = u.ad; q.ipucu = u.zaman + ' zamanlı. Dümlerin yerine dikkat et.';
+      q.dogru = u.id; q.dogruMetin = u.ad; q.ipucu = u.zaman + ' zamanlı. Düm ve teklerin yerine, uzunluğuna dikkat et.';
     }
     return q;
   };

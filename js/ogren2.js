@@ -9,7 +9,7 @@ const KOKEN_KARTLARI = [
   { baslik: '“gâh” = yer', metin: '<p>Farsça <b>gâh</b> “yer” demektir. Önündeki sayı, perdenin Rast’tan sayınca kaçıncı yerde olduğunu söyler:</p>' +
     '<p><b>Dü</b>gâh (dü = 2) · <b>Se</b>gâh (se = 3) · <b>Çar</b>gâh (çâr = 4)</p><p>Rast’ı 1. yer sayarsan Dügâh 2., Segâh 3., Çargâh 4. perdedir.</p>' },
   { baslik: 'Rast ve Neva', metin: '<p><b>Rast</b> Farsçada “doğru, düz” demektir; perde sisteminin başlangıç perdesidir.</p><p><b>Neva</b> Farsçada “ses, nağme” anlamına gelir.</p>' },
-  { baslik: 'Yer adı taşıyan perdeler', metin: '<p>Bazı perdeler bölge adı taşır: <b>Hicaz</b>, <b>Irak</b>, <b>Acem</b> (İran), <b>Isfahan</b>. <b>Hüseyni</b> de bir kişi adından gelir.</p>' +
+  { baslik: 'Yer adı taşıyan perdeler', metin: '<p>Bazı perdeler bölge adı taşır: <b>Hicaz</b>, <b>Irak</b>, <b>Acem</b> (İran). <b>Isfahan</b> da bir şehir adıdır ama perde değil, makam adıdır. <b>Hüseyni</b> de bir kişi adından gelir.</p>' +
     '<p>Bu adları bir haritaya yerleştirmek ezberlemeyi kolaylaştırır: Hicaz Arabistan’da, Irak ve Acem doğuda.</p>' },
   { baslik: 'Nim, Dik, Kaba, Tiz', metin: '<p><b>Nim</b> Farsça “yarım”: Nim Hicaz, Hicaz’dan biraz pesttir.</p><p><b>Dik</b>: aynı adlı perdenin biraz tizi (Dik Hicaz).</p>' +
     '<p><b>Kaba</b>: bir oktav pest (Kaba Çargâh). <b>Tiz</b>: bir oktav tiz (Tiz Çargâh).</p>' },
@@ -159,8 +159,8 @@ const FORM_KARTLARI = [
     deneme: { soru: 'Peşrevde her haneden sonra tekrarlanan bölüme ne denir?', siklar: ['Teslim', 'Meyan', 'Zemin'], dogru: 'Teslim', aciklama: 'Peşrev ve saz semaisinde haneler arasında tekrarlanan bölüm teslimdir.' } },
   { baslik: 'Saz semaisi', metin: '<p>Peşrev gibi hane ve teslimlerden kurulan saz eseri. İlk üç hane ve teslim çoğunlukla <b>Aksak Semai</b> (10 zaman) ile yazılır; son hane sıklıkla farklı bir usulde, daha hareketlidir.</p><p>Faslı kapatan eserdir.</p>',
     deneme: { soru: 'Saz semaisinin ilk haneleri çoğunlukla hangi usulle yazılır?', siklar: ['Aksak Semai', 'Sofyan', 'Düyek'], dogru: 'Aksak Semai', aciklama: 'Saz semaisi adını Aksak Semai usulünden alır.' } },
-  { baslik: 'Kâr', metin: '<p>Sözlü eserlerin en büyük ve en gösterişli formu. Uzun <b>terennüm</b> bölümleri (anlamsız hecelerle söylenen kısımlar) içerir; çoğunlukla büyük usullerle bestelenir.</p>' },
-  { baslik: 'Beste ve semai', metin: '<p><b>Beste</b>: dört haneli, büyük usulle bestelenen sözlü eser; fasılda peşrevden sonra okunur.</p><p><b>Ağır semai</b> (Aksak Semai usulü) ve <b>yürük semai</b> (Yürük Semai usulü) de fasılın sözlü eserleridir.</p>' },
+  { baslik: 'Kâr', metin: '<p>Sözlü eserlerin en büyük ve en gösterişli formu. Uzun <b>terennüm</b> bölümleri (“ten, tenen, yel lel li” gibi hecelerle ya da “canım, ömrüm” gibi sözlerle okunan kısımlar) içerir; çoğunlukla büyük usullerle bestelenir.</p>' },
+  { baslik: 'Beste ve semai', metin: '<p><b>Beste</b>: dört haneli, büyük usulle bestelenen sözlü eser; fasılda peşrevden sonra okunur.</p><p><b>Ağır semai</b> (Aksak Semai, Ağır Aksak Semai, Sengin Semai ya da Ağır Sengin Semai usulü) ve <b>yürük semai</b> (Yürük Semai usulü) de fasılın sözlü eserleridir.</p>' },
   { baslik: 'Şarkı', metin: '<p>Küçük usullerle bestelenen, en yaygın sözlü form. Sık görülen yapısı: <b>zemin</b> (ilk bölüm), <b>nakarat</b> (tekrarlanan bölüm), <b>meyan</b> (makamın farklı bölgesine geçilen bölüm).</p>',
     deneme: { soru: 'Şarkıda makamın başka bir bölgesine geçilen bölüme ne denir?', siklar: ['Meyan', 'Teslim', 'Terennüm'], dogru: 'Meyan', aciklama: 'Zemin, nakarat ve meyan şarkının bölümleridir; meyanda farklı bir bölgeye geçilir.' } },
   { baslik: 'Âyin', metin: '<p>Mevlevî âyini, dört <b>selam</b>dan oluşan büyük dinî formdur. Na’t ve ney taksiminden sonra peşrevle başlar; selamlardan sonra son peşrev ve son yürük semai ile biter.</p>' },
