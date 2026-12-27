@@ -49,6 +49,7 @@ function dosyalar() {
 const KANCA = `(function () {
   function bag(ad, f) { const e = globalThis[ad]; if (typeof e !== 'function') throw new Error('çizim yok: ' + ad); globalThis[ad] = function () { const r = e.apply(this, arguments); r.__b = f.apply(null, arguments); return r; }; }
   bag('ritimSVG', function (s) { return { ritim: s }; });
+  bag('usulCubukSVG', function (P, o) { return { cubuk: P, gizli: o && o.gizli, yazi: o && o.yazi }; });
   bag('kmCetvelSVG', function (v, t) { return { cetvel: v.koma, toplam: t }; });
   bag('cesniSeritSVG', function (f) { return { serit: f }; });
   bag('seyirCizgisiSVG', function (t) { return { seyir: t }; });

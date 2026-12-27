@@ -233,7 +233,7 @@ function hizliBakis(baslangic) {
       mt.classList.add('hbDar');
       govde.appendChild(mt);
     } else if (sekme === 'usul') {
-      govde.appendChild(tablo(['Usul', 'Ölçü', 'Vuruşlar', ''], U_HEPSI.map(function (id) {
+      govde.appendChild(tablo(['Usul', 'Ölçü', 'Vuruşlar', ''], U_HEPSI.concat(U_ON2).map(function (id) {
         const u = USUL[id];
         return [h('b', null, u.ad), u.olcu, u.olaylar.map(function (e) { return e.hece; }).join(' '),
           h('button', { class: 'hbCal', type: 'button', 'aria-label': u.ad + ' çal', onclick: function () {

@@ -188,10 +188,18 @@ mureknimsofyan|Mürekkeb Nim Sofyan|6|D3 T3|ud|düüüm teeek|Semai + Semai
 mureksemai|Mürekkeb Semai|9|D3 T3 T3|udd|düüüm teeek teeek|Semai + Semai + Semai
 kapalicurcuna|Kapalı Curcuna|10|D5 D2 T3|uud|düüüüüm düüm teeek|Türk Aksağı + Türk Aksağı
 lenkfahte|Lenk Fâhte|10|D2 T3 D1 T2 T1 K1|ududud|düüm teeek düm teek te ke|Yürük Semai + Sofyan
-cengiharbi|Çeng-i Harbî|10|D1 T1 D1 T1 D1 T1 T1 D1 T1 T1|udududdudd|düm tek düm tek düm tek tek düm tek tek|Nim Sofyan + Nim Sofyan + Semai + Semai`.split('\n').forEach(s => {
+cengiharbi|Çeng-i Harbî|10|D1 T1 D1 T1 D1 T1 T1 D1 T1 T1|udududdudd|düm tek düm tek düm tek tek düm tek tek|Nim Sofyan + Nim Sofyan + Semai + Semai
+frenkcin|Frenkçin|12|D1 D2 D1 D2 T1 K1 T1 K1 T1 K1|uuuuududud|düm düüm düm düüm te ke te ke te ke|Semai + Semai + Nim Sofyan + Nim Sofyan + Nim Sofyan
+nimevsat|Nim Evsat|13|T1 K1 T1 K2 D4 D4|ududuu|te ke te kaa düüüüm düüüüm|Türk Aksağı + Sofyan + Sofyan
+devrirevan|Devr-i Revan|14|D3 D2 T2 D3 T2 T2|uududd|düüüm düüm teek düüüm teek teek|Semai + Sofyan + Semai + Sofyan
+raksan|Raksan|15|D1 T1 T1 D2 T1 K2 D2 T2 T1 K2|udduududud|düm tek tek düüm te kaa düüm teek te kaa|Semai + Türk Aksağı + Sofyan + Semai`.split('\n').forEach(s => {
   const [id, ad, zaman, v, el, hece, birlesim] = s.split('|');
   usul[id] = { id, ad, zaman: +zaman, vurus: v.split(' ').map((x, i) => ({ s: x[0], z: +x.slice(1), sap: el[i] })), hece, birlesim };
 });
+// büyük usul: küçük usullerin zamanları sırayla; ZENCIR: halkaları
+const buyuk = { 'Çifte Düyek': [8, 8], Fahte: [4, 6, 6, 4], 'Çember': [4, 4, 6, 6, 4], 'Devr-i Kebîr': [6, 4, 4, 6, 4, 4], Muhammes: Array(8).fill(4), Hafif: Array(8).fill(4), 'Berefşan': [6, 6, 4, 4, 4, 4, 4] };
+const ZENCIR = ['Çifte Düyek', 'Fahte', 'Çember', 'Devr-i Kebîr', 'Berefşan'];
+const NIM = { 'Çember': [12, 24], Evsat: [13, 26], Hafif: [16, 32], 'Berefşan': [16, 32], Sakil: [24, 48], Zencir: [60, 120] };
 const MERTEBE_AD = { 'Ağır Düyek': 'Düyek 8/4', 'Ağır Aksak': 'Aksak 9/4', 'Ağır Aksak Semai': 'Aksak Semai 10/4' };
 
 // ahenk: ad | yeni ad | halk arasında | Rast'ın sesi | Bolâhenk'e göre kaç yarım ses pest
@@ -207,4 +215,4 @@ bolahenkNey|Bolâhenk Neyi|Sekizli pestten||Re|12
 kizNey|Kız Neyi|Onbirli pestten|4 sesten|La|17
 mansurNey|Mansur Neyi|Onikili pestten|5 sesten|Sol|19`.split('\n').forEach(s => { const [id, ad, yeni, halk, rast, y] = s.split('|'); ahenk[id] = { id, ad, yeni, halk, rast, yarim: +y, ney: /Ney$/.test(id) }; });
 const SEYIR = { 'çıkıcı': /^Karar \(/, 'inici': /^Tiz bölgeden/, 'inici-çıkıcı': /^Güçlü \(/ };
-module.exports = { DOGAL, ARIZA, YARIM, HARF, HK, koma, PERDE, perde, komadan, yazimlar, ARALIK, ISARET, cesni, makam, asma, bolum, sigar, usul, MERTEBE_AD, ahenk, SEYIR };
+module.exports = { DOGAL, ARIZA, YARIM, HARF, HK, koma, PERDE, perde, komadan, yazimlar, ARALIK, ISARET, cesni, makam, asma, bolum, sigar, usul, buyuk, ZENCIR, NIM, MERTEBE_AD, ahenk, SEYIR };

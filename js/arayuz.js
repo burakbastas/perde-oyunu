@@ -676,15 +676,15 @@ function hakkinda() {
 }
 function yenilikler() {
   sayfa('🆕 Yenilikler', h('div', { class: 'metinSayfa', html:
+    '<h3>Sürüm 0.50</h3><ul>' +
+    '<li>🥁 <b>Dört usul daha:</b> Frenkçin (12), Nim Evsat (13), Devr-i Revan (14) ve Raksan (15). Bendir’de de çalabilirsin.</li>' +
+    '<li>🧱 <b>Büyük usuller:</b> Çifte Düyek, Fahte, Çember, Devr-i Kebîr, Muhammes, Hafif ve Berefşan’ı küçük usullerden kendin kuruyorsun. Sonunda beş usullük <b>Zencir bulmacası</b> var.</li>' +
+    '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
     '<h3>Sürüm 0.49</h3><ul>' +
     '<li>🎹 <b>Batı Teorisi’nde akorlar:</b> beş yeni ünite. Üç sesli akorlar, akor çevrimleri, tonun yedi akoru, dominant yedili ve kadanslar. Akoru porteye kuruyor, kökünü buluyor, bir cümlenin nasıl bittiğini notadan okuyorsun.</li>' +
     '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
     '<h3>Sürüm 0.48</h3><ul>' +
     '<li>🏵️ <b>Dört makam daha: Zirgüleli Sûzinâk, Şedarabân, Sûzidil ve Evcârâ.</b> Hepsi Zirgüleli Hicaz dizisinin başka bir perdeye göçürülmüşü. Yeni ünitede aynı dizinin beş ayrı perdede hangi makama dönüştüğünü öğreniyorsun.</li>' +
-    '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
-    '<h3>Sürüm 0.47</h3><ul>' +
-    '<li>🏵️ <b>Dört makam daha: Acem, Şehnaz, Eviç ve Bestenigâr.</b> Bunlar birkaç bölümden kurulur. Yeni ünitede ezginin hangi bölümde başladığını, hangisinde karar verdiğini öğreniyorsun.</li>' +
-    '<li>🧩 <b>Bölümlerinden kur:</b> makamı, tizden karara doğru bölümlerini dizerek kuruyorsun. Acemkürdi, Acemaşiran, Muhayyerkürdi ve Ferahnâk kartlarında da artık bölümler yazıyor.</li>' +
     '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
     '<p class="kucukNot">İlerlemen ve ünvanın her güncellemede korunur.</p>' }));
 }

@@ -209,7 +209,7 @@ function pdDYSorusu() {
 function usHece(u) { return u.olaylar.map(function (e) { return e.hece; }).join(' '); }
 function usSinifSorusu(ids) {
   const gruplar = {};
-  (ids ? usuller(ids) : USULLER).forEach(function (u) { (gruplar[u.zaman] = gruplar[u.zaman] || []).push(u); });
+  usuller(ids || U_HEPSI).forEach(function (u) { (gruplar[u.zaman] = gruplar[u.zaman] || []).push(u); });
   const zamanlar = ykKaristirAl(Object.keys(gruplar), 4);
   const L = zamanlar.map(function (z) { return rastgele(gruplar[z]); });
   return { oge: null, tip: 'sinif', soru: { metin: 'Her usul kaç zamanlı?', kucuk: true },
@@ -218,7 +218,7 @@ function usSinifSorusu(ids) {
     aciklama: L.map(function (u) { return '<b>' + u.ad + '</b> ' + u.zaman + ' zaman (' + u.olcu + ')'; }).join('<br>') };
 }
 function usHataSorusu() {
-  const L = ykKaristirAl(USULLER.filter(function (u) { return u.olaylar.length >= 3; }), 4), bozuk = rastgele(L);
+  const L = ykKaristirAl(usuller(U_HEPSI).filter(function (u) { return u.olaylar.length >= 3; }), 4), bozuk = rastgele(L);
   const hece = bozuk.olaylar.map(function (e) { return e.hece; });
   const i = Math.floor(Math.random() * hece.length);
   const degis = { 'düm': 'tek', 'düüm': 'teek', 'tek': 'düm', 'teek': 'düüm', 'ke': 'te', 'te': 'ke', 'tekkâ': 'düm', 'tâ': 'ka' };
@@ -229,7 +229,7 @@ function usHataSorusu() {
     aciklama: 'Doğrusu: <b>' + bozuk.ad + '</b>: ' + usHece(bozuk) });
 }
 function usDYSorusu(ids) {
-  const H = ids ? usuller(ids) : USULLER;
+  const H = usuller(ids || U_HEPSI);
   const u = rastgele(H), dogru = Math.random() < 0.5;
   const z = dogru ? u.zaman : rastgele(H.filter(function (x) { return x.zaman !== u.zaman; })).zaman;
   return ykDY(null, u.ad + ' ' + z + ' zamanlıdır.', dogru, '<b>' + u.ad + '</b> ' + u.zaman + ' zaman (' + u.olcu + ').');

@@ -36,7 +36,7 @@ function usulSpec(spec, u, payda) {   // çizilen vuruşlar bu usulün bu merteb
   return spec.olaylar.length === u.vurus.length && spec.olaylar.every((e, i) => e.s === u.vurus[i].s && e.sap === u.vurus[i].sap && Math.abs(e.u - u.vurus[i].z * birim) < 1e-9);
 }
 const oranEs = (olaylar, u) => { const t = olaylar.reduce((a, e) => a + e.u, 0); return olaylar.length === u.vurus.length && olaylar.every((e, i) => e.s === u.vurus[i].s && Math.abs(e.u / t - u.vurus[i].z / u.zaman) < 1e-9); };
-const MERTEBE = { nimsofyan: [2, 4, 8], semai: [2, 4, 8], sofyan: [2, 4, 8], turkaksagi: [4, 8], yuruksemai: [2, 4, 8], devrihindi: [4, 8], devrituran: [8, 16], duyek: [4, 8], musemmen: [8], aksak: [4, 8], evfer: [4, 8], oynak: [4, 8], raksaksagi: [8], curcuna: [16], aksaksemai: [4, 8, 16], mureknimsofyan: [8], mureksemai: [8], kapalicurcuna: [16], lenkfahte: [4, 8], cengiharbi: [4, 8] };
+const MERTEBE = { nimsofyan: [2, 4, 8], semai: [2, 4, 8], sofyan: [2, 4, 8], turkaksagi: [4, 8], yuruksemai: [2, 4, 8], devrihindi: [4, 8], devrituran: [8, 16], duyek: [4, 8], musemmen: [8], aksak: [4, 8], evfer: [4, 8], oynak: [4, 8], raksaksagi: [8], curcuna: [16], aksaksemai: [4, 8, 16], mureknimsofyan: [8], mureksemai: [8], kapalicurcuna: [16], lenkfahte: [4, 8], cengiharbi: [4, 8], frenkcin: [4, 8], nimevsat: [4, 8], devrirevan: [4, 8], raksan: [8] };
 const BIRIM = { 'ikilik (𝅗𝅥)': 2, 'dörtlük (♩)': 4, 'sekizlik (♪)': 8, onaltılık: 16 };
 const BIRIM_AD = { 2: 'İkilik', 4: 'Dörtlük', 8: 'Sekizlik', 16: 'Onaltılık' };
 
@@ -324,7 +324,7 @@ function digerCoz(q, sp) {
     const coz = {
       'Alttaki tam perdeden kaç koma tiz?': t => { const p = perde[t]; let a = null; B.PERDE.forEach(x => { if (x.tam && x.k < p.k) a = x; }); return String(p.k - a.k); },
       'Her aralığı koma sayısıyla eşleştir': t => aralikBul(x => x.ad === t || x.ad.replace('Mücenneb', 'Müc.') === t).k,
-      'Her usul kaç zamanlı?': t => String(uM(t).zaman), 'Her çeşni hangi perdede kurulur?': t => cAd(t).yer, 'İlk aralığı hangisi?': t => cAd(t).formul[0],
+      'Her usul kaç zamanlı?': t => String(uM(t).zaman), 'Her büyük usul kaç zamanlı?': t => String(B.buyuk[t].reduce((a, b) => a + b, 0)), 'Her çeşni hangi perdede kurulur?': t => cAd(t).yer, 'İlk aralığı hangisi?': t => cAd(t).formul[0],
       'Her makamın güçlüsü hangi perde?': t => mk(t).guclu, 'Her makamı seyrine göre yerleştir': t => mk(t).seyir,
       'Aynı dizi, dört ayrı perde: hangi makam nerede karar verir?': t => mk(t).karar
     }[m] || (/: hangi perdede hangi karar yapılır\?$/.test(m) ? t => kararTuru(mk(m.split(': ')[0]), t) : null);

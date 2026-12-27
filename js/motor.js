@@ -57,7 +57,7 @@ DAL_SIRA.forEach(function (d) {
 // Ayarlar'da Batı açıksa görünür; Batı'nın ton konuları en sonda.
 const MESK_SIRA = ['km1', 'b11', 'p1', 'b1', 'km2', 'u1', 'p2', 'km3', 'b12', 'db1', 'u2', 'bys', 'b2', 'db2', 'p3', 'b3', 'db3', 'b13',
   'dk1', 'gc1', 'b21', 'b4', 'dk2', 'db4', 'b14', 'dk3', 'gc2', 'b15', 'b16', 'b17', 'u3', 'dk4', 'mk1', 'p4', 'dk5', 'mk2', 'a1', 'mk3', 'gc3', 'u4', 'b18', 'db5', 'mk4', 'dk6', 'p5', 'gc4', 'mks',
-  'u5', 'b19', 'dk7', 'mka', 'p6', 'a2', 'db6', 'dk8', 'gc5', 'u6', 'b20', 'dk9', 'mk5', 'p7', 'u7', 'mk6', 'mk7', 'mk8', 'mk9', 'mk10', 'b5', 'b6', 'b7', 'b8', 'b9', 'b10', 'b22', 'b23', 'b24', 'b25', 'b26'];
+  'u5', 'b19', 'dk7', 'mka', 'p6', 'a2', 'db6', 'dk8', 'gc5', 'u6', 'b20', 'dk9', 'mk5', 'p7', 'u7', 'mk6', 'mk7', 'mk8', 'mk9', 'mk10', 'u8', 'u9', 'b5', 'b6', 'b7', 'b8', 'b9', 'b10', 'b22', 'b23', 'b24', 'b25', 'b26'];
 const MESK_TR = MESK_SIRA.filter(function (id) { return id[0] !== 'b'; });
 function meskSirasi() {
   return MESK_SIRA.filter(function (id) { return DURUM.ayar.bati || id[0] !== 'b'; }).map(function (id) { return UNITE[id]; }).filter(Boolean);
@@ -218,6 +218,11 @@ const TASIMALAR = [
   function () {
     const n = bitenUniteSayisi(TR_DALLAR);
     UNVANLAR.forEach(function (x, i) { if (n >= Math.ceil(x.oran * 41 - 1e-9)) DURUM.unvanEn = Math.max(DURUM.unvanEn || 0, i); });
+  },
+  // 11 (0.50): iki yeni ünite (u8, u9) eklendi; ünvan 42 ünitenin eşikleriyle bir kez daha yazılır, kimse düşmez
+  function () {
+    const n = bitenUniteSayisi(TR_DALLAR);
+    UNVANLAR.forEach(function (x, i) { if (n >= Math.ceil(x.oran * 42 - 1e-9)) DURUM.unvanEn = Math.max(DURUM.unvanEn || 0, i); });
   }
 ];
 function kayitTasi() {
@@ -295,7 +300,7 @@ function ogeGecerli(id) {
   if (p === 'd') return CESNILER.some(function (c) { return c.oge === id; });
   if (p === 'm') { const m = makamBul(id), y = id.split(':')[2]; return !!m && (!y || y === 'seyir' || makamYonleri(m).indexOf(y) >= 0); }
   if (p === 'b') return !!AK_OGE_AD[id] || (id.indexOf('b:y:') === 0 ? !!YS_OGE[id.slice(4)] : /^b:[at]:/.test(id));
-  if (p === 'u') return !!USUL[id.slice(2)];
+  if (p === 'u') return !!(USUL[id.slice(2)] || BUYUK[id.slice(2)]);
   if (p === 'g') return !!(MAKAM[id.slice(2)] || CESNI[id.slice(2)]);
   return false;
 }
@@ -318,7 +323,7 @@ function ogeAdi(id) {
   if (p[0] === 'b' && p[1] === 'y') return YS_OGE[p[2]];
   if (AK_OGE_AD[id]) return AK_OGE_AD[id];
   if (p[0] === 'b') return p[1] === 'a' ? kodAd(p[2]) : tonAd(+p[2], 'majör') + ' / ' + tonAd(+p[2], 'minör');
-  if (p[0] === 'u') return USUL[p[1]].ad;
+  if (p[0] === 'u') return (USUL[p[1]] || BUYUK[p[1]]).ad;
   if (p[0] === 'g') return (MAKAM[p[1]] ? MAKAM[p[1]].ad + ' dizisi' : CESNI[p[1]].ad) + ' göçürme';
   return id;
 }
@@ -342,7 +347,7 @@ function ogeSorusu(id) {
   if (p === 'k') return komaOgeSorusu(id);
   if (p === 'd') return cesniOgeSorusu(id);
   if (p === 'm') return makamOgeSorusu(id);
-  if (p === 'u') return usulOgeSorusu(id.slice(2));
+  if (p === 'u') return BUYUK[id.slice(2)] ? buyukOgeSorusu(id.slice(2)) : usulOgeSorusu(id.slice(2));
   if (p === 'g') return gocurmeOgeSorusu(id);
   return batiOgeSorusu(id);
 }

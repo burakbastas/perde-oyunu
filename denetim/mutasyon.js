@@ -5,7 +5,7 @@
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 const fs = require('fs'), yol = require('path');
 const { yukle, KOK } = require('./ortam');
-const DOSYALAR = ['cekirdek', 'nota', 'perde', 'koma', 'cesni', 'makam', 'gocurme', 'bati', 'usul', 'tartim', 'ahenk', 'yeni', 'kulak', 'kulak-aralik', 'dikte', 'bdikte', 'tmdikte', 'adim', 'akor', 'asma', 'makam-yeni', 'motor'].map(f => 'js/' + f + '.js');
+const DOSYALAR = ['cekirdek', 'nota', 'perde', 'koma', 'cesni', 'makam', 'gocurme', 'bati', 'usul', 'tartim', 'ahenk', 'yeni', 'kulak', 'kulak-aralik', 'dikte', 'bdikte', 'tmdikte', 'adim', 'akor', 'usul-yeni', 'asma', 'makam-yeni', 'motor'].map(f => 'js/' + f + '.js');
 // Çizim, ses ve ekran düzeni sayıları (koordinat, süre, renk) bu testin konusu değildir: onlara ekran görüntüsüyle bakılır
 const DISARI = /SVG|[Cc]iz|cizim|Dugme|dugme|Kart|kart|ders|Ders|ses|Ses|cal|Cal|Kur$|toast|modal|geri|Geri|hata|porteKirp|yerlestirici|klavye|panel|oto|Bas(lat|t[ıi]r)?$|kulakHazirla|^h$|^ekle$|kaliciDepolama|tampon|ertele|sallan|oynat|ritim|Pencere|Ekran/;
 
