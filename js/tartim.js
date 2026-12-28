@@ -129,7 +129,12 @@ function ritimOlaylar(R) {
   return { olaylar: olay, ev: ev };
 }
 // Sesin imzası (aynı duyulan farklı yazımları eşit saymak için)
-function ritimImza(R) { return ritimOlaylar(R).olaylar.map(function (e) { return (e.s ? 'n' : 'r') + e.u; }).join(',').replace(/r(\d+),r(\d+)/g, function (m, a, b) { return 'r' + (+a + +b); }); }
+// 0.55: vuruş sesi sabit uzunlukta çalar; duyulan yalnız başlama anları ve toplam süredir (dörtlük = sekizlik + sekizlik sus)
+function ritimImza(R) {
+  let t = 0; const bas = [];
+  ritimOlaylar(R).olaylar.forEach(function (e) { if (e.s) bas.push(t); t += e.u; });
+  return bas.join(',') + '/' + t;
+}
 function kalipImzasi(id, olcu) { return ritimImza({ olcu: olcu || '2/4', olcular: [[id]] }); }
 function ritimKopya(R) { return { olcu: R.olcu, olcular: R.olcular.map(function (o) { return o.slice(); }) }; }
 
@@ -415,8 +420,9 @@ function t2Tamamla(cfg) {
 }
 // Oku ve vur (deşifre)
 function t2OkuVur(cfg) {
-  const R = ritimUret(cfg);
-  const ro = ritimOlaylar(R);
+  // 0.55: tempo vuruşların arasından ölçülür; tek sesli ritim değerlendirilemez, en az iki ses olsun
+  let R, ro;
+  for (let d = 0; d < 60; d++) { R = ritimUret(cfg); ro = ritimOlaylar(R); if (ro.olaylar.filter(function (e) { return e.s; }).length >= 2) break; }
   const O = OLCULER[R.olcu];
   const sn = TIK_SN / t2Hiz(cfg);
   return {

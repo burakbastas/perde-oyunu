@@ -120,7 +120,7 @@ function yolCiz(g, kaydir) {
     const tadim = !YOL_FILTRE && u.seviyeler.some(function (s) { return s.tadim; }) && tadimKarti(u);
     if (tadim) g.appendChild(tadim);
     if (HEDEF_UNITE) { if (u.id === HEDEF_UNITE) hedef = blok; }
-    else if (!hedef && !u.sonsuz && !uniteBitti(u) && u.seviyeler.some(acikMi)) hedef = blok;
+    else if (!hedef && siradakiOlabilir(u)) hedef = blok;
   });
   HEDEF_UNITE = null;
   g.appendChild(h('div', { class: 'yolSon' }, h('span', { html: bulbulSVG('mutlu') }), h('p', null, 'Yolun sonu… şimdilik! Yeni üniteler yolda.')));
@@ -686,6 +686,12 @@ function hakkinda() {
 }
 function yenilikler() {
   sayfa('🆕 Yenilikler', h('div', { class: 'metinSayfa', html:
+    '<h3>Sürüm 0.55</h3><ul>' +
+    '<li>🏅 <b>Rekorun güvende:</b> Yeni başlayanların Sonsuz Meşk rekoru artık silinmiyor.</li>' +
+    '<li>🪜 <b>Hata kartı:</b> Oktav ve komşu perde sorularında kart artık doğru cevabı gösteriyor.</li>' +
+    '<li>🥁 <b>Ritim:</b> Aynı duyulan iki şık yan yana gelmiyor, vurma sorularında her zaman en az iki ses var.</li>' +
+    '<li>⏰ Süre dolunca doğru cevabı da görüyorsun.</li>' +
+    '<li>İlerlemen ve ünvanın aynen duruyor.</li></ul>' +
     '<h3>Sürüm 0.54</h3><ul>' +
     '<li>✨ <b>Yenileri tamamla:</b> Bitirdiğin ünitelere sonradan eklenen seviyeler artık tek listede. Sırayla yapabilir, bildiklerini kısa bir sınavla geçebilirsin. Ünitenin kalanları bitince ⭐ +' + KALAN_ODUL + ' kazanırsın.</li>' +
     '<li>İlerlemen ve ünvanın aynen duruyor. Hiçbir ünite yeniden kilitlenmez.</li></ul>' +

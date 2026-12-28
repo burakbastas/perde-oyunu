@@ -543,7 +543,7 @@ sina('sürüm 1 kaydı: her durakta doğru yere yerleştirir', () => {
   let o = v1({ yildiz: [3, 1] }); esit(o.calistir('[yildizOf("p1-1"), yildizOf("p1-2"), DURUM.ders.p1]'), [3, 1, true]);
   o = v1({ yildiz: [3, 0] }); esit(o.calistir('[yildizOf("p1-1"), yildizOf("p1-2")]'), [3, 0]);
   o = v1({ yildiz: [3, 3, 3, 1].concat(dizi(5, 1)) }); esit(o.calistir('yildizOf(UNITE.p2.seviyeler.find(s => s.tip === "seviye").id)'), 2, 'ortalama yıldız');
-  o = v1({}, { yildiz: [3, 2, 0, 1] }); esit(o.calistir('[yildizOf("km1"), yildizOf("km3"), DURUM.ders.km1]'), [3, 0, true]);
+  o = v1({}, { yildiz: [3, 2, 0, 1] }); esit(o.calistir('[yildizOf("km1"), yildizOf("km3"), DURUM.ders.km1, DURUM.bonus]'), [3, 1, true, 2], 'birleşen km2 ve km4 yıldızları km1, km3 ve cüzdana geçer');
   const db = o => o.calistir('CESNI_UNITELER.slice(0, 6).map(u => uniteBitti(u) ? 2 : u.seviyeler.some(s => yildizOf(s.id)) ? 1 : 0).join("")');
   esit([dizi(9, 1), dizi(8, 1), dizi(5, 1), dizi(4, 1)].map(L => db(v1({}, {}, { yildiz: L }))), ['222210', '222100', '222100', '000000']);
   const pid = ad => yukle().calistir('PERDE[' + JSON.stringify(ad) + '].oge').slice(2);

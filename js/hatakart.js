@@ -18,7 +18,10 @@ function hkAralik(p) {
   PERDELER.forEach(function (x) {
     if (x.tam && x.koma > alt.koma && (!ust || x.koma < ust.koma)) ust = x;
   });
-  return ust ? { alt: alt, ust: ust } : null;
+  if (ust) return { alt: alt, ust: ust };
+  // 0.55: en tiz perdenin (Tiz Çargâh) üstünde tam perde yok; altındaki merdiven gösterilir
+  const T = PERDELER.filter(function (x) { return x.tam && x.koma < alt.koma; }).sort(function (a, b) { return b.koma - a.koma; });
+  return T.length ? { alt: T[0], ust: alt } : null;
 }
 
 function hkPerdeSatir(sinif, p, alt, etiket) {
@@ -134,7 +137,8 @@ function hataKartiUret(veri, secilen) {
   try {
     const oge = veri.oge || '';
     if (veri.kartPerde || oge.indexOf('p:') === 0) {
-      const P = veri.kartPerde ? PERDE[veri.kartPerde] : perdeOge(oge);
+      // 0.55: kart cevabı gösterir. Oktav ve komşu perde sorusunda cevap, sorulan perdeden (oge) başkadır
+      const P = PERDE[veri.cevapPerde || veri.kartPerde] || (veri.tip === 'secim' && typeof veri.dogru === 'string' && perdeOge(veri.dogru)) || perdeOge(oge);
       if (!P) return null;
       const S = secilen ? perdeOge(secilen) : null;
       return { anahtar: 'p:' + P.ad, kart: function () { return hkPerdeKarti(P, S); },
@@ -184,9 +188,7 @@ function hataKartlariBolumu(t) {
   const L = t && t.hataKartlari;
   if (!L || !L.length) return null;
   const tek = benzersiz(L, function (k) { return k.anahtar; });
-  const d = h('details', { class: 'hkToplu' }, h('summary', null, '🔍 Hatalarını gözden geçir (' + tek.length + ')'));
-  let n = 0;
-  tek.forEach(function (k) { const el = k.kart(); if (el) { d.appendChild(el); n++; } });
-  if (!n) return null;
-  return d;
+  const kartlar = tek.map(function (k) { return k.kart(); }).filter(Boolean);
+  if (!kartlar.length) return null;
+  return h('details', { class: 'hkToplu' }, h('summary', null, '🔍 Hatalarını gözden geçir (' + kartlar.length + ')'), kartlar);
 }

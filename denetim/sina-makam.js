@@ -58,10 +58,10 @@ module.exports = ({ sina, esit, dogru, yukle, ILG, B }) => {
     esit(o.uyarilar, []);
   });
   sina('yanlış kartı: perde merdiveni doğru iki tam perde arasında, renkler ve koma sayıları doğru', (o) => {
-    const T = B.PERDE.filter(p => p.tam), arasi = p => { const a = T.filter(t => t.k <= p.k).pop(), u = T.find(t => t.k > p.k); return u ? [a, u] : null; };
+    const T = B.PERDE.filter(p => p.tam), arasi = p => { const a = T.filter(t => t.k <= p.k).pop(), u = T.find(t => t.k > p.k); return u ? [a, u] : [T[T.length - 2], a]; };   // en tiz tam perde: altındaki merdiven
     const L = o.calistir(`PERDELER.filter(Boolean).flatMap((p, i, A) => [A[i - 1], A[i + 1], A[i + 9], p, null].filter(s => s !== undefined).map(s => { const e = hkPerdeKarti(p, s); return [p.ad, s && s.ad, e && { bas: __s(e, 'hkBas'), k: e.querySelectorAll('.hkSatir').map(x => [x.className, x.children[0].textContent, x.children[1].children[0].textContent, x.children[2].textContent]),
       boya: e.querySelectorAll('circle').filter(c => /^hk/.test(c.getAttribute('class'))).map(c => [c.getAttribute('class'), +c.getAttribute('cx')]) }]; }))`.replace(/__s\(e, 'hkBas'\)/, "e.querySelectorAll('.hkBas').map(x => x.textContent)"));
-    dogru(L.length > 180);
+    dogru(L.length > 180); dogru(L.every(x => x[2]), 'kartsız perde yok');
     L.forEach(([pa, sa, e]) => {
       const p = B.perde[pa], s = sa && sa !== pa ? B.perde[sa] : null, r = arasi(p), t = pa + ' / ' + sa;
       if (!r) { esit(e, null, t); return; }
@@ -95,7 +95,7 @@ module.exports = ({ sina, esit, dogru, yukle, ILG, B }) => {
     esit(o.calistir('dene("seviye", [[v, "Rast"], [v, "Segâh"], [w, "ussak", { tekrarEklendi: true }], [{ oge: null }, "x"]])'), [[true, [KART]], [false, ['hkKucuk']], [true, [KART, 'hkNot']], [false, []]]);
     esit(o.calistir('["deneme", "ortak"].map(t => dene(t, [[v, "Rast"]])[0][1].length)'), [0, 0]);
     esit(o.calistir('TUR = null; yanlisKarti(h("div"), v, { secilen: "Rast" }) === undefined'), true, 'tur yokken');
-    esit(o.calistir('dene("seviye", [[{ oge: PERDE["Tiz Çargâh"].oge }, PERDE.Rast.id]])'), [[false, []]], 'merdiveni olmayan perdede kart yok, porte görseli kalır');
+    esit(o.calistir('dene("seviye", [[{ oge: PERDE["Tiz Çargâh"].oge }, PERDE.Rast.id]])'), [[true, ['hkKart']]], 'en tiz perdede altındaki merdiven gösterilir (0.55)');
     // tek satırın düğmesi kartı açar
     esit(o.calistir('dene("tekrar", [[v, "Rast"]]); var ic = h("div"); yanlisKarti(ic, v, { secilen: "Rast" }); var once = ic.children[0].className; ic.querySelectorAll("button")[0].click(); [once, ic.children.map(c => c.className)]'), ['hkKucuk', [KART]]);
     esit(o.calistir('[dene("boss", [[v, "Rast"], [v, "Segâh"], [w, "ussak"]]).map(x => x[1].length), hataKartlariBolumu(TUR)].map((x, i) => i ? [x.children[0].textContent, x.children.length - 1] : x)'), [[0, 0, 0], ['🔍 Hatalarını gözden geçir (2)', 2]]);

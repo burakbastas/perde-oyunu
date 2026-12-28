@@ -45,9 +45,10 @@ function ortakOlaylar(d, uniteler) {
   const L = [], gor = {};
   (uniteler || d.uniteler).forEach(function (u) {
     (u.olaylar || []).forEach(function (o) {
-      if (gor[o[0]]) return;
-      gor[o[0]] = 1;
-      L.push({ key: o[0], tarih: o[1], olay: o[2], no: u.no });
+      const key = o[0] + '|' + o[2];   // 0.55: aynı günün farklı olayları da listede kalır, yinelenen olay bir kez yazılır
+      if (gor[key]) return;
+      gor[key] = 1;
+      L.push({ key: key, tarih: o[1], olay: o[2], no: u.no });
     });
   });
   return L.sort(function (a, b) { return a.key < b.key ? -1 : a.key > b.key ? 1 : 0; });
@@ -58,7 +59,7 @@ function ortakKronolojiSorusu(olaylar, adet) {
   const yillar = {};
   karistir(olaylar).forEach(function (o) { const y = o.key.slice(0, 4); if (!yillar[y]) yillar[y] = o; });
   let secim = Object.keys(yillar).map(function (y) { return yillar[y]; });
-  if (secim.length < adet) secim = karistir(olaylar);
+  if (secim.length < adet) secim = benzersiz(karistir(olaylar), function (o) { return o.key.split('|')[0]; });   // aynı günün iki olayı sıralanamaz
   secim = karistir(secim).slice(0, adet).sort(function (a, b) { return a.key < b.key ? -1 : 1; });
   if (secim.length < 3) return null;
   return {
@@ -89,7 +90,10 @@ function ortakSorular(d, uniteler, adet, kronAdet) {
   for (let i = 0; i < (kronAdet || 0) && ol.length >= 4; i++) {
     const q = ortakKronolojiSorusu(ol, 4);
     if (!q) continue;
-    if (L.length >= adet && L.length > 1) L.splice(L.length - 1, 1);
+    if (L.length >= adet && L.length > 1) {   // yer aç: önceki kronoloji sorusu değil, sondaki şıklı soru çıkar
+      let j = L.length - 1; while (j > 0 && L[j].tip === 'dizi') j--;
+      L.splice(j, 1);
+    }
     L.splice(Math.floor(Math.random() * (L.length + 1)), 0, q);
   }
   return L;

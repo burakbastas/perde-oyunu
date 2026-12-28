@@ -83,7 +83,8 @@ const KALIP = {
 const KAD = { Van: 'van', İzmir: 'izmir', Gelibolu: 'gelibolu', Ankara: 'ankara', Karaman: 'karaman', Terazi: 'terazi', Bursa: 'bursa', Sahur: 'sahur', İstanbul: 'istanbul' };
 const OLCU_TIK = { '2/4': 24, '3/4': 36, '4/4': 48, '6/8': 36, '5/8': 30, '7/8': 42, '9/8': 54 };
 const kUz = id => KALIP[id].reduce((t, x) => t + (typeof x === 'string' ? +x.slice(1) : x), 0);
-const imza = L => { const r = []; L.forEach(x => { const p = typeof x === 'string'; if (p && r.length && String(r[r.length - 1])[0] === 'r') r[r.length - 1] = 'r' + (+r[r.length - 1].slice(1) + +x.slice(1)); else r.push(x); }); return r.join(','); };
+// Vuruş sesi sabit uzunlukta: duyulan yalnız başlama anları ve toplam süredir
+const imza = L => { let t = 0; const b = []; L.forEach(x => { if (typeof x !== 'string') b.push(t); t += typeof x === 'string' ? +x.slice(1) : x; }); return b.join() + '/' + t; };
 const ritimI = R => { R.olcular.forEach(o => { const t = o.reduce((a, id) => a + kUz(id), 0); if (t !== OLCU_TIK[R.olcu]) throw new Error('ölçü dolmuyor: ' + R.olcu + ' ' + o); }); return imza(R.olcular.flat().flatMap(id => KALIP[id])); };
 const dinI = d => imza(d.olaylar.map(e => e.s ? e.u : 'r' + e.u));
 kural('alt', /^Bu tartımın adı ne/, (q, s, m, sp) => { const c = sp(q.soru), id = (c.kaliplar || c.tartim)[0]; return KAD[T(s)] === id; });
@@ -91,7 +92,7 @@ kural('alt', /^(Hangi tartım|Doğru tartım hangisi)/, (q, s, m, sp) => { const
 kural('alt', /^Her vuruşta aynı kalıp çalıyor/, (q, s, m, sp) => { const k = sp(s).kaliplar[0]; return imza([...KALIP[k], ...KALIP[k]]) === dinI(q.dinle); });
 kural('alt', /^Duyduğun ritim hangisi/, (q, s, m, sp) => ritimI(sp(s).ritim2) === dinI(q.dinle));
 kural('alt', /^Yazılan ritimle çalınan bir ölçüde/, (q, s, m, sp) => {
-  const R = sp(q.soru).ritim2; ritimI(R); const sinir = OLCU_TIK[R.olcu]; const parca = L => { const o = []; let t = 0; L.forEach(x => { const p = typeof x === 'string', d = p ? +x.slice(1) : x; const i = Math.floor(t / sinir); (o[i] = o[i] || []).push((p ? 'r' : 'n') + (t - i * sinir) + ':' + d); t += d; }); return o.map(x => x.join()); };
+  const R = sp(q.soru).ritim2; ritimI(R); const sinir = OLCU_TIK[R.olcu]; const parca = L => { const o = []; let t = 0; L.forEach(x => { const p = typeof x === 'string', d = p ? +x.slice(1) : x; const i = Math.floor(t / sinir); o[i] = o[i] || []; if (!p) o[i].push(t - i * sinir); t += d; }); return Array.from(o, x => (x || []).join()); };
   const a = parca(R.olcular.flat().flatMap(id => KALIP[id])), b = parca(q.dinle.olaylar.map(e => e.s ? e.u : 'r' + e.u)), i = +T(s).split('.')[0] - 1; return a[i] !== b[i];
 });
 kural('alt', /^Süreleri say: bu ölçüyü/, (q, s, m, sp) => { const c = sp(q.soru), R = c.ritim2, L = R.olcular[0]; if (R.olcular.length !== 1 || L.length < 2) throw new Error('tek ölçü değil'); return L.reduce((t, id, i) => t + (i === c.gizli ? kUz(sp(s).kaliplar[0]) : kUz(id)), 0) === OLCU_TIK[R.olcu]; });

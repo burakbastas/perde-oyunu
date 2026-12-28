@@ -455,7 +455,7 @@ function perdeSikPorte(q, soruPerde) {
 function soruOktavYaz(p, yon) {
   const k = oktavKardes(p, yon);
   return {
-    oge: p.oge, tip: 'yer', soru: { metin: p.ad },
+    oge: p.oge, tip: 'yer', cevapPerde: k.ad, soru: { metin: p.ad },
     alt: 'Bir oktav ' + (yon > 0 ? 'tizini' : 'pestini') + ' porteye yaz' + (k.tam ? '' : ' (iki yazımdan biri yeterli)'),
     yer: { slotlar: [{}], palet: k.tam ? null : 'aeu', beklenen: [k.parcalar[0]], kabul: k.parcalar.map(function (x) { return [x]; }) },
     dogruMetin: k.ad + ': ' + perdeYazimMetni(k), ipucu: 'Aynı harf ve aynı işaret, bir oktav ' + (yon > 0 ? 'yukarıda' : 'aşağıda') + '.',

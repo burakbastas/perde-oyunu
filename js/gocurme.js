@@ -90,7 +90,7 @@ GOCURME_UNITELER[1].ders = function () {
 };
 GOCURME_UNITELER[2].ders = function () {
   const m = MAKAM.ussak;
-  const k = gocurmeOrnegi('Örnek: Uşşak dizisi Re’den', 'Uşşak makamı dizisi', m.altC.araliklar.concat(m.ustC.araliklar), 'Neva');
+  const k = gocurmeOrnegi('Örnek: Uşşak dizisi Re’den', 'Uşşak makamı dizisi', m.altC.araliklar.concat(m.ustC.araliklar), 'Yegâh');   // 0.55: Neva’dan başlayınca dizi tablonun dışına taşıyor, örnek hiç görünmüyordu
   return [{ baslik: 'Makam dizisini göçürmek', metin: '<p>Makam dizisi bir dörtlü ile bir beşlinin birleşimi olduğu için göçürme yine aynı kuralla yapılır; sadece adım sayısı 7’ye çıkar.</p>' }]
     .concat(k ? [k] : []).concat([gocurmeDersi()[5]]);
 };

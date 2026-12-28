@@ -34,9 +34,9 @@ module.exports = ({ sina, esit, dogru, yukle, ILG, B }) => {
   });
   sina('gerçek ortak derslerde her üretilen sınav tam sayıda sorulu ve cevabı şıklarda', (o) => {
     const r = o.calistir(`(function () { const K = []; let t = null; turBaslat = x => { t = x; }; ORTAK_DERSLER.filter(d => !d.yazili).forEach(d => {
-      ['vize', 'final'].forEach(v => { ortakDeneme(d, v); if (t.sorular.length !== (v === 'vize' ? 20 : 30)) K.push(d.id + v + t.sorular.length); const kr = t.sorular.filter(q => q.tip === 'dizi').length; if (d.id === 'ati' ? kr < 1 || kr > 2 : kr) K.push(d.id + ' kronoloji ' + v + kr); });
+      ['vize', 'final'].forEach(v => { ortakDeneme(d, v); if (t.sorular.length !== (v === 'vize' ? 20 : 30)) K.push(d.id + v + t.sorular.length); const kr = t.sorular.filter(q => q.tip === 'dizi').length; if (d.id === 'ati' ? kr !== 2 : kr) K.push(d.id + ' kronoloji ' + v + kr); });
       d.uniteler.forEach(u => { ortakUniteTesti(u); if (t.sorular.length !== 10) K.push(d.id + u.no + ' ' + t.sorular.length); const kr = t.sorular.filter(q => q.tip === 'dizi'); if (kr.length !== ((u.olaylar || []).length >= 4 ? 1 : 0)) K.push(d.id + u.no + ' kronoloji ' + kr.length);
-        const A = (u.olaylar || []).map(x => x[0]); kr.forEach(q => { if (!q.dizi.beklenen.every((k, i, L) => A.includes(k) && (!i || k > L[i - 1]))) K.push('sıra ' + u.no); });
+        const A = (u.olaylar || []).map(x => x[0] + '|' + x[2]); kr.forEach(q => { if (!q.dizi.beklenen.every((k, i, L) => A.includes(k) && (!i || k.split('|')[0] > L[i - 1].split('|')[0]))) K.push('sıra ' + u.no); });
         t.sorular.filter(q => q.tip === 'secim').forEach(q => { if (!u.sorular.some(s => s[0] === q.soru.metin && s[1] === q.siklar.find(x => x.key === q.dogru).metin)) K.push(u.no + q.soru.metin); }); }); });
       ortakKronoloji(ORTAK.ati); K.push(t.sorular.map(q => q.dizi.uzunluk).join()); return K; })()`);
     esit(r, ['4,4,4,4,5,5,5,5']);
@@ -225,7 +225,7 @@ module.exports = ({ sina, esit, dogru, yukle, ILG, B }) => {
   });
   sina('ortak ders listelerinde cevap ve tarih doğru yerde; aynı olay iki kez yazılmaz', (o) => {
     esit(o.calistir('finalOnemListesi(ORTAK.thm); const H = finalUniteler(ORTAK.thm).flatMap(u => u.test); $("kutu").querySelectorAll(".yzBanka").every(d => { const s = H.find(x => x[0] === d.children[0].textContent), m = d.children[1].children; return s && m[0].textContent === "✓ " + s[1] && m[1].textContent === s[3]; })'), true);
-    esit(o.calistir('const L = ortakOlaylar(ORTAK.ati), V = ORTAK.ati.uniteler.flatMap(u => u.olaylar || []); [L.length > 100, new Set(L.map(x => x.key + x.olay)).size === L.length, L.every(x => V.some(v => v[0] === x.key && v[1] === x.tarih && v[2] === x.olay))]'), [true, true, true]);
+    esit(o.calistir('const L = ortakOlaylar(ORTAK.ati), V = ORTAK.ati.uniteler.flatMap(u => u.olaylar || []); [L.length > 100, new Set(L.map(x => x.key + x.olay)).size === L.length, L.every(x => V.some(v => v[0] + "|" + v[2] === x.key && v[1] === x.tarih && v[2] === x.olay))]'), [true, true, true]);
     esit(o.calistir('let p = null; turBaslat = t => { p = t; }; yaziliProva(ORTAK.tmk); p.bitince({ tur: { acikSonuclar: [{ oran: 0, veri: p.sorular[0] }] } }); ortakKayit(ORTAK.tmk).prova'), 0);
   });
   sina('sınıflandırma sorusunun cevap metni her öğeyi doğru kutunun adıyla yazar', (o) => {

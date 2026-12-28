@@ -3,7 +3,7 @@
 // =====================================================
 'use strict';
 
-const SURUM = '0.54';
+const SURUM = '0.55';
 const WHATSAPP_NO = '905307302798';
 const UYGULAMA_ADRESI = 'https://burakbastas.github.io/perde-oyunu/';
 const ANAHTAR = 'perdeMacerasiV2';
@@ -122,6 +122,7 @@ function durumYukle() {
   if (k && k.v === 2) {
     DURUM = Object.assign(varsayilanDurum(), k);
     DURUM.ayar = Object.assign(varsayilanDurum().ayar, k.ayar || {});
+    guncelKayitDuzelt(k);
     if (typeof gocurmeTasi === 'function') gocurmeTasi();
     if (typeof kayitTasi === 'function') kayitTasi();
     return 'v2';
@@ -131,11 +132,17 @@ function durumYukle() {
     DURUM = varsayilanDurum();
     eskiKayitTasi(eski || {}, km || {}, db || {});   // motor.js içinde (seviye kimlikleri orada)
     DURUM.ayar.kurulum = true;
+    if (typeof kayitTasi === 'function') kayitTasi();   // 0.55: taşımalar hemen biter; ikinci açılışta yeni rekorlara dokunmaz
     kaydet();
     return 'tasindi';
   }
+  tasimaGuncelle();
   return 'yeni';
 }
+// 0.55: yeni kayıt zaten güncel düzendedir, eski kayıt taşımaları onda çalışmaz (Sonsuz Meşk rekorunu siliyordu)
+function tasimaGuncelle() { if (typeof TASIMALAR !== 'undefined') DURUM.tv = TASIMALAR.length; }
+// 0.54'te açılmış yeni kayıtta taşıma sürümü 0 kalmıştı: kalanGoruldu alanı 0.54'ten önce yoktu, kaydın yeni olduğunu gösterir
+function guncelKayitDuzelt(k) { if (!k.tv && k.kalanGoruldu && !k.tasima) tasimaGuncelle(); }
 
 function tumKaydiSil() {
   ['perdeMacerasiV1', 'komaMacerasiV1', 'dortluBesliV1', ANAHTAR, ANAHTAR + '_yedek'].forEach(function (a) {   // 3.3.2: taşıma yedeği de silinir
@@ -143,6 +150,7 @@ function tumKaydiSil() {
   });
   DURUM = varsayilanDurum();
   DURUM.ayar.kurulum = true;
+  tasimaGuncelle();
   kaydet();
 }
 
@@ -164,6 +172,7 @@ function yedekYukle(kod) {
   try {
     DURUM = Object.assign(varsayilanDurum(), veri);
     DURUM.ayar = Object.assign(varsayilanDurum().ayar, veri.ayar || {});
+    guncelKayitDuzelt(veri);
     if (typeof gocurmeTasi === 'function') gocurmeTasi();
     if (typeof kayitTasi === 'function') kayitTasi();
   } catch (e) { DURUM = onceki; return false; }
@@ -183,6 +192,17 @@ function yedekGecerli(veri) {
   for (const id in veri.yildiz) { const y = veri.yildiz[id]; if (typeof y !== 'number' || y < 0 || y > 3) return false; }
   if (veri.seri && (typeof veri.seri.son !== 'string' || typeof veri.seri.sayi !== 'number')) return false;
   for (const id in (veri.tekrar || {})) { const r = veri.tekrar[id]; if (!nesne(r) || typeof r.k !== 'number' || typeof r.t !== 'string') return false; }
+  // 0.55: ekranları açılmaz hâle getirebilen alanlar
+  const tamSayi = function (x, ust) { return x === undefined || (Math.floor(x) === x && x >= 0 && x <= ust); };
+  if (typeof UNVANLAR !== 'undefined' && !tamSayi(veri.unvanEn, UNVANLAR.length - 1)) return false;
+  if (!tamSayi(veri.tv, 1000)) return false;
+  if (veri.tasima && !(nesne(veri.tasima) && Array.isArray(veri.tasima.ozet) && veri.tasima.ozet.every(function (x) { return typeof x === 'string'; }))) return false;
+  for (const d in (veri.ortak || {})) if (!nesne(veri.ortak[d]) || (veri.ortak[d].u !== undefined && !nesne(veri.ortak[d].u))) return false;
+  for (const ad of ['rekor', 'rekorEski']) {
+    if (veri[ad] === undefined) continue;
+    if (!nesne(veri[ad])) return false;
+    for (const d in veri[ad]) if (typeof veri[ad][d] !== 'number' || !isFinite(veri[ad][d])) return false;
+  }
   return true;
 }
 

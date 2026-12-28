@@ -54,7 +54,8 @@ function mkBolumKurSorusu(ids, havuz) {
 // Bölümlerden makam: şıklarda önce öteki bölümlü makamlar, sonra bölümlerde adı geçen makamlar
 function mkBolumMakamSorusu(ids, havuz) {
   const m = MAKAM[rastgele(ids)], metin = MAKAM_BOLUM[m.id].map(function (b) { return b.ad; }).join(', sonra ');
-  const adli = MAKAMLAR.filter(function (x) { return x !== m && !MAKAM_BOLUM[x.id] && metin.indexOf(x.ad + ' dizisi') >= 0; });
+  const adli = MAKAMLAR.filter(function (x) { return x !== m && !MAKAM_BOLUM[x.id] && metin.indexOf(x.ad + ' dizisi') >= 0; })
+    .filter(function (x, i, A) { return !A.some(function (y) { return y !== x && y.ad.slice(-x.ad.length - 1) === ' ' + x.ad; }); });   // “Zirgüleli Hicaz dizisi” Hicaz sayılmaz
   const bolumlu = karistir(havuz.filter(function (id) { return id !== m.id; })).map(function (id) { return MAKAM[id]; });
   return ykSecim({ oge: m.oge, yon: 'dizi', soru: metin, alt: 'Bu bölümler hangi makamı verir?', dogru: m.ad, yanlislar: karistir(adli).slice(0, 1).concat(bolumlu).slice(0, 3).map(function (x) { return x.ad; }),
     ipucu: 'Son bölüm kararın yerini, ilk bölüm ezginin nereden başladığını söyler', aciklama: bolumAciklama(m) });

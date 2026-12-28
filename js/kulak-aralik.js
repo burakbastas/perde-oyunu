@@ -112,41 +112,34 @@ function arGenisSoru(cift) {
   return q;
 }
 // 10 soruluk tur: doğru cevaplar kümede dengeli dağılır, aynı cevap üst üste ikiden fazla gelmez
+function arUstUste(L) { return L.some(function (x, i) { return i > 1 && x === L[i - 1] && x === L[i - 2]; }); }
 function arSorular(kd, n) {
   n = n || 10;
-  const L = [];
+  let L = [];
   if (kd.tip === 'genis') {
-    for (let i = 0; i < n; i++) L.push(arGenisSoru(kd.ciftler[i % kd.ciftler.length]));
-    return karistir(L);
-  }
-  const plan = [];
-  for (let i = 0; i < n; i++) {
-    const ids = kd.kume[Math.floor(Math.random() * kd.kume.length)];
-    plan.push(ids);
-  }
-  // her kümenin içinde cevapları sırayla dağıt (yeni aralık biraz daha sık)
-  const sayac = {};
-  let onceki = null, ard = 0;
-  plan.forEach(function (ids) {
-    const anahtar = ids.join('');
-    sayac[anahtar] = (sayac[anahtar] || 0) + 1;
-    let aday = ids.slice();
-    if (kd.yeni && Math.random() < 0.35) { const y = aday.filter(function (x) { return kd.yeni.indexOf(x) >= 0; }); if (y.length) aday = y; }
-    let id = rastgele(aday);
-    for (let d = 0; d < 6 && id === onceki && ard >= 2; d++) id = rastgele(ids);
-    ard = id === onceki ? ard + 1 : 1; onceki = id;
-    L.push(arSoru(id, ids, kd));
-  });
-  // her aralık en az bir kez doğru cevap olsun
-  const tum = benzersiz([].concat.apply([], kd.kume));
-  tum.forEach(function (id) {
-    if (!L.some(function (q) { return q.dogru === id; })) {
-      const i = Math.floor(Math.random() * L.length);
-      const ids = kd.kume.find(function (k) { return k.indexOf(id) >= 0; });
-      L[i] = arSoru(id, ids, kd);
+    for (let d = 0; d < 60; d++) {
+      L = [];
+      for (let i = 0; i < n; i++) L.push(arGenisSoru(kd.ciftler[i % kd.ciftler.length]));
+      L = karistir(L);
+      if (!arUstUste(L.map(function (q) { return q.dogru; }))) break;
     }
-  });
-  return L;
+    return L;
+  }
+  // 0.55: önce cevap planı kurulur; her aralık en az bir kez geçene ve üst üste üç aynı cevap kalmayana kadar yenilenir
+  const tum = benzersiz([].concat.apply([], kd.kume));
+  let plan = [];
+  for (let d = 0; d < 500; d++) {
+    plan = [];
+    for (let i = 0; i < n; i++) {
+      const ids = rastgele(kd.kume);
+      let aday = ids;
+      if (kd.yeni && Math.random() < 0.35) { const y = ids.filter(function (x) { return kd.yeni.indexOf(x) >= 0; }); if (y.length) aday = y; }   // yeni aralık biraz daha sık
+      plan.push({ id: rastgele(aday), ids: ids });
+    }
+    const C = plan.map(function (p) { return p.id; });
+    if (!arUstUste(C) && tum.every(function (id) { return C.indexOf(id) >= 0; })) break;
+  }
+  return plan.map(function (p) { return arSoru(p.id, p.ids, kd); });
 }
 
 // ---- Tur ----

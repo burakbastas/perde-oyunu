@@ -67,8 +67,13 @@ function meskSirasi() {
 // Meşk Yolu'nda sıradaki ünite: önerilen sırada, bitmemiş ve açık seviyesi olan ilk ünite
 function meskSiradaki() {
   const L = meskSirasi();
-  for (let i = 0; i < L.length; i++) { const u = L[i]; if (!u.sonsuz && !uniteBitti(u) && u.seviyeler.some(acikMi)) return u; }
+  for (let i = 0; i < L.length; i++) if (siradakiOlabilir(L[i])) return L[i];
   return null;
+}
+// 0.55: sesli sorular kapalıyken yalnız 👂 seviyesi kalan ünite önerilmez; yol orada takılmasın
+function siradakiOlabilir(u) {
+  if (u.sonsuz || uniteBitti(u) || !u.seviyeler.some(acikMi)) return false;
+  return DURUM.ayar.kulak !== false || u.seviyeler.some(function (s) { return !s.kulak && !s.bonus && !bittiMi(s); });
 }
 function yildizOf(id) { return DURUM.yildiz[id] || 0; }
 function bittiMi(s) { return yildizOf(s.id) > 0; }
@@ -97,7 +102,8 @@ function uniteBaslamadi(u) { return !u.seviyeler.some(bittiMi); }
 function uniteIlerleme(u) {
   // 0.54: bitmiş üniteye sonradan eklenen seviye de sayılır; yapılana kadar çubuk eksik görünür (kalan.js)
   const L = u.seviyeler.filter(function (s) { return !s.bonus && s.tip !== 'sonsuz' && !(s.kulak && DURUM.ayar.kulak === false); });
-  return { bitti: L.filter(bittiMi).length, toplam: L.length || 1 };
+  if (!L.length) return { bitti: uniteBitti(u) ? 1 : 0, toplam: 1 };   // 0.55: ses kapalıyken bütün seviyeleri 👂 olan ünite
+  return { bitti: L.filter(bittiMi).length, toplam: L.length };
 }
 function toplamYildiz() {
   let t = 0;
@@ -137,7 +143,7 @@ function unvanSiraHesap(n) { let i = 0; UNVANLAR.forEach(function (x, j) { if (n
 function unvanSira() {
   const i = unvanSiraHesap(bitenUniteSayisi(TR_DALLAR));
   if (i > (DURUM.unvanEn || 0)) DURUM.unvanEn = i;
-  return Math.max(i, DURUM.unvanEn || 0);
+  return Math.min(UNVANLAR.length - 1, Math.max(i, Math.floor(DURUM.unvanEn) || 0));
 }
 function unvan() { return UNVANLAR[unvanSira()]; }
 function sonrakiUnvan() { return UNVANLAR[unvanSira() + 1] || null; }
@@ -640,9 +646,16 @@ function soruGoster() {
       const simdi = Date.now(); if (modalAcikMi()) bas += simdi - son; son = simdi;   // 3.3.2: pencere açıkken süre durur
       const kalan = sn - (simdi - bas) / 1000;
       cubuk.style.width = Math.max(0, kalan / sn * 100) + '%';
-      if (kalan <= 0) { clearInterval(TUR.zaman); if (!q.cevaplandi) cevapla(false, '⏰ Süre doldu'); }
+      if (kalan <= 0) { clearInterval(TUR.zaman); if (!q.cevaplandi) sureDoldu(q); }
     }, 100);
   } else $('oySure').hidden = true;
+}
+
+// 0.55: süre dolunca da doğru cevap gösterilir
+function sureDoldu(q) {
+  (q.butonlar || []).forEach(function (y) { y.b.disabled = true; if (y.dogru) y.b.classList.add('dogru'); });
+  const v = q.veri, gorsel = v.dogruGorsel ? v.dogruGorsel() : v.yer && v.yer.beklenen ? porteSVG({ notalar: v.yer.beklenen, aralik: 40, etiketler: v.yer.etiketler }) : null;
+  cevapla(false, '⏰ Süre doldu' + (v.dogruMetin ? ' · Doğrusu: ' + String(v.dogruMetin).replace(/<[^>]+>/g, ' ') : ''), gorsel);
 }
 
 function secimCiz(alan, veri, q) {
@@ -1375,7 +1388,7 @@ function sonsuzBaslat(dal) {
         h('p', null, yeni ? (eski ? '🏅 Yeni rekor! Eski rekorun: ' + eski : '🏅 İlk rekorun!') : 'Rekorun: ' + eski),
         odul > 0 ? h('p', null, '⭐ +' + odul) : h('p', { class: 'kucukNot' }, dikte ? 'Rekorunu her 10 doğruda geçince ⭐ +1.' : 'Puan: Kalfa katında doğru başına 1, Usta’da 2, Pîr’de 3. Rekorunu her 10 puanda geçince ⭐ +1.'),
         eskiSurum ? h('p', { class: 'kucukNot' }, 'Eski sistemdeki rekorun (doğru sayısı): ' + eskiSurum) : null,
-        h('p', { class: 'kucukNot' }, 'Yanlış yaptıkların Tekrar listene eklendi.'),
+        dikte ? null : h('p', { class: 'kucukNot' }, 'Yanlış yaptıkların Tekrar listene eklendi.'),   // dikte ezgileri Tekrar'a girmez
         dugme('Bir daha', function () { modalKapat(); sonsuzBaslat(dal); }),
         dugme(yolaDonMetni(), function () { modalKapat(); turdanCik(false); }, 'gri')), { kapatilamaz: true });
     }
@@ -1546,10 +1559,10 @@ function eskiKayitTasi(eski, km, db) {
     ozet.push('🎶 Perde: ilk seviyen aktarıldı.');
   }
 
-  // Koma: seviyeler birebir aynı
+  // Koma: seviyeler birebir aynı; sonradan birleşen km2 ve km4'ün yıldızını 3. taşıma km1, km3 ve cüzdana aktarır (0.55)
   const ky = Array.isArray(km.yildiz) ? km.yildiz : [];
   let kmSay = 0;
-  ky.forEach(function (v, i) { if (v > 0 && SEVIYE['km' + (i + 1)]) { DURUM.yildiz['km' + (i + 1)] = v; kmSay++; } });
+  ky.forEach(function (v, i) { if (v > 0 && (i < 4 || SEVIYE['km' + (i + 1)])) { DURUM.yildiz['km' + (i + 1)] = v; kmSay++; } });
   if (kmSay) ozet.push('🎼 Koma: ' + kmSay + ' seviyenin yıldızları aynen aktarıldı. 2. üniteye yeni bir “porteye yaz” seviyesi eklendi.');
   KOMA_UNITELER.forEach(function (u) { if (u.seviyeler.some(function (s) { return yildizOf(s.id) > 0; })) DURUM.ders[u.id] = true; });
 
