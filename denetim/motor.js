@@ -773,6 +773,9 @@ sina('aralık kartındaki perde adları notalarla aynı sırada', (o) => {
   esit(o.calistir(`(function () { const K = []; PERDELER.filter(Boolean).forEach(p => Object.values(ARALIK).forEach(a => ['c', 'i'].forEach(y => { const r = arPorte(p, a, y); if (r) r.notalar.forEach((n, i) => { if (komaOf(n) !== PERDELER.find(x => x && x.ad === r.etiketler[i]).koma) K.push(r.etiketler.join()); }); if (r && (komaOf(r.notalar[1]) > komaOf(r.notalar[0])) !== (y === 'c')) K.push(y + r.etiketler.join()); }))); return K; })()`), []);
 });
 
+// Alanlara ayrılmış ek sınamalar (0.54 mutasyon testinden): denetim/sina-*.js
+require('fs').readdirSync(__dirname).filter(f => /^sina-[\w-]+\.js$/.test(f)).sort().forEach(f => require('./' + f)({ sina, esit, dogru, yukle, ILG, B }));
+
 // Sonuç: [[sınama, hata]]; erken: ilk hatada dur
 function motorDenetle(degisen, erken, secenek) {
   const K = []; DEGISEN = degisen || {}; secenek = secenek || {}; SEVIYELER = secenek.seviye || null;   // secenek.sec: yalnız bu sınamalar; secenek.sonra: her sınamadan sonra

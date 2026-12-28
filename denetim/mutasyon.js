@@ -1,11 +1,12 @@
 // Mutasyon testi: koda ve soru verisine bilerek tek bir hata eklenir; denetimler bunu yakalamalıdır.
-//   node denetim/mutasyon.js [--say 600] [--tohum 1] [--dosya usul,makam] [--bas 0] [--isci 3] [--cikti dosya.json]
+//   node denetim/mutasyon.js [--say 600] [--tohum 1] [--dosya usul,makam] [--bas 0] [--isci 3] [--cikti dosya.json] [--sure dakika] [--esit 1]
+// --sure: bu kadar dakika sonra yeni mutant başlatmaz. --esit 1: dosyalardan sırayla birer mutant alır (küçük dosyalar da tam taranır)
 // Yakalanmayan (sağ kalan) mutant ya eksik bir denetimi ya da davranışı değiştirmeyen bir satırı gösterir.
 'use strict';
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 const fs = require('fs'), yol = require('path');
 const { yukle, KOK } = require('./ortam');
-const DOSYALAR = ['cekirdek', 'nota', 'perde', 'koma', 'cesni', 'makam', 'gocurme', 'bati', 'usul', 'tartim', 'ahenk', 'yeni', 'kulak', 'kulak-aralik', 'dikte', 'bdikte', 'tmdikte', 'adim', 'akor', 'usul-yeni', 'asma', 'makam-yeni', 'gecki', 'tadim', 'goster', 'motor'].map(f => 'js/' + f + '.js');
+const DOSYALAR = ['cekirdek', 'nota', 'perde', 'koma', 'cesni', 'makam', 'gocurme', 'bati', 'usul', 'tartim', 'ahenk', 'yeni', 'kulak', 'kulak-aralik', 'dikte', 'bdikte', 'tmdikte', 'adim', 'akor', 'usul-yeni', 'asma', 'makam-yeni', 'gecki', 'tadim', 'goster', 'motor', 'kalan', 'ortak', 'yazili', 'merdiven', 'hatakart'].map(f => 'js/' + f + '.js');
 // Çizim, ses ve ekran düzeni sayıları (koordinat, süre, renk) bu testin konusu değildir: onlara ekran görüntüsüyle bakılır
 const DISARI = /SVG|[Cc]iz|cizim|Dugme|dugme|Kart|kart|ders|Ders|ses|Ses|cal|Cal|Kur$|toast|modal|geri|Geri|hata|porteKirp|yerlestirici|klavye|panel|oto|Bas(lat|t[ıi]r)?$|kulakHazirla|^h$|^ekle$|kaliciDepolama|tampon|ertele|sallan|oynat|ritim|Pencere|Ekran/;
 
@@ -127,13 +128,15 @@ else if (require.main === module) {
   let M = DOSYALAR.filter(d => !sec || sec.split(',').includes(d.slice(3, -3))).flatMap(d => mutantlar(d, fs.readFileSync(yol.join(KOK, d), 'utf8')));
   if (A('liste', '')) { const L = JSON.parse(fs.readFileSync(A('liste', ''), 'utf8')); M = M.filter(m => L.some(x => x.dosya === m.dosya && x.b === m.b && x.eski === m.eski && x.yeni === m.yeni)); }
   const toplam = M.length; for (let i = M.length - 1; i > 0; i--) { const j = Math.floor(rast() * (i + 1)); [M[i], M[j]] = [M[j], M[i]]; }
+  if (+A('esit', 0)) { const G = {}; M.forEach(m => { (G[m.dosya] = G[m.dosya] || []).push(m); }); const Q = Object.values(G); M = []; while (Q.some(q => q.length)) Q.forEach(q => { if (q.length) M.push(q.shift()); }); }
   const bas = +A('bas', 0); M = M.slice(bas, bas + say);
   const S = [], harita = izHaritasi(), yeniIsci = () => new Worker(__filename, { workerData: { harita } }); let sira = 0, bitti = 0;
+  const bitis = +A('sure', 0) ? Date.now() + A('sure', 0) * 60000 : Infinity;
   const isle = () => {
     let w = yeniIsci(), m, z, n = 0;
-    const sonraki = () => { if (sira >= M.length) { w.terminate(); if (++bitti === Math.min(isci, 99)) rapor(); return; } m = M[sira++]; if (++n % 40 === 0) { w.terminate(); w = yeniIsci(); bagla(); }   // bellek şişmesin
+    const sonraki = () => { if (sira >= M.length || Date.now() > bitis) { w.terminate(); if (++bitti === Math.min(isci, 99)) rapor(); return; } m = M[sira++]; if (++n % 40 === 0) { w.terminate(); w = yeniIsci(); bagla(); }   // bellek şişmesin
       z = setTimeout(() => { son('zaman aşımı (sonsuz döngü)'); w.terminate(); w = yeniIsci(); bagla(); sonraki(); }, 40000); w.postMessage(m); };
-    const son = r => { clearTimeout(z); S.push(Object.assign({ sonuc: r }, m)); if (S.length % 200 === 0) { console.log(S.length + '/' + M.length); if (cikti) fs.writeFileSync(cikti, JSON.stringify(S)); } };
+    const son = r => { clearTimeout(z); S.push(Object.assign({ sonuc: r }, m)); if (S.length % 20 === 0) { console.log(S.length + '/' + M.length); if (cikti) fs.writeFileSync(cikti, JSON.stringify(S)); } };
     const bagla = () => { w.on('message', r => { son(r); sonraki(); }); w.on('error', e => { son('çökme: ' + e.message); w = yeniIsci(); bagla(); sonraki(); }); };
     bagla(); sonraki();
   };
